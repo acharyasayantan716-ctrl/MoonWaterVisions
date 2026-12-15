@@ -83,7 +83,24 @@
 <div class="ticket"><small>Your brief</small><div id="brief-out" aria-live="polite"></div><button type="button" class="btn p" id="copy-brief">Copy brief</button> <a id="form-link" class="btn g" target="_blank" rel="noopener noreferrer" style="color:var(--pg-fg);border-color:var(--pg-border)" data-form="https://docs.google.com/forms/d/e/1FAIpQLSdGJguCYuj5fr7U2tejxWbyllrTuF6ZHAiayXn3Zq4r8RRiGQ/viewform" href="https://docs.google.com/forms/d/e/1FAIpQLSdGJguCYuj5fr7U2tejxWbyllrTuF6ZHAiayXn3Zq4r8RRiGQ/viewform">Open the Google Form</a></div></div></section>
 <section id="youtube-lab" class="panel youtube-lab" aria-labelledby="youtube-lab-heading">
   <div class="sh"><h2 id="youtube-lab-heading">YouTube Audience Lab</h2><span class="yl-kicker">CONNECTED AI WORKBENCH</span></div>
-  <p class="sub">Turn a release or real channel signals into practical publishing assets. Uses the assistant and AI provider you already connected above.</p>
+  <p class="sub">A private, local-first channel dashboard plus AI-powered release optimisation. Import a YouTube Studio CSV to see real performance signals; your report stays in this browser.</p>
+  <div class="yl-connect">
+    <label for="yl-channel">Your YouTube channel URL
+      <input id="yl-channel" type="url" placeholder="https://www.youtube.com/@YourChannel" autocomplete="url">
+    </label>
+    <div class="yl-connect-actions"><button class="btn g" id="yl-save-channel" type="button">Save channel</button><a class="btn g" id="yl-open-channel" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open channel</a><span id="yl-channel-status" role="status">Channel profile · local only</span></div>
+  </div>
+  <div class="yl-analytics" aria-labelledby="yl-analytics-heading">
+    <div class="yl-analytics-head"><div><h3 id="yl-analytics-heading">Channel performance</h3><p>Import a video-level CSV exported from YouTube Studio → Analytics → Advanced mode.</p></div><label class="yl-import-btn" for="yl-csv">Import Studio CSV</label><input id="yl-csv" type="file" accept=".csv,text/csv"></div>
+    <div class="yl-metrics" aria-live="polite">
+      <div class="yl-metric"><span>Views</span><strong id="yl-views">—</strong><small id="yl-video-count">No report loaded</small></div>
+      <div class="yl-metric"><span>Watch time</span><strong id="yl-watch">—</strong><small>Hours</small></div>
+      <div class="yl-metric"><span>Impressions CTR</span><strong id="yl-ctr">—</strong><small>Weighted by impressions</small></div>
+      <div class="yl-metric"><span>Subscribers</span><strong id="yl-subs">—</strong><small>Net change in report</small></div>
+    </div>
+    <div class="yl-report"><div class="yl-report-title"><strong>Top videos by views</strong><button type="button" id="yl-clear-report" class="yl-text-btn">Clear report</button></div><div id="yl-top-videos" class="yl-top-videos"><p class="yl-empty">Import a YouTube Studio CSV to populate your channel performance.</p></div></div>
+    <p id="yl-import-status" class="yl-import-status" role="status" aria-live="polite">No analytics report loaded. CSV files are processed locally and are never uploaded.</p>
+  </div>
   <div class="yl-grid">
     <label>Release / video
       <select id="yl-release">
@@ -106,10 +123,10 @@
       </select>
     </label>
   </div>
-  <label class="yl-context-label" for="yl-context">Video details, transcript, lyrics or channel signals <span>(optional)</span></label>
+  <label class="yl-context-label" for="yl-context">Video details, transcript, lyrics or extra channel signals <span>(optional)</span></label>
   <textarea id="yl-context" rows="3" maxlength="5000" placeholder="Paste a video URL, lyrics/transcript, current title, impressions, CTR, average view duration, retention notes or audience comments. Remove private information."></textarea>
   <div class="yl-actions"><button class="btn p" id="yl-generate" type="button">Ask AI to improve this release</button><button class="btn g" id="yl-clear" type="button">Clear notes</button><span id="yl-status" role="status" aria-live="polite">Ready · uses your connected assistant</span></div>
-  <p class="yl-footnote">Recommendations are drafts, not live channel analytics. The AI only knows the details you provide and the site's available release information; it cannot access your private YouTube Studio account automatically.</p>
+  <p class="yl-footnote">Studio CSV metrics are real report data imported locally. Saving a channel URL only stores its profile link; it does not grant account access. Private analytics are not fetched automatically. For live private data, a secure server-side OAuth integration with Google's YouTube Analytics API would be required.</p>
 </section>
 </div></div>
 </main>

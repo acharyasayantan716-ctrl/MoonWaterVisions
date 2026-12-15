@@ -67,3 +67,13 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 - The new workbench reuses the existing connected assistant, saves its brief locally, and clearly states that it cannot see private YouTube Studio analytics unless the user supplies the relevant signals.
 - Updated AI Release Director language to focus on artist statements and release storytelling rather than competition submissions.
 - Regression suite: `node --test tests/*.test.mjs` (22 tests passing).
+
+
+## v36 — YouTube Audience Lab analytics dashboard
+
+- Expanded the existing bottom-right YouTube Audience Lab rather than adding a duplicate panel.
+- Added a channel profile URL field, locally saved in the browser. It is a profile shortcut, not an OAuth account connection.
+- Added a local YouTube Studio CSV importer for video-level reports. It recognises common columns including Video title, Views, Watch time (hours), Subscribers, Impressions, and Impressions click-through rate.
+- Displays views, watch time, weighted impressions CTR, subscriber change and the five most-viewed videos. Imported report metrics are also included in the existing AI workbench prompt.
+- CSV parsing happens in the browser. No report is uploaded to a third party; the latest report is saved locally in browser storage (up to 250 video rows).
+- The static app does not claim to fetch private YouTube Studio analytics. A genuine live private-data connection would require a secure server-side Google OAuth flow and YouTube Analytics API integration; no unofficial proxy or exposed client secret was added.
