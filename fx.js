@@ -74,11 +74,19 @@ export function pageFx(c, w, h, d, t, col, on) {
 const SCALES = { ember: [0, 3, 5, 7, 10], moonlit: [0, 2, 4, 7, 9], psychedelic: [0, 2, 3, 7, 8], gold: [0, 2, 4, 7, 9] };
 let scale = SCALES.moonlit, ac, master, an, buf, timer = 0, step = 0, deg = 2, playing = null;
 const snd = document.getElementById("snd");
-// Optional calm ambient bed: put a peaceful MP3 at audio/ambient.mp3 and it loops softly while Sound is on. Without the file, the generated jingle is used instead.
-const bed = new Audio("audio/ambient.mp3"); bed.loop = true; bed.preload = "none"; bed.volume = 0; let bedOn = false, fade = 0;
-const BED_VOL = 0.3;   // loudness of the ambient track while it plays; lower this number to make it quieter
+// Calm ambient bed: the jingle MP3 at audio/ambient.mp3 loops very softly while Sound is on. The short generated jingle is gone, so nothing plays for 2-3 seconds and stops.
+const BED_VOL = 0.4;   // loudness of the ambient track; lower this number to make it quieter (0.2 is about half as loud again)
+const BED_DUCK = 0.12; // level while a song-card loop plays
+const bed = new Audio(); bed.loop = true; bed.preload = "auto"; bed.volume = 0; bed.src = "audio/ambient.mp3?v=17"; let bedOn = false, fade = 0;
 function bedTo(v) { clearInterval(fade); fade = setInterval(() => { const d = v - bed.volume; if (Math.abs(d) < 0.02) { bed.volume = v; clearInterval(fade); } else bed.volume = Math.max(0, Math.min(1, bed.volume + Math.sign(d) * 0.02)); }, 100); }
-function bedPlay() { bed.play().then(() => { if (!fx.sound) { bed.pause(); return; } bedOn = true; bedTo(BED_VOL); }).catch(() => { bedOn = false; }); }
+function bedPlay() {
+  bed.volume = 0; bedOn = true;
+  bed.play().then(() => { if (!fx.sound) { bed.pause(); bedOn = false; return; } bedTo(BED_VOL); if (snd) snd.title = "Sound on"; })
+    .catch((e) => { bedOn = false; if (snd) snd.title = "Ambient track could not play: " + (e && e.name || e); console.warn("ambient track failed:", e); });
+}
+// If the browser pauses the track by itself while Sound is on and the tab is visible, resume it.
+bed.addEventListener("pause", () => { if (bedOn && fx.sound && !document.hidden && !bed.ended) setTimeout(() => { if (bedOn && fx.sound && bed.paused && !document.hidden) bed.play().catch(() => {}); }, 300); });
+bed.addEventListener("error", () => { bedOn = false; if (snd) snd.title = "Ambient track audio/ambient.mp3 was not found on the site"; console.warn("audio/ambient.mp3 failed to load"); });
 export const setScale = (m) => { scale = SCALES[m] || scale; };
 function audio() {
   if (!ac) { try { ac = new AudioContext(); } catch { return null; } master = ac.createGain(); master.gain.value = 0.5; an = ac.createAnalyser(); an.fftSize = 256; buf = new Uint8Array(256); const cp = ac.createDynamicsCompressor(); master.connect(cp); cp.connect(an); an.connect(ac.destination); }
@@ -108,26 +116,13 @@ function sfx(kind, pan = 0) {
   g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(pk, s + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, s + dur);
   src.connect(f); f.connect(g); g.connect(p); p.connect(master); src.start(s); src.stop(s + dur + 0.1);
 }
-// A short festive bell jingle with a hint of sleigh bells (an original tune). Rate-limited so it never gets tiresome.
-let lastJ = -9;
-export function jingle() {
-  if (!fx.sound || bedOn) return; const a = audio(); if (!a) return; const s = a.currentTime; if (s - lastJ < 4) return; lastJ = s;
-  const bell = (f, t, v) => [[1, 1], [2.76, 0.35], [5.4, 0.15]].forEach(([m, k]) => {
-    const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, s + t); g.gain.linearRampToValueAtTime(v * k, s + t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, s + t + 1.3);
-    o.connect(g); g.connect(master); o.start(s + t); o.stop(s + t + 1.4);
-  });
-  [784, 880, 784, 659, 587, 659, 784, 1047].forEach((f, i) => bell(f, i * 0.2, 0.7));
-  const nbuf = a.createBuffer(1, a.sampleRate * 0.1, a.sampleRate), nd = nbuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  for (let i = 0; i < 12; i++) {   // sleigh-bell shimmer
-    const src = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain(), t = s + i * 0.13; src.buffer = nbuf; hp.type = "highpass"; hp.frequency.value = 6000;
-    g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09); src.connect(hp); hp.connect(g); g.connect(master); src.start(t); src.stop(t + 0.1);
-  }
-}
+// The generated bell jingle was replaced by the ambient MP3 bed; kept as a no-op so other files can still import it.
+export function jingle() {}
 export const chord = () => [2, 4, 6].forEach((n, i) => setTimeout(() => tone(n, 1, 1.6), i * 90));
 export function measure() { if (!an || !fx.sound) { fx.level *= 0.9; return; } an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += Math.abs(v - 128); fx.level = Math.min(1, s / buf.length / 14); }
 function stopCards() { clearInterval(timer); if (bedOn && fx.sound) bedTo(BED_VOL); if (playing) { playing.classList.remove("playing"); playing.querySelector(".play").textContent = "▶"; playing = null; } }
 export function setSound(on) {
-  fx.sound = on; if (on) { audio(); bedPlay(); setTimeout(jingle, 500); } else { stopCards(); clearInterval(fade); bed.pause(); bed.volume = 0; bedOn = false; if (ac) ac.suspend(); }   // Off cuts every sound at once
+  fx.sound = on; if (on) { audio(); bedPlay(); } else { stopCards(); clearInterval(fade); bed.pause(); bed.volume = 0; bedOn = false; if (ac) ac.suspend(); }   // Off cuts every sound at once
   snd.setAttribute("aria-pressed", String(on)); snd.textContent = "Sound: " + (on ? "On" : "Off");
 }
 snd.addEventListener("click", () => setSound(!fx.sound));
@@ -138,7 +133,7 @@ document.querySelectorAll(".release").forEach((r) => {
   b.addEventListener("click", () => {
     const was = playing === r; stopCards(); if (was) return;
     if (!fx.sound) setSound(true);
-    playing = r; r.classList.add("playing"); b.textContent = "❚❚"; jingle(); if (bedOn) bedTo(0.08);
+    playing = r; r.classList.add("playing"); b.textContent = "❚❚"; if (bedOn) bedTo(BED_DUCK);
     if (r.id === "rel-oshikaar") dispatchEvent(new CustomEvent("mw-atmosphere", { detail: "ember" }));
     timer = setInterval(() => { deg = Math.max(0, Math.min(9, deg + Math.round(rnd(-2, 2)))); if (Math.random() < 0.8) tone(deg); if (step++ % 4 === 0) tone(0, -1, 2.4, "sine"); }, 340);
   });
