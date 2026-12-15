@@ -15,8 +15,8 @@ test("search finds the custom song page", async () => {
 test("records list every release and filter by id", async () => {
   const all = await ContentActions.records({ collection: "releases" });
   assert.equal(JSON.stringify(all).includes("Oshikaar"), true);
-  const one = await ContentActions.records({ collection: "releases", id: "a-denial" });
-  assert.equal(JSON.stringify(one).includes("A DENIAL"), true);
+  const one = await ContentActions.records({ collection: "releases", id: "krishno-pokhho" });
+  assert.equal(JSON.stringify(one).includes("Krishno Pokhho"), true);
 });
 
 test("the network file lists only the two read tools", async () => {
