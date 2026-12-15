@@ -22,6 +22,10 @@ Create a GitHub repository with this folder at its root, then import it into Ver
 
 The grunge blues / metal type is self-hosted in fonts/ and wired up in fonts.css, so the site makes no external font requests. Rubik Dirt is the gritty display face for the main title, Oswald is the condensed poster face for section heads, buttons and labels, and Special Elite is the worn-typewriter face for body text and chat. All three are under the SIL Open Font License; the licence files sit in fonts/. To change a face, edit the three --mw-display, --mw-ui and --mw-body variables at the top of the rules in fonts.css.
 
+## Layout
+
+layout.js and layout.css make the panels dockable, like a design app. Drag a panel by its grip (top right) to move it between the full-width row and the two columns, or focus the grip and use the arrow keys. Pull the bar between the columns to resize them, pull a panel's bottom edge to set its height (double-click to reset), and use the arrow button to fold a panel. The layout is saved in the visitor's own browser; the Reset layout button in the top bar restores the original.
+
 ## Extra panels
 
 extras.js adds a keyless site search over site-content.json and an agent-endpoint checker; it only reads same-origin files.
