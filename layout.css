@@ -1,34 +1,21 @@
-/* Dockable panels: grips, folding, height handles and the column divider. Loaded after fonts.css. */
-.panel{position:relative;container-type:inline-size}
-.mw-zone{min-width:0}
-.board{column-gap:0!important;grid-template-columns:minmax(0,var(--c1,1.7fr)) 14px minmax(0,var(--c2,1fr))}
-.mw-split{position:relative;cursor:col-resize;touch-action:none;outline:0}
-.mw-split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--pg-border);transition:background .2s}
-.mw-split::before{content:"";position:absolute;top:50%;left:50%;width:8px;height:56px;margin:-28px 0 0 -4px;border-radius:5px;background:var(--pg-muted);opacity:.6;z-index:1;transition:background .2s,opacity .2s}
-.mw-split:hover::after,.mw-split:focus-visible::after,.mw-split:hover::before,.mw-split:focus-visible::before{background:var(--pg-accent);opacity:1}
-.mw-bar{position:absolute;top:8px;right:10px;display:flex;gap:4px;z-index:3}
-.mw-bar button{width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:pointer;font:14px/1 var(--mw-ui);opacity:.5;transition:opacity .2s,border-color .2s}
-.panel:hover .mw-bar button,.mw-bar button:focus-visible{opacity:1}
-.mw-bar button:hover,.mw-bar button:focus-visible{border-color:var(--pg-accent);color:var(--pg-fg)}
-.mw-grip{cursor:grab;touch-action:none}
-.mw-fixed{overflow:auto}
-.mw-c>:not(h2):not(.sh):not(.mw-bar){display:none}
-.mw-lift{opacity:.4}
-.mw-drop{height:4px;margin:6px 0 10px;border-radius:2px;background:var(--pg-accent);box-shadow:0 0 12px var(--pg-accent)}
-body.mw-dragging{user-select:none;cursor:grabbing}
-body.mw-dragging .mw-zone{outline:1px dashed var(--pg-border);outline-offset:4px;min-height:60px}
-.mw-hs{position:relative;height:14px;margin:-12px 0 0;cursor:ns-resize;touch-action:none;outline:0;z-index:2}
-.mw-hs::after{content:"";position:absolute;top:50%;left:50%;width:64px;height:5px;margin:-2px 0 0 -32px;border-radius:3px;background:var(--pg-muted);opacity:.5;transition:background .2s,opacity .2s,width .2s,margin .2s}
-.mw-hs:hover::after,.mw-hs:focus-visible::after{background:var(--pg-accent);opacity:1;width:120px;margin-left:-60px}
+/* Adjacent dividers: both neighbours share the available space as a pair. */
+.mw-zone{min-width:0;display:flex;flex-direction:column;gap:0}
+.mw-zone>.panel{min-width:0;min-height:100px;flex:0 1 auto}
+.mw-divider{position:relative;z-index:5;flex:0 0 14px;touch-action:none;user-select:none;outline:0;background:transparent}
+.mw-divider-y{cursor:ns-resize;height:14px}
+.mw-divider-x{cursor:col-resize;width:14px;min-width:14px}
+.mw-divider::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:5px;background:var(--pg-muted);opacity:.55;transition:all .16s}
+.mw-divider-y::after{width:64px;height:4px}
+.mw-divider-x::after{width:4px;height:58px}
+.mw-divider:hover::after,.mw-divider:focus-visible::after{background:var(--pg-accent);opacity:1}
+.mw-divider-y:hover::after,.mw-divider-y:focus-visible::after{width:112px;height:5px}
+.mw-divider-x:hover::after,.mw-divider-x:focus-visible::after{width:5px;height:84px}
+.feat,.cards,.devs,.brief-grid{position:relative;min-width:0;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.devs{display:grid;align-items:end;justify-content:stretch;gap:14px}
+.feat>.mw-divider,.cards>.mw-divider,.devs>.mw-divider,.brief-grid>.mw-divider{display:block;grid-row:1 / -1;align-self:stretch}
 body.mw-sizing{user-select:none;cursor:ns-resize}
-.mw-item:not(.ticket){position:relative}
-.mw-corner{position:absolute;right:2px;bottom:2px;width:18px;height:18px;cursor:nwse-resize;touch-action:none;opacity:.35;z-index:3;outline:0;background:linear-gradient(135deg,transparent 50%,var(--pg-muted) 50% 60%,transparent 60% 72%,var(--pg-muted) 72% 82%,transparent 82%);transition:opacity .2s}
-.mw-item:hover>.mw-corner,.mw-corner:hover,.mw-corner:focus-visible{opacity:1}
-.mw-ifix{overflow:auto}
-.mw-row{grid-template-columns:var(--cols)}
-/* Inside any panel the cards reflow to the panel's own width, so widening or narrowing one panel keeps everything tidy. */
-@container (max-width:700px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@container (max-width:560px){.feat,.brief-grid{grid-template-columns:minmax(0,1fr)!important}}
-@media (pointer:coarse){.mw-hs{height:26px}.mw-corner{width:32px;height:32px;opacity:.7}.mw-bar button{width:38px;height:38px}}
+body.mw-sizing:has(.mw-divider-x){cursor:col-resize}
 html{-webkit-text-size-adjust:100%}
-@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.mw-split{display:none}}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)!important}.mw-divider-x{display:none!important}}
+@media(max-width:560px){.feat,.brief-grid{grid-template-columns:minmax(0,1fr)!important}.cards{grid-template-columns:minmax(0,1fr)!important}.mw-divider{flex-basis:12px}}
+@media(pointer:coarse){.mw-divider-y{height:24px;flex-basis:24px}.mw-divider-x{width:24px;min-width:24px}}

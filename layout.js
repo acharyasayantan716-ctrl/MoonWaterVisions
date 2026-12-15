@@ -1,144 +1,70 @@
-// Dockable layout, Photoshop style. Panels: drag the grip to move, pull the bars and the column divider to resize, fold, reset.
-// Cards and sub-sections: a corner grip on each resizes it in both directions; neighbours in a row trade width so the row stays tidy.
-// Saved per screen size (phone, tablet, desktop) in this browser only.
-const TOP = "section.panel[id]", ROWS = [".feat", ".brief-grid"];
-const ITEMS = TOP + ", .feat>.f, .cards>.release, .devs>.dev, .brief-grid>div";
-const cls = () => (innerWidth <= 760 ? "phone" : innerWidth <= 1100 ? "tablet" : "desktop");
+// Responsive adjacent-panel layout. Dividers resize neighbouring elements together;
+// there is no drag-to-reorder placeholder and no detached blank-space drop zone.
+const TOP = "section.panel[id]";
+const zoneSelectors = [".mw-zone"];
+const gridSelectors = [".feat", ".cards", ".devs", ".brief-grid"];
+const cls = () => innerWidth <= 760 ? "phone" : innerWidth <= 1100 ? "tablet" : "desktop";
 let cur = cls();
-const board = document.querySelector(".board"), bl = board.querySelector(".bl"), br = board.querySelector(".br"), about = document.getElementById("about");
-const top = Object.assign(document.createElement("div"), { className: "mw-zone" }); about.before(top); top.append(about);
-const zones = { top, bl, br }; Object.entries(zones).forEach(([k, z]) => { z.classList.add("mw-zone"); z.dataset.z = k; });
-const panels = [...document.querySelectorAll(TOP)], items = [...document.querySelectorAll(ITEMS)], rows = ROWS.map((s) => document.querySelector(s)).filter(Boolean);
-const ids = (z) => [...z.children].filter((c) => c.matches(TOP)).map((c) => c.id);
-const DEF = { top: ids(top), bl: ids(bl), br: ids(br) };
-const S = { r: null, h: {}, c: [], i: {}, g: {} };
-const save = () => { try { localStorage.setItem("mw-layout-" + cur, JSON.stringify({ z: { top: ids(top), bl: ids(bl), br: ids(br) }, ...S })); } catch {} };
-const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
-
-function setR(r) {
-  S.r = r == null ? null : Math.min(0.8, Math.max(0.2, r));
-  if (S.r == null) { board.style.removeProperty("--c1"); board.style.removeProperty("--c2"); return; }
-  board.style.setProperty("--c1", S.r + "fr"); board.style.setProperty("--c2", 1 - S.r + "fr");
-}
-function setH(p, h) { if (h) S.h[p.id] = h; else delete S.h[p.id]; p.style.height = h ? h + "px" : ""; p.classList.toggle("mw-fixed", !!h); }
-function setC(p, on) {
-  S.c = S.c.filter((x) => x !== p.id); if (on) S.c.push(p.id); p.classList.toggle("mw-c", on);
-  const b = p.querySelector(".mw-fold"); b.textContent = on ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!on));
-}
-function setI(el, h, w) {                       // size of a card: undefined leaves that side alone, 0 clears it
-  const k = items.indexOf(el), o = (S.i[k] = { ...S.i[k] });
-  if (h !== undefined) { o.h = h || undefined; el.style.height = h ? h + "px" : ""; el.classList.toggle("mw-ifix", !!h); }
-  if (w !== undefined) { o.w = w || undefined; el.style.width = w ? w + "px" : ""; el.style.maxWidth = w ? "100%" : ""; }
-  if (!o.h && !o.w) delete S.i[k];
-}
-function setG(g, R) { const k = rows.indexOf(g); if (R) S.g[k] = R; else delete S.g[k]; g.style.setProperty("--cols", R ? R.map((x) => `minmax(0,${x}fr)`).join(" ") : ""); g.classList.toggle("mw-row", !!R); }
-function apply(L) {
-  items.forEach((el) => { el.style.height = el.style.width = el.style.maxWidth = ""; el.classList.remove("mw-ifix", "mw-fixed"); });
-  rows.forEach((g) => { g.style.removeProperty("--cols"); g.classList.remove("mw-row"); });
-  S.i = {}; S.g = {}; S.h = {};
-  for (const k of Object.keys(zones)) for (const id of (L.z && L.z[k]) || []) { const el = document.getElementById(id); if (el && el.matches(TOP)) zones[k].append(el); }
-  setR(L.r == null ? null : L.r);
-  panels.forEach((p) => { setH(p, (L.h || {})[p.id] || 0); setC(p, (L.c || []).includes(p.id)); });
-  for (const [k, o] of Object.entries(L.i || {})) if (items[k]) setI(items[k], o.h, o.w);
-  for (const [k, R] of Object.entries(L.g || {})) if (rows[k]) setG(rows[k], R);
-  bars();
-}
-
-// A divider bar sits under every panel: drag it (or use Up/Down when focused) to make that panel taller or shorter.
-function bars() {
-  document.querySelectorAll(".mw-hs").forEach((x) => x.remove());
-  panels.forEach((p) => {
-    const b = Object.assign(document.createElement("div"), { className: "mw-hs", tabIndex: 0, title: "Drag to make this panel taller or shorter, double-click to reset" });
-    b.setAttribute("role", "separator"); b.setAttribute("aria-orientation", "horizontal"); b.setAttribute("aria-label", "Resize panel height"); p.after(b);
-    b.addEventListener("pointerdown", (e) => {
-      e.preventDefault(); b.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
-      const y0 = e.clientY, h0 = p.getBoundingClientRect().height;
-      b.onpointermove = (ev) => setH(p, Math.max(120, Math.round(h0 + ev.clientY - y0)));
-      b.onpointerup = () => { b.onpointermove = b.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
-    });
-    b.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault();
-      setH(p, Math.max(120, Math.round(p.getBoundingClientRect().height + (e.key === "ArrowDown" ? 30 : -30)))); save();
-    });
-    b.addEventListener("dblclick", () => { setH(p, 0); save(); });
+const board = document.querySelector(".board");
+const about = document.getElementById("about");
+const top = Object.assign(document.createElement("div"), {className:"mw-zone",dataset:{z:"top"}});
+about.before(top); top.append(about);
+const zones = [top, board.querySelector(".bl"), board.querySelector(".br")];
+zones.forEach(z=>z.classList.add("mw-zone"));
+const grids = gridSelectors.map(s=>document.querySelector(s)).filter(Boolean);
+const state = {split:{}, rows:{}};
+const key = el => el.id || el.className || el.tagName;
+const save = () => {try{localStorage.setItem("mw-layout-v2-"+cur,JSON.stringify(state));}catch{}};
+const load = () => {try{return JSON.parse(localStorage.getItem("mw-layout-v2-"+cur)||"{}");}catch{return {};}};
+function apply(){
+  zones.forEach(z=>{z.querySelectorAll(":scope > .mw-divider").forEach(x=>x.remove());
+    const children=[...z.children].filter(x=>x.matches(TOP));
+    z.style.setProperty("--mw-panel-count",children.length);
+    children.forEach((el,i)=>{if(i<children.length-1) makeDivider(z,el,children[i+1],"y",state.split[key(el)+"|"+key(children[i+1])]);});
+  });
+  grids.forEach(g=>{
+    g.querySelectorAll(":scope > .mw-divider").forEach(x=>x.remove());
+    const children=[...g.children].filter(x=>!x.classList.contains("mw-divider"));
+    const axis=getComputedStyle(g).gridTemplateColumns!="none" && innerWidth>560 ? "x":"y";
+    const saved=state.rows[key(g)];
+    if(saved && axis==="x") g.style.gridTemplateColumns=saved.map(v=>`minmax(0,${v}fr)`).join(" ");
+    children.forEach((el,i)=>{if(i<children.length-1) makeDivider(g,el,children[i+1],axis,null);});
   });
 }
-
-// Reordering panels: drag the grip, or focus it and use the arrow keys.
-const mark = Object.assign(document.createElement("div"), { className: "mw-drop" });
-let drag = null;
-const endDrag = () => { mark.remove(); if (drag) drag.classList.remove("mw-lift"); drag = null; document.body.classList.remove("mw-dragging"); };
-panels.forEach((p) => {
-  const bar = document.createElement("div"); bar.className = "mw-bar";
-  bar.innerHTML = '<button type="button" class="mw-grip" aria-label="Move panel: drag, or use the arrow keys" title="Drag to move (arrow keys work too)">⠿</button><button type="button" class="mw-fold" aria-label="Fold or unfold panel" title="Fold or unfold">▾</button>';
-  p.prepend(bar);
-  const grip = bar.firstChild;
-  grip.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); drag = p; p.classList.add("mw-lift"); document.body.classList.add("mw-dragging"); });
-  grip.addEventListener("pointermove", (e) => {
-    if (drag !== p) return;
-    if (e.clientY < 80) scrollBy(0, -18); else if (innerHeight - e.clientY < 80) scrollBy(0, 18);
-    const z = document.elementFromPoint(e.clientX, e.clientY)?.closest(".mw-zone"); if (!z) return;
-    const next = [...z.children].filter((c) => c.matches(TOP) && c !== p).find((c) => { const r = c.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
-    z.insertBefore(mark, next || null);
-  });
-  grip.addEventListener("pointerup", () => { if (drag !== p) return; if (mark.parentNode) mark.replaceWith(p); endDrag(); bars(); save(); });
-  grip.addEventListener("pointercancel", endDrag);
-  grip.addEventListener("keydown", (e) => {
-    if (!e.key.startsWith("Arrow")) return; e.preventDefault();
-    const z = p.parentElement, sib = [...z.children].filter((c) => c.matches(TOP)), i = sib.indexOf(p), k = e.key;
-    if (k === "ArrowUp" && i > 0) z.insertBefore(p, sib[i - 1]); else if (k === "ArrowDown" && i < sib.length - 1) sib[i + 1].after(p);
-    else if (k === "ArrowLeft" && z === br) bl.append(p); else if (k === "ArrowRight" && z === bl) br.append(p);
-    else if (k === "ArrowUp" && i === 0 && z !== top) top.append(p); else if (k === "ArrowDown" && i === sib.length - 1 && z === top) bl.prepend(p);
-    bars(); grip.focus(); save();
-  });
-  bar.lastChild.addEventListener("click", () => { setC(p, !p.classList.contains("mw-c")); save(); });
-});
-
-// Corner grip on every card and panel: width and height together. In a row, the next card gives or takes the width.
-const rowOf = (el) => rows.find((g) => g === el.parentElement);
-const kids = (g) => [...g.children].filter((n) => items.includes(n));
-const norm = (g) => { const w = kids(g).map((n) => n.getBoundingClientRect().width), t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
-function sizeTo(el, w, h, R0, w0) {
-  if (h != null) { h = Math.max(60, Math.round(h)); if (el.matches(TOP)) setH(el, h); else setI(el, h); }
-  if (w == null || Math.abs(w - w0) < 2) return;
-  const g = rowOf(el); if (!g) return setI(el, undefined, Math.max(120, Math.round(w)));
-  const sib = kids(g), k = sib.indexOf(el), j = k < sib.length - 1 ? k + 1 : k - 1; if (j < 0) return;
-  const d = Math.max(0.12 - R0[k], Math.min(R0[j] - 0.12, (w - w0) / g.clientWidth)), R = [...R0]; R[k] += d; R[j] -= d;
-  setG(g, R.map((x) => +x.toFixed(4)));
+function makeDivider(parent,a,b,axis,ratio){
+  const d=document.createElement("div"); d.className="mw-divider mw-divider-"+axis; d.tabIndex=0; d.setAttribute("role","separator");
+  d.setAttribute("aria-orientation",axis==="x"?"vertical":"horizontal");
+  d.setAttribute("aria-label",axis==="x"?"Resize neighbouring columns":"Resize neighbouring sections");
+  d.title="Drag to resize both neighbouring sections; use arrow keys; double-click to reset";
+  parent.insertBefore(d,b);
+  let start=0, sizes=null, total=0;
+  const begin=e=>{e.preventDefault();d.setPointerCapture(e.pointerId);document.body.classList.add("mw-sizing");
+    const ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(); start=axis==="x"?e.clientX:e.clientY;
+    sizes=axis==="x"?[ra.width,rb.width]:[ra.height,rb.height]; total=sizes[0]+sizes[1];};
+  const move=e=>{if(!sizes)return;const delta=(axis==="x"?e.clientX:e.clientY)-start;const min=axis==="x"?120:100;
+    const first=Math.max(min,Math.min(total-min,sizes[0]+delta)), second=total-first;
+    if(axis==="x"){
+      const siblings=[...parent.children].filter(x=>!x.classList.contains("mw-divider"));
+      const widths=siblings.map(x=>x.getBoundingClientRect().width);const i=siblings.indexOf(a);widths[i]=first;widths[i+1]=second;
+      const sum=widths.reduce((x,y)=>x+y,0);const weights=widths.map(x=>+(x/sum* siblings.length).toFixed(4));
+      parent.style.gridTemplateColumns=weights.flatMap((v,i)=>i<weights.length-1?[`minmax(0,${v}fr)`,`14px`]:[`minmax(0,${v}fr)`]).join(" ");
+      if(grids.includes(parent)) state.rows[key(parent)]=weights;
+    } else {a.style.flexBasis=first+"px";b.style.flexBasis=second+"px";a.style.height=first+"px";b.style.height=second+"px";
+      state.split[key(a)+"|"+key(b)]=[first,second];}
+  };
+  const end=()=>{sizes=null;document.body.classList.remove("mw-sizing");save();};
+  d.addEventListener("pointerdown",begin);d.addEventListener("pointermove",move);d.addEventListener("pointerup",end);d.addEventListener("pointercancel",end);
+  d.addEventListener("keydown",e=>{const positive=(axis==="x"?e.key==="ArrowRight":e.key==="ArrowDown"),negative=(axis==="x"?e.key==="ArrowLeft":e.key==="ArrowUp");if(!positive&&!negative)return;e.preventDefault();
+    const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),delta=positive?24:-24,total=(axis==="x"?ra.width+rb.width:ra.height+rb.height),first=Math.max(axis==="x"?120:100,Math.min(total-(axis==="x"?120:100),(axis==="x"?ra.width:ra.height)+delta));
+    if(axis==="x"){const sib=[...parent.children].filter(x=>!x.classList.contains("mw-divider")),w=sib.map(x=>x.getBoundingClientRect().width),i=sib.indexOf(a);w[i]=first;w[i+1]=total-first;const sum=w.reduce((x,y)=>x+y,0),weights=w.map(x=>+(x/sum*w.length).toFixed(4));parent.style.gridTemplateColumns=weights.flatMap((v,i)=>i<weights.length-1?[`minmax(0,${v}fr)`,`14px`]:[`minmax(0,${v}fr)`]).join(" ");state.rows[key(parent)]=weights;}
+    else {a.style.height=first+"px";b.style.height=(total-first)+"px";state.split[key(a)+"|"+key(b)]=[first,total-first];}save();});
+  d.addEventListener("dblclick",()=>{a.style.height=b.style.height="";a.style.flexBasis=b.style.flexBasis="";if(axis==="x"){parent.style.removeProperty("grid-template-columns");delete state.rows[key(parent)];}else delete state.split[key(a)+"|"+key(b)];save();});
 }
-items.forEach((el) => {
-  const c = document.createElement("div"); c.className = "mw-corner"; c.tabIndex = 0; c.title = "Drag to resize this card, double-click to reset";
-  c.setAttribute("role", "separator"); c.setAttribute("aria-label", "Resize this card"); el.classList.add("mw-item"); el.append(c);
-  c.addEventListener("pointerdown", (e) => {
-    e.preventDefault(); e.stopPropagation(); c.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
-    const x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(), g = rowOf(el), R0 = g && norm(g);
-    c.onpointermove = (ev) => sizeTo(el, r.width + ev.clientX - x0, r.height + ev.clientY - y0, R0, r.width);
-    c.onpointerup = () => { c.onpointermove = c.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
-  });
-  c.addEventListener("keydown", (e) => {
-    const m = { ArrowRight: [24, 0], ArrowLeft: [-24, 0], ArrowDown: [0, 24], ArrowUp: [0, -24] }[e.key]; if (!m) return; e.preventDefault();
-    const r = el.getBoundingClientRect(), g = rowOf(el); sizeTo(el, r.width + m[0], r.height + m[1], g && norm(g), r.width); save();
-  });
-  c.addEventListener("dblclick", () => { if (el.matches(TOP)) setH(el, 0); else setI(el, 0); setI(el, undefined, 0); const g = rowOf(el); if (g) setG(g, null); save(); });
-});
-
-// Column divider between the left and right stacks.
-const split = Object.assign(document.createElement("div"), { className: "mw-split", tabIndex: 0, title: "Drag to make the columns wider or narrower, double-click to reset" });
-split.setAttribute("role", "separator"); split.setAttribute("aria-orientation", "vertical"); split.setAttribute("aria-label", "Resize the two columns"); bl.after(split);
-split.addEventListener("pointerdown", (e) => {
-  e.preventDefault(); split.setPointerCapture(e.pointerId);
-  split.onpointermove = (ev) => { const b = board.getBoundingClientRect(); setR((ev.clientX - b.left) / b.width); };
-  split.onpointerup = () => { split.onpointermove = split.onpointerup = null; save(); };
-});
-split.addEventListener("keydown", (e) => {
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault();
-  setR((S.r ?? 1.7 / 2.7) + (e.key === "ArrowRight" ? 0.03 : -0.03)); save();
-});
-split.addEventListener("dblclick", () => { setR(null); save(); });
-
-// Reset button, then restore this screen size's saved layout. Crossing a size class (rotating a phone, resizing a window) switches layouts.
-const rb = Object.assign(document.createElement("button"), { type: "button", textContent: "Reset layout", title: "Put every panel and card back where it started" });
-rb.addEventListener("click", () => { try { localStorage.removeItem("mw-layout-" + cur); } catch {} apply({ z: DEF }); });
-document.querySelector(".tog")?.append(rb);
-apply(load() || { z: DEF });
-let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(() => { const c = cls(); if (c === cur) return; cur = c; apply(load() || { z: DEF }); }, 250); });
+// Restore previously stored adjacent proportions/heights.
+Object.assign(state,load());
+for(const [pair,vals] of Object.entries(state.split||{})){const [aid,bid]=pair.split("|");const a=document.getElementById(aid),b=document.getElementById(bid);if(a&&b&&Array.isArray(vals)){a.style.height=vals[0]+"px";b.style.height=vals[1]+"px";}}
+apply();
+const reset=document.createElement("button");reset.type="button";reset.textContent="Reset layout";reset.title="Restore the responsive default layout";
+reset.addEventListener("click",()=>{try{localStorage.removeItem("mw-layout-v2-"+cur);}catch{};[...document.querySelectorAll(".mw-divider")].forEach(x=>x.remove());zones.forEach(z=>{[...z.children].filter(x=>x.matches(TOP)).forEach(x=>x.style.height="");});grids.forEach(g=>g.style.removeProperty("grid-template-columns"));state.split={};state.rows={};apply();});
+document.querySelector(".tog")?.append(reset);
+let timer;addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{const next=cls();if(next!==cur){cur=next;Object.assign(state,load());apply();}else apply();},180);});
