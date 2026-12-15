@@ -1,6 +1,6 @@
 // Hero scene (galaxy, moon, water, music) and a faint star field behind the page.
 // The assistant reaches it only through the "mw-atmosphere" event.
-import { fx, heroFx, pageFx, hit, launch, tone, chord, setScale, measure } from "./fx.js";
+import { fx, heroFx, pageFx, hit, launch, tone, chord, jingle, setScale, measure } from "./fx.js";
 const MOODS = {
   ember: { sky: ["#150608", "#3a0f14"], moon: "#ff6b4a", water: "255,107,74", neb: ["255,80,40", "170,20,70"] },
   moonlit: { sky: ["#060814", "#10183a"], moon: "#dfe6ff", water: "150,180,255", neb: ["90,120,255", "130,60,210"] },
@@ -106,7 +106,7 @@ canvas.addEventListener("click", (e) => {
   const r = canvas.getBoundingClientRect(), d = devicePixelRatio, x = (e.clientX - r.left) * d, y = (e.clientY - r.top) * d;
   const burst = (n) => { for (let i = 0; i < n; i++) note(x + rnd(-24, 24) * d, y + rnd(-12, 12) * d); };
   if (hit(x, y, d)) { burst(7); fx.turned++; turned.textContent = `Drones turned into music: ${fx.turned}`; chord(); }
-  else if (Math.hypot(x - moon.x, y - moon.y) < moon.r) { fx.tension = Math.max(0, fx.tension - 0.15); tens.value = Math.round(fx.tension * 100); burst(5); chord(); }
+  else if (Math.hypot(x - moon.x, y - moon.y) < moon.r) { fx.tension = Math.max(0, fx.tension - 0.15); tens.value = Math.round(fx.tension * 100); burst(5); chord(); jingle(); }
   else if (y < canvas.height * 0.62) { launch(x, y, d); tone(Math.floor(rnd(2, 8)), 2, 0.9); }
   else { ripple(x, y); tone(Math.floor(rnd(0, 6)), 1, 1.4); }
 });

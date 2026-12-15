@@ -82,9 +82,11 @@ function audio() {
 export function tone(n, oct = 1, dur = 1.3, type = "triangle") {
   if (!fx.sound) return; const a = audio(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain(), s = a.currentTime;
-  o.type = type; o.frequency.value = 110 * 2 ** ((scale[n % scale.length] + 12 * (oct + Math.floor(n / scale.length))) / 12);
+  o.type = type; o.frequency.value = 220 * 2 ** ((scale[n % scale.length] + 12 * (oct + Math.floor(n / scale.length))) / 12);
   g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.5, s + 0.03); g.gain.exponentialRampToValueAtTime(0.001, s + dur);
   o.connect(g); g.connect(master); o.start(s); o.stop(s + dur + 0.05);
+  const o2 = a.createOscillator(), g2 = a.createGain(); o2.type = "sine"; o2.frequency.value = o.frequency.value * 2; g2.gain.setValueAtTime(0.2, s); g2.gain.exponentialRampToValueAtTime(0.001, s + dur * 0.6);   // bright overtone so notes carry on laptop speakers
+  o2.connect(g2); g2.connect(master); o2.start(s); o2.stop(s + dur);
 }
 // Quiet effects tied to the visuals: comet whoosh, drone hum, missile and its thud. They obey both the Sound and Motion buttons, and ambient ones are rate-limited.
 let nb, last = 0;
@@ -101,11 +103,26 @@ function sfx(kind, pan = 0) {
   g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(pk, s + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, s + dur);
   src.connect(f); f.connect(g); g.connect(p); p.connect(master); src.start(s); src.stop(s + dur + 0.1);
 }
+// A short festive bell jingle with a hint of sleigh bells (an original tune). Rate-limited so it never gets tiresome.
+let lastJ = -9;
+export function jingle() {
+  if (!fx.sound) return; const a = audio(); if (!a) return; const s = a.currentTime; if (s - lastJ < 4) return; lastJ = s;
+  const bell = (f, t, v) => [[1, 1], [2.76, 0.35], [5.4, 0.15]].forEach(([m, k]) => {
+    const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, s + t); g.gain.linearRampToValueAtTime(v * k, s + t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, s + t + 1.3);
+    o.connect(g); g.connect(master); o.start(s + t); o.stop(s + t + 1.4);
+  });
+  [784, 880, 784, 659, 587, 659, 784, 1047].forEach((f, i) => bell(f, i * 0.2, 0.7));
+  const nbuf = a.createBuffer(1, a.sampleRate * 0.1, a.sampleRate), nd = nbuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < 12; i++) {   // sleigh-bell shimmer
+    const src = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain(), t = s + i * 0.13; src.buffer = nbuf; hp.type = "highpass"; hp.frequency.value = 6000;
+    g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09); src.connect(hp); hp.connect(g); g.connect(master); src.start(t); src.stop(t + 0.1);
+  }
+}
 export const chord = () => [2, 4, 6].forEach((n, i) => setTimeout(() => tone(n, 1, 1.6), i * 90));
 export function measure() { if (!an || !fx.sound) { fx.level *= 0.9; return; } an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += Math.abs(v - 128); fx.level = Math.min(1, s / buf.length / 14); }
 function stopCards() { clearInterval(timer); if (playing) { playing.classList.remove("playing"); playing.querySelector(".play").textContent = "▶"; playing = null; } }
 export function setSound(on) {
-  fx.sound = on; if (on) { audio(); setTimeout(() => { tone(2, 1, 0.9); sfx("whoosh", 0); }, 60); } else { stopCards(); if (ac) ac.suspend(); }   // Off cuts every sound at once
+  fx.sound = on; if (on) { audio(); setTimeout(jingle, 60); } else { stopCards(); if (ac) ac.suspend(); }   // Off cuts every sound at once
   snd.setAttribute("aria-pressed", String(on)); snd.textContent = "Sound: " + (on ? "On" : "Off");
 }
 snd.addEventListener("click", () => setSound(!fx.sound));
@@ -116,7 +133,7 @@ document.querySelectorAll(".release").forEach((r) => {
   b.addEventListener("click", () => {
     const was = playing === r; stopCards(); if (was) return;
     if (!fx.sound) setSound(true);
-    playing = r; r.classList.add("playing"); b.textContent = "❚❚";
+    playing = r; r.classList.add("playing"); b.textContent = "❚❚"; jingle();
     if (r.id === "rel-oshikaar") dispatchEvent(new CustomEvent("mw-atmosphere", { detail: "ember" }));
     timer = setInterval(() => { deg = Math.max(0, Math.min(9, deg + Math.round(rnd(-2, 2)))); if (Math.random() < 0.8) tone(deg); if (step++ % 4 === 0) tone(0, -1, 2.4, "sine"); }, 340);
   });
