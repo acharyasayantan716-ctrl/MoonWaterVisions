@@ -286,3 +286,143 @@ body.mw-colsizing{cursor:col-resize!important}
 .ai-director .director-actions .btn{flex:0 0 auto}
 .ai-director #director-status{min-width:0;color:var(--pg-muted);font:400 .7rem/1.4 var(--mw-body)}
 @container (max-width:460px){.ai-director .director-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* ---- Stable release list + predictable panel resizing (v36.1) ---- */
+/* Release cards are content-sized rows. They never participate in the generic
+   equal-height card grid, and resizing the parent changes width, not row order. */
+#releases{
+  min-width:0;
+  min-height:0;
+  container-type:inline-size;
+}
+#releases>.cards{
+  display:flex!important;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  overflow:visible;
+}
+#releases.mw-fixed>.cards{
+  flex:1 1 auto;
+  height:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+#releases .release,
+#releases .release.mw-forced{
+  display:grid!important;
+  grid-template-columns:clamp(76px,18cqi,112px) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,auto);
+  align-items:stretch;
+  align-self:stretch;
+  flex:0 0 auto;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto!important;
+  max-height:none;
+  aspect-ratio:auto;
+  overflow:hidden;
+  transform:none;
+}
+#releases .release>.cover,
+#releases .release.mw-forced>.cover{
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  height:auto!important;
+  min-width:0;
+  min-height:76px;
+  max-width:none;
+  aspect-ratio:1/1;
+  align-self:center;
+  justify-self:stretch;
+  flex:none;
+  overflow:hidden;
+}
+#releases .release>.rb,
+#releases .release.mw-forced>.rb{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  gap:4px;
+  min-width:0;
+  min-height:0;
+  max-height:none;
+  height:auto;
+  overflow:visible;
+  padding:10px 12px;
+}
+#releases .rb b,
+#releases .rb p,
+#releases .rb .chip,
+#releases .rb .watch{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+#releases .rb p{
+  flex:0 0 auto!important;
+  min-height:0;
+  margin:2px 0 4px;
+  line-height:1.42;
+}
+#releases .rb .chip{white-space:normal;align-self:flex-start}
+#releases .rb .watch{align-self:flex-start;margin-top:4px}
+#releases .release .cover .disc{
+  position:absolute;
+  width:min(78%,86px);
+  height:auto;
+  aspect-ratio:1/1;
+  right:50%;
+  top:50%;
+  margin:0;
+  max-width:100%;
+  transform:translate(50%,-50%) rotate(var(--rot,0deg));
+}
+#releases .release .cover .arm{right:8%;top:3%;height:42%;max-height:54px}
+#releases .release .cover .eq{position:absolute;left:7px;bottom:7px;z-index:2}
+#releases .release>.mw-ig,
+#releases .release>.mw-corner{display:none!important}
+#releases .release.mw-forced{overflow:hidden}
+#releases .release.mw-forced>.rb>p{flex:0 0 auto!important}
+#releases .release .cover>*{max-width:100%}
+@container (max-width:440px){
+  #releases .release,#releases .release.mw-forced{
+    grid-template-columns:76px minmax(0,1fr)!important;
+  }
+  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}
+}
+@media(max-width:560px){
+  #releases>.cards{gap:9px}
+  #releases .release,#releases .release.mw-forced{
+    grid-template-columns:76px minmax(0,1fr)!important;
+  }
+  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}
+}
+/* Resize grips stay visible enough to discover, but do not sit over content. */
+.mw-hs{height:12px;margin:0;z-index:1}
+.mw-hs::after{left:12px;right:12px;border-radius:2px}
+.mw-split{width:14px;min-width:14px;touch-action:pan-y}
+.mw-split::before{content:"";position:absolute;inset:0 -5px;z-index:1}
+.mw-corner{right:5px;bottom:5px;width:14px;height:14px;opacity:.28}
+.mw-item:hover>.mw-corner,.mw-corner:focus-visible{opacity:.8}
+@media(max-width:900px){
+  .board{grid-template-columns:minmax(0,1fr)!important}
+  .mw-split{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mw-bar button,.mw-hs::after,.mw-corner,.mw-ig{transition:none}
+}

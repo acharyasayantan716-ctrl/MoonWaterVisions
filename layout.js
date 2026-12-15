@@ -16,7 +16,7 @@ const panels = [...document.querySelectorAll(TOP)], items = [...document.querySe
 const ids = (z) => [...z.children].filter((c) => c.matches(TOP)).map((c) => c.id);
 const DEF = { top: ids(top), bl: ids(bl), br: ids(br) };
 const S = { r: null, h: {}, c: [], i: {}, g: {}, o: {}, rh: {} };
-const isTop = (n) => n.matches(TOP), movable = (n) => items.includes(n) && !isTop(n) && !n.matches(".ticket");
+const isTop = (n) => n.matches(TOP), isReleaseRow = (n) => n.matches("#releases .release"), movable = (n) => items.includes(n) && !isTop(n) && !n.matches(".ticket") && !isReleaseRow(n);
 const hosts = [...new Set(items.filter((n) => !isTop(n)).map((n) => n.parentElement))];
 const DEFO = hosts.map((h) => [...h.children].filter((n) => items.includes(n)));
 // Put a container's cards in a given order without touching anything else inside it.
@@ -128,7 +128,7 @@ panels.forEach((p) => {
 });
 
 // Move handle on every card: drag it onto another card in the same group to swap places, or use the arrow keys when it has focus.
-items.filter(movable).forEach((el) => {
+items.filter((el) => movable(el) && !el.closest("#releases")).forEach((el) => {
   const host = el.parentElement; if ([...host.children].filter(movable).length < 2) return;
   const g = Object.assign(document.createElement("button"), { type: "button", className: "mw-ig", textContent: "⠿", title: "Drag to move this card (arrow keys work too)" });
   g.setAttribute("aria-label", "Move this card: drag, or use the arrow keys"); el.append(g);
@@ -156,6 +156,7 @@ const kids = (g) => [...g.children].filter((n) => items.includes(n));
 const norm = (g) => { const w = kids(g).map((n) => n.getBoundingClientRect().width), t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
 const panelOf = (el) => el.closest("section.panel.mw-fixed");
 function sizeTo(el, w, h, R0, w0, ph, h0) {
+  if (el.closest("#releases")) return; // release rows size only with their parent panel
   if (h != null) {
     h = Math.max(110, Math.round(h)); const p = panelOf(el);
     if (el.matches(TOP)) setH(el, h);
@@ -170,7 +171,7 @@ function sizeTo(el, w, h, R0, w0, ph, h0) {
   const d = Math.max(0.12 - R0[k], Math.min(R0[j] - 0.12, (w - w0) / g.clientWidth)), R = [...R0]; R[k] += d; R[j] -= d;
   setG(g, R.map((x) => +x.toFixed(4)));
 }
-items.forEach((el) => {
+items.filter((el) => !el.closest("#releases")).forEach((el) => {
   const c = document.createElement("div"); c.className = "mw-corner"; c.tabIndex = 0; c.title = "Drag to resize this card, double-click to reset";
   c.setAttribute("role", "separator"); c.setAttribute("aria-label", "Resize this card"); el.classList.add("mw-item"); el.append(c);
   c.addEventListener("pointerdown", (e) => {

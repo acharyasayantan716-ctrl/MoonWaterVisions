@@ -79,3 +79,14 @@ test("local lyric notebook is present and persists only in this browser", () => 
   assert.match(notes, /mw-field-notes-v1/);
   assert.match(notes, /localStorage\.setItem/);
 });
+
+
+test("release rows remain a fixed-order single-column list at every width", () => {
+  assert.match(css, /#releases>\.cards\{[\s\S]*?display:flex!important/);
+  assert.match(css, /#releases>\.cards\{[\s\S]*?flex-direction:column/);
+  assert.match(css, /#releases \.release,[\s\S]*?height:auto!important/);
+  assert.match(css, /#releases \.release>\.mw-ig,[\s\S]*?display:none!important/);
+  assert.match(js, /items\.filter\(\(el\) => movable\(el\) && !el\.closest\("#releases"\)\)/);
+  assert.match(js, /items\.filter\(\(el\) => !el\.closest\("#releases"\)\)\.forEach/);
+  assert.match(js, /if \(el\.closest\("#releases"\)\) return; \/\/ release rows size only with their parent panel/);
+});
