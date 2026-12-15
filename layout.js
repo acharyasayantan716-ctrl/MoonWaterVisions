@@ -44,75 +44,23 @@ function apply(L) {
   bars();
 }
 
-// Vertical dividers sit BETWEEN neighbouring panels. Resizing transfers height
-// from one panel to the next, keeping the pair's combined height constant.
-function resizePanelPair(a, b, firstHeight) {
-  const total = a.getBoundingClientRect().height + b.getBoundingClientRect().height;
-  const min = 120;
-  const first = Math.max(min, Math.min(total - min, Math.round(firstHeight)));
-  setH(a, first);
-  setH(b, Math.max(min, Math.round(total - first)));
-}
-function panelNeighbour(p) {
-  const siblings = [...p.parentElement.children].filter((el) => el.matches(TOP));
-  const i = siblings.indexOf(p);
-  return siblings[i + 1] || siblings[i - 1] || null;
-}
-function resizeSinglePanelWithNeighbour(p, targetHeight) {
-  const other = panelNeighbour(p);
-  if (!other) return setH(p, Math.max(120, Math.round(targetHeight)));
-  const total = p.getBoundingClientRect().height + other.getBoundingClientRect().height;
-  const target = Math.max(120, Math.min(total - 120, Math.round(targetHeight)));
-  setH(p, target);
-  setH(other, Math.max(120, Math.round(total - target)));
-}
+// A divider bar sits under every panel: drag it (or use Up/Down when focused) to make that panel taller or shorter.
 function bars() {
   document.querySelectorAll(".mw-hs").forEach((x) => x.remove());
-  Object.values(zones).forEach((zone) => {
-    const stack = [...zone.children].filter((el) => el.matches(TOP));
-    for (let i = 0; i < stack.length - 1; i++) {
-      const a = stack[i], bPanel = stack[i + 1];
-      const handle = Object.assign(document.createElement("div"), {
-        className: "mw-hs", tabIndex: 0,
-        title: "Drag to resize both neighbouring panels; double-click to reset their heights"
-      });
-      handle.setAttribute("role", "separator");
-      handle.setAttribute("aria-orientation", "horizontal");
-      handle.setAttribute("aria-label", "Resize the heights of neighbouring panels");
-      a.after(handle);
-
-      handle.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        handle.setPointerCapture(e.pointerId);
-        document.body.classList.add("mw-sizing");
-        const y0 = e.clientY;
-        const h0 = a.getBoundingClientRect().height;
-        handle.onpointermove = (ev) => resizePanelPair(
-          a, bPanel, h0 + ev.clientY - y0
-        );
-        const finish = () => {
-          handle.onpointermove = handle.onpointerup = handle.onpointercancel = null;
-          document.body.classList.remove("mw-sizing");
-          save();
-        };
-        handle.onpointerup = finish;
-        handle.onpointercancel = finish;
-      });
-      handle.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-        e.preventDefault();
-        resizePanelPair(
-          a, bPanel,
-          a.getBoundingClientRect().height + (e.key === "ArrowDown" ? 30 : -30)
-        );
-        save();
-      });
-      handle.addEventListener("dblclick", () => {
-        setH(a, 0);
-        setH(bPanel, 0);
-        save();
-      });
-    }
+  panels.forEach((p) => {
+    const b = Object.assign(document.createElement("div"), { className: "mw-hs", tabIndex: 0, title: "Drag to make this panel taller or shorter, double-click to reset" });
+    b.setAttribute("role", "separator"); b.setAttribute("aria-orientation", "horizontal"); b.setAttribute("aria-label", "Resize panel height"); p.after(b);
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); b.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
+      const y0 = e.clientY, h0 = p.getBoundingClientRect().height;
+      b.onpointermove = (ev) => setH(p, Math.max(120, Math.round(h0 + ev.clientY - y0)));
+      b.onpointerup = () => { b.onpointermove = b.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault();
+      setH(p, Math.max(120, Math.round(p.getBoundingClientRect().height + (e.key === "ArrowDown" ? 30 : -30)))); save();
+    });
+    b.addEventListener("dblclick", () => { setH(p, 0); save(); });
   });
 }
 
@@ -151,7 +99,7 @@ const rowOf = (el) => rows.find((g) => g === el.parentElement);
 const kids = (g) => [...g.children].filter((n) => items.includes(n));
 const norm = (g) => { const w = kids(g).map((n) => n.getBoundingClientRect().width), t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
 function sizeTo(el, w, h, R0, w0) {
-  if (h != null) { h = Math.max(60, Math.round(h)); if (el.matches(TOP)) resizeSinglePanelWithNeighbour(el, Math.max(120, h)); else setI(el, h); }
+  if (h != null) { h = Math.max(60, Math.round(h)); if (el.matches(TOP)) setH(el, h); else setI(el, h); }
   if (w == null || Math.abs(w - w0) < 2) return;
   const g = rowOf(el); if (!g) return setI(el, undefined, Math.max(120, Math.round(w)));
   const sib = kids(g), k = sib.indexOf(el), j = k < sib.length - 1 ? k + 1 : k - 1; if (j < 0) return;
