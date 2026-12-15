@@ -18,6 +18,10 @@ Run node PATH_TO_REPO/skills/agentify-website/scripts/serve_site.mjs . --port 80
 
 Create a GitHub repository with this folder at its root, then import it into Vercel as a static project with no build command, or drag the folder onto Netlify. vercel.json and _headers already send the CORS header on the public agent files and the sandbox worker policy. Open the live URL, confirm the chat loads and that https://YOUR-URL/agent-manifest.json opens, then check the live site with node PATH_TO_REPO/skills/agentify-website/scripts/check_partner.mjs https://YOUR-URL/moonwater_visions. The network URL is the folder holding agent-manifest.json followed by moonwater_visions. Optionally add a row for your site to docs/agentic_websites.md in the contest repo through a pull request so others can find it.
 
+## Extra panels
+
+extras.js adds a keyless site search over site-content.json and an agent-endpoint checker; it only reads same-origin files.
+
 ## Roadmap to submit
 
 First join the hackathon on Devpost and read the rules page. Second, correct the content and deploy the site over HTTPS. Third, run the build check, the tests and check_partner against the live URL. Fourth, record a video under two minutes that shows the site running in a browser with you speaking over it (not an AI voice), upload it publicly to YouTube, and avoid copyrighted music. Fifth, take screenshots. Sixth, fill the Devpost form with the live site URL, a text description, the YouTube link and the screenshots, and submit well before 11 January 2027 at 16:00 UTC. If you used Mozilla Otari, also give your Otari account email and a sentence on one problem you hit. The judges score technical implementation, design, potential impact and quality of the idea, so the stretch goals are to let the assistant call another agentic website and to share a read through bridge/bridge-actions.js.
