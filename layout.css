@@ -353,3 +353,15 @@ section.panel.mw-fixed>.mw-bar{position:sticky;top:0;z-index:20;align-self:flex-
 .notes-foot{margin-top:8px}
 .notes-foot span{margin-right:auto;color:var(--pg-muted);font-size:.68rem}
 @media(prefers-reduced-motion:reduce){.mw-split::after,.mw-hs::after,.mw-bar button,.mw-ig,.mw-corner{transition:none}}
+
+/* AI Release Director: compact, responsive workbench in the left column. */
+.ai-director{container-type:inline-size}
+.ai-director .director-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0}
+.ai-director label{display:block;min-width:0;color:var(--pg-muted);font:600 .76rem var(--mw-ui)}
+.ai-director select,.ai-director textarea{display:block;width:100%;min-width:0;box-sizing:border-box;margin-top:4px;border:1px solid var(--pg-border);border-radius:9px;padding:8px 9px;background:var(--pg-input);color:var(--pg-fg);font:400 .78rem/1.4 var(--mw-body)}
+.ai-director textarea{resize:vertical;min-height:48px;max-height:150px}
+.ai-director .director-seed-label span{font-weight:400;opacity:.75}
+.ai-director .director-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.ai-director .director-actions .btn{flex:0 0 auto}
+.ai-director #director-status{min-width:0;color:var(--pg-muted);font:400 .7rem/1.4 var(--mw-body)}
+@container (max-width:460px){.ai-director .director-grid{grid-template-columns:minmax(0,1fr)}}
