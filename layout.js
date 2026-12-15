@@ -1,5 +1,6 @@
 // Dockable layout, Photoshop style. Panels: drag the grip to move, pull the bars and the column divider to resize, fold, reset.
 // Cards and sub-sections: a corner grip on each resizes it in both directions; neighbours in a row trade width so the row stays tidy.
+// A panel or card that is given a height also makes its contents use it: lists and panes stretch, and the text, covers and screens inside scale (refit) until nothing overflows and no blank space is left.
 // Saved per screen size (phone, tablet, desktop) in this browser only.
 const TOP = "section.panel[id]", ROWS = [".feat", ".brief-grid", ".assistant-panels"];
 // The chat and agents panes are filled in by the runtime, so each is wrapped in a pane that layout can size and move.
@@ -14,7 +15,7 @@ const zones = { top, bl, br }; Object.entries(zones).forEach(([k, z]) => { z.cla
 const panels = [...document.querySelectorAll(TOP)], items = [...document.querySelectorAll(OLD), ...document.querySelectorAll(NEW)], rows = ROWS.map((s) => document.querySelector(s)).filter(Boolean);
 const ids = (z) => [...z.children].filter((c) => c.matches(TOP)).map((c) => c.id);
 const DEF = { top: ids(top), bl: ids(bl), br: ids(br) };
-const S = { r: null, h: {}, c: [], i: {}, g: {}, o: {} };
+const S = { r: null, h: {}, c: [], i: {}, g: {}, o: {}, rh: {} };
 const isTop = (n) => n.matches(TOP), movable = (n) => items.includes(n) && !isTop(n) && !n.matches(".ticket");
 const hosts = [...new Set(items.filter((n) => !isTop(n)).map((n) => n.parentElement))];
 const DEFO = hosts.map((h) => [...h.children].filter((n) => items.includes(n)));
@@ -29,34 +30,42 @@ function setO(h) { const k = hosts.indexOf(h), cur = [...h.children].filter((n) 
 const save = () => { try { localStorage.setItem("mw-layout-" + cur, JSON.stringify({ z: { top: ids(top), bl: ids(bl), br: ids(br) }, ...S })); } catch {} };
 const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
 
+// Fit: every card that has been given a size scales its contents so they fill it. Queued so a drag costs one pass per frame.
+const SKIP = ".mw-corner,.mw-ig,.mw-bar,.mw-hs,canvas", ZMIN = 0.55, ZMAX = 2.0;
+let fq = 0; const queueFit = () => { if (!fq) fq = requestAnimationFrame(() => { fq = 0; refit(); }); };
 function setR(r) {
   S.r = r == null ? null : Math.min(0.8, Math.max(0.2, r));
-  if (S.r == null) { board.style.removeProperty("--c1"); board.style.removeProperty("--c2"); return; }
-  board.style.setProperty("--c1", S.r + "fr"); board.style.setProperty("--c2", 1 - S.r + "fr");
+  if (S.r == null) { board.style.removeProperty("--c1"); board.style.removeProperty("--c2"); queueFit(); return; }
+  board.style.setProperty("--c1", S.r + "fr"); board.style.setProperty("--c2", 1 - S.r + "fr"); queueFit();
 }
-function setH(p, h) { if (h) S.h[p.id] = h; else delete S.h[p.id]; p.style.height = h ? h + "px" : ""; p.classList.toggle("mw-fixed", !!h); }
+function setH(p, h) { if (h) S.h[p.id] = h; else delete S.h[p.id]; p.style.height = h ? h + "px" : ""; p.classList.toggle("mw-fixed", !!h); queueFit(); }
 function setC(p, on) {
   S.c = S.c.filter((x) => x !== p.id); if (on) S.c.push(p.id); p.classList.toggle("mw-c", on);
-  const b = p.querySelector(".mw-fold"); b.textContent = on ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!on));
+  const b = p.querySelector(".mw-fold"); b.textContent = on ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!on)); queueFit();
 }
+// Height of a card in a row belongs to the whole row, so the neighbours stretch to it and nothing is left blank beside it.
+function setRH(g, h) { const k = rows.indexOf(g); if (h) S.rh[k] = h; else delete S.rh[k]; g.style.setProperty("--rh", h ? h + "px" : ""); g.classList.toggle("mw-rowfix", !!h); queueFit(); }
 function setI(el, h, w) {                       // size of a card: undefined leaves that side alone, 0 clears it
-  const k = items.indexOf(el), o = (S.i[k] = { ...S.i[k] });
-  if (h !== undefined) { o.h = h || undefined; el.style.height = h ? h + "px" : ""; el.classList.toggle("mw-ifix", !!h); }
+  const k = items.indexOf(el), o = (S.i[k] = { ...S.i[k] }), g = rowOf(el);
+  if (h !== undefined && g) setRH(g, h);
+  else if (h !== undefined) { o.h = h || undefined; el.style.height = h ? h + "px" : ""; el.classList.toggle("mw-ifix", !!h); }
   if (w !== undefined) { o.w = w || undefined; el.style.width = w ? w + "px" : ""; el.style.maxWidth = w ? "100%" : ""; }
   if (!o.h && !o.w) delete S.i[k];
+  queueFit();
 }
-function setG(g, R) { const k = rows.indexOf(g); if (R) S.g[k] = R; else delete S.g[k]; g.style.setProperty("--cols", R ? R.map((x) => `minmax(0,${x}fr)`).join(" ") : ""); g.classList.toggle("mw-row", !!R); }
+function setG(g, R) { const k = rows.indexOf(g); if (R) S.g[k] = R; else delete S.g[k]; g.style.setProperty("--cols", R ? R.map((x) => `minmax(0,${x}fr)`).join(" ") : ""); g.classList.toggle("mw-row", !!R); queueFit(); }
 function apply(L) {
   items.forEach((el) => { el.style.height = el.style.width = el.style.maxWidth = ""; el.classList.remove("mw-ifix", "mw-fixed"); });
-  rows.forEach((g) => { g.style.removeProperty("--cols"); g.classList.remove("mw-row"); });
-  S.i = {}; S.g = {}; S.h = {}; S.o = {};
+  rows.forEach((g) => { g.style.removeProperty("--cols"); g.style.removeProperty("--rh"); g.classList.remove("mw-row", "mw-rowfix"); });
+  S.i = {}; S.g = {}; S.h = {}; S.o = {}; S.rh = {};
   hosts.forEach((h, k) => { const o = (L.o || {})[k], want = o ? o.map((i) => items[i]) : DEFO[k]; place(h, want); if (o) S.o[k] = o; });
   for (const k of Object.keys(zones)) for (const id of (L.z && L.z[k]) || []) { const el = document.getElementById(id); if (el && el.matches(TOP)) zones[k].append(el); }
   setR(L.r == null ? null : L.r);
   panels.forEach((p) => { setH(p, (L.h || {})[p.id] || 0); setC(p, (L.c || []).includes(p.id)); });
   for (const [k, o] of Object.entries(L.i || {})) if (items[k]) setI(items[k], o.h, o.w);
   for (const [k, R] of Object.entries(L.g || {})) if (rows[k]) setG(rows[k], R);
-  bars();
+  for (const [k, h] of Object.entries(L.rh || {})) if (rows[k]) setRH(rows[k], h);
+  bars(); refit();
 }
 
 // A divider bar sits under every panel: drag it (or use Up/Down when focused) to make that panel taller or shorter.
@@ -136,8 +145,14 @@ items.filter(movable).forEach((el) => {
 const rowOf = (el) => rows.find((g) => g === el.parentElement);
 const kids = (g) => [...g.children].filter((n) => items.includes(n));
 const norm = (g) => { const w = kids(g).map((n) => n.getBoundingClientRect().width), t = w.reduce((a, b) => a + b, 0); return w.map((x) => x / t); };
-function sizeTo(el, w, h, R0, w0) {
-  if (h != null) { h = Math.max(60, Math.round(h)); if (el.matches(TOP)) setH(el, h); else setI(el, h); }
+const panelOf = (el) => el.closest("section.panel.mw-fixed");
+function sizeTo(el, w, h, R0, w0, ph, h0) {
+  if (h != null) {
+    h = Math.max(60, Math.round(h)); const p = panelOf(el);
+    if (el.matches(TOP)) setH(el, h);
+    else if (p && ph != null) setH(p, Math.max(120, Math.round(ph + h - h0)));   // cards fill a panel that has a height, so their height is the panel's
+    else setI(el, h);
+  }
   if (w == null || Math.abs(w - w0) < 2) return;
   const g = rowOf(el); if (!g) return setI(el, undefined, Math.max(120, Math.round(w)));
   const sib = kids(g), k = sib.indexOf(el), j = k < sib.length - 1 ? k + 1 : k - 1; if (j < 0) return;
@@ -149,16 +164,40 @@ items.forEach((el) => {
   c.setAttribute("role", "separator"); c.setAttribute("aria-label", "Resize this card"); el.classList.add("mw-item"); el.append(c);
   c.addEventListener("pointerdown", (e) => {
     e.preventDefault(); e.stopPropagation(); c.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
-    const x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(), g = rowOf(el), R0 = g && norm(g);
-    c.onpointermove = (ev) => sizeTo(el, r.width + ev.clientX - x0, r.height + ev.clientY - y0, R0, r.width);
+    const x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(), g = rowOf(el), R0 = g && norm(g), pp = panelOf(el), ph = pp && pp.getBoundingClientRect().height;
+    c.onpointermove = (ev) => sizeTo(el, r.width + ev.clientX - x0, r.height + ev.clientY - y0, R0, r.width, ph, r.height);
     c.onpointerup = () => { c.onpointermove = c.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
   });
   c.addEventListener("keydown", (e) => {
     const m = { ArrowRight: [24, 0], ArrowLeft: [-24, 0], ArrowDown: [0, 24], ArrowUp: [0, -24] }[e.key]; if (!m) return; e.preventDefault();
-    const r = el.getBoundingClientRect(), g = rowOf(el); sizeTo(el, r.width + m[0], r.height + m[1], g && norm(g), r.width); save();
+    const r = el.getBoundingClientRect(), g = rowOf(el), pp = panelOf(el); sizeTo(el, r.width + m[0], r.height + m[1], g && norm(g), r.width, pp && pp.getBoundingClientRect().height, r.height); save();
   });
   c.addEventListener("dblclick", () => { if (el.matches(TOP)) setH(el, 0); else setI(el, 0); setI(el, undefined, 0); const g = rowOf(el); if (g) setG(g, null); save(); });
 });
+
+// Fit. Loose text (such as a screen's caption) gets a span so it scales with its card.
+items.forEach((el) => [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.textContent.trim()) { const t = Object.assign(document.createElement("span"), { className: "mw-t" }); n.before(t); t.append(n); } }));
+const fitOK = (el) => !isTop(el) && !el.matches(".hero,.mw-pane");
+const forced = (el) => el.classList.contains("mw-ifix") || !!panelOf(el) || !!rowOf(el)?.classList.contains("mw-rowfix");
+const zoomKids = (el, z) => [...el.children].forEach((c) => { if (!c.matches(SKIP)) c.style.zoom = z === 1 ? "" : String(z); });
+const fits = (m) => m.scrollHeight <= m.clientHeight + 1 && m.scrollWidth <= m.clientWidth + 1;
+// Cards of one group (a row, a list, a panel's body) share one scale: the largest at which every card fits, so text stays even across a row.
+function refit() {
+  const groups = new Map();
+  for (const el of items) { if (isTop(el)) continue; const f = forced(el); el.classList.toggle("mw-forced", f); if (!fitOK(el)) continue; if (!f || !el.offsetHeight) { zoomKids(el, 1); continue; } const h = el.parentElement; (groups.get(h) || groups.set(h, []).get(h)).push(el); }
+  for (const [h, ms] of groups) {
+    const set = (z) => ms.forEach((m) => zoomKids(m, z));
+    const ok = () => ms.every(fits) && h.scrollWidth <= h.clientWidth + 1 && h.scrollHeight <= h.clientHeight + 1;
+    let lo = ZMIN, hi = ZMAX; set(hi); if (ok()) continue; set(lo); if (!ok()) continue;
+    for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; set(mid); if (ok()) lo = mid; else hi = mid; }
+    set(lo);
+  }
+}
+// Anything that changes a panel's size (a column drag, a panel moving, the window) refits.
+if (window.ResizeObserver) { const ro = new ResizeObserver(queueFit); panels.forEach((p) => ro.observe(p)); ro.observe(board); }
+// Content that arrives later (web fonts, covers, search results, the chat) refits too. Only added or removed nodes and text count, so the scaling itself never re-triggers it.
+document.fonts?.ready.then(queueFit); addEventListener("load", queueFit);
+new MutationObserver(queueFit).observe(document.querySelector("main"), { childList: true, subtree: true, characterData: true });
 
 // Column divider between the left and right stacks.
 const split = Object.assign(document.createElement("div"), { className: "mw-split", tabIndex: 0, title: "Drag to make the columns wider or narrower, double-click to reset" });

@@ -51,3 +51,46 @@ body.mw-dragging2{user-select:none;cursor:grabbing}
 .devs{flex-wrap:wrap}.dev,.dev .scr{max-width:100%}
 @media(max-width:560px){.devs{flex-direction:column;align-items:center}}
 .nav a.l{white-space:nowrap}
+
+/* ---- Compact top bar: smaller buttons, links and brand ---- */
+@media(min-width:901px){.nav .wrap{height:38px}}
+.nav .wrap{gap:12px}
+.brand{font-size:.88rem;gap:6px}.brand i{width:16px;height:16px}.brand i::after{inset:5px}
+.nav a.l{font-size:.72rem;letter-spacing:.07em}
+.tog,.themes{gap:4px}
+.tog button,.themes button{font-size:.64rem;line-height:1.5;padding:2px 9px;letter-spacing:.06em}
+.ticket{top:50px}
+@media(max-width:760px){.tog button,.themes button{font-size:.6rem;padding:2px 7px}}
+@media (pointer:coarse){.tog button,.themes button{padding:5px 10px}}
+
+/* ---- Fill: a panel or card that has been given a height makes its contents use it, so no blank space is left ---- */
+/* Panels: header and notes keep their height, the body takes the rest. */
+section.panel.mw-fixed{display:flex;flex-direction:column}
+section.panel.mw-fixed>*{flex:none}
+section.panel.mw-fixed>:is(.feat,.cards,.devs,.brief-grid,#agent-app,#xs-out,#xa-list){flex:1 1 0;min-height:0}
+/* Cards stretch to fill their track and may shrink below their natural size (refit then scales their contents down). */
+section.panel.mw-fixed .feat,section.panel.mw-fixed .cards{grid-auto-rows:minmax(0,1fr)}
+section.panel.mw-fixed .brief-grid{grid-auto-rows:minmax(0,auto)}
+section.panel.mw-fixed .devs{align-items:stretch}
+section.panel.mw-fixed .dev{justify-content:center;min-height:0}
+/* A row whose height was set by dragging one of its cards: the neighbours stretch to it. */
+.mw-rowfix{grid-auto-rows:var(--rh)}
+section.panel.mw-fixed .mw-rowfix{grid-auto-rows:minmax(0,1fr)}
+.mw-rowfix>.mw-item{min-height:0}
+.mw-forced:not(.mw-pane):not(.hero){overflow:auto;min-height:0}
+.mw-t{display:block}
+/* Search: the results area is a well that fills the panel. */
+section.panel.mw-fixed #xs-out{overflow:auto;border:1px dashed var(--pg-border);border-radius:10px;padding:8px}
+section.panel.mw-fixed #xs-out:empty::before{content:"Results appear here";color:var(--pg-muted);font-size:.82rem}
+/* Agents list: rows share the height. */
+section.panel.mw-fixed #xa-list{display:flex;flex-direction:column;overflow:auto}
+section.panel.mw-fixed .xa-row{flex:1 0 auto}
+/* Assistant: the chat and agents panes (and the chat's message list) take the height they are given. */
+#assistant.mw-fixed #agent-app{display:flex;flex-direction:column;overflow:auto}
+#assistant.mw-fixed #agent-app>*{flex:none}
+#assistant.mw-fixed #agent-app>.assistant-panels{flex:1 1 0;min-height:0}
+#assistant.mw-fixed .assistant-panels{grid-auto-rows:minmax(0,1fr)}
+.mw-pane.mw-forced{display:flex;flex-direction:column;min-height:0}
+.mw-pane.mw-forced>[data-ns-slot]{flex:1 1 0;height:auto!important;min-height:0;display:flex;flex-direction:column}
+.mw-pane.mw-forced>[data-ns-slot]>*{flex:1 1 0;min-height:0!important}
+#agent-app .mw-pane.mw-forced .ns-chat{min-height:0}
