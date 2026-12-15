@@ -19,12 +19,14 @@ function drone(c, x, y, s, t, a, d) {
 }
 
 // Hero layer: drones (click one to turn it into music), a rare missile, comets. Calm by default, busier with the slider.
+let seeded = false;
 export function heroFx(c, w, h, d, t, col, on) {
   const hz = h * 0.62, k = fx.tension;
+  if (!seeded && w > 1) { seeded = true; hd.push({ x: w * 0.22, y: 0.3 * hz, v: 0.45 * d, p: 1, s: 1.1 }); hc.push({ x: w * 0.55, y: 0.06 * h, a: 2.65, v: 2.2 * d }); }   // something is already moving when the page opens
   if (on) {
-    if (hd.length < 1 + k * 4 && Math.random() < 0.002 + k * 0.006) hd.push({ x: -20 * d, y: rnd(0.08, 0.5) * hz, v: rnd(0.3, 0.7) * d, p: rnd(0, 6), s: rnd(0.8, 1.2) });
+    if (hd.length < 1 + k * 4 && Math.random() < 0.004 + k * 0.006) hd.push({ x: -20 * d, y: rnd(0.08, 0.5) * hz, v: rnd(0.3, 0.7) * d, p: rnd(0, 6), s: rnd(0.8, 1.2) });
     if (!ms.length && Math.random() < 0.0004 + k * 0.003) ms.push({ x: rnd(0.05, 0.4) * w, y: 0.05 * h, vx: 3.4 * d, vy: 1.3 * d });
-    if (hc.length < 1 && Math.random() < 0.003) hc.push({ x: rnd(0.3, 1) * w, y: rnd(0.02, 0.2) * h, a: rnd(2.5, 2.9), v: 2.4 * d });
+    if (hc.length < 1 && Math.random() < 0.005) hc.push({ x: rnd(0.3, 1) * w, y: rnd(0.02, 0.2) * h, a: rnd(2.5, 2.9), v: 2.4 * d });
   }
   hc = hc.filter((o) => { if (on) { o.x += Math.cos(o.a) * o.v; o.y += Math.sin(o.a) * o.v; } comet(c, o.x, o.y, o.a, 150 * d, 0.8, d, col); return o.x > -160 * d && o.y < hz; });
   hd = hd.filter((o) => { if (on) o.x += o.v; o.dy = o.y + Math.sin(t / 40 + o.p) * 5 * d; drone(c, o.x, o.dy, o.s, t, 0.6, d); return o.x < w + 30 * d; });
@@ -58,7 +60,7 @@ export function pageFx(c, w, h, d, t, col, on) {
     if (pd.length < 1 + fx.tension * 2 && Math.random() < 0.0015) pd.push({ x: -20 * d, y: rnd(0.15, 0.85) * h, v: rnd(0.25, 0.5) * d, p: rnd(0, 6) });
     if (!pc.length && Math.random() < 0.0015) pc.push({ x: rnd(0.4, 1) * w, y: -10 * d, a: rnd(1.9, 2.4), v: 1.6 * d });
   }
-  c.save(); c.strokeStyle = `rgba(${col},.12)`; c.lineWidth = 1.4;
+  c.save(); c.strokeStyle = `rgba(${col},.17)`; c.lineWidth = 1.5;
   INST.forEach(([k, x, y, r, s], i) => {
     c.save(); c.translate(x * w - fx.px * 30 * d * (i + 1) * 0.6, y * h + Math.sin(t / 180 + i * 2) * 12 * d - fx.py * 24 * d); c.rotate(r + Math.sin(t / 300 + i) * 0.15); c.scale(s * d, s * d);
     c.beginPath(); SHAPES[k](c); c.stroke(); c.restore();

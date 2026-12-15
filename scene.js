@@ -95,7 +95,7 @@ function setMood(name) {
 canvas.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(), d = devicePixelRatio; if (on && t % 4 === 0) ripple((e.clientX - r.left) * d, (e.clientY - r.top) * d); if (on && t % 25 === 0) note((e.clientX - r.left) * d, (e.clientY - r.top) * d); });
 document.querySelectorAll(".moods button").forEach((b) => b.addEventListener("click", () => setMood(b.dataset.m)));
 window.addEventListener("mw-atmosphere", (e) => setMood(e.detail));
-new ResizeObserver(size).observe(canvas); addEventListener("resize", size); size(); setMood("moonlit"); setMotion(on);
+new ResizeObserver(size).observe(canvas); addEventListener("resize", size); size(); setMood("moonlit");
 
 // Click the scene: a drone turns into music, the moon calms things, the sky launches a comet, the water plays a note.
 const tens = document.getElementById("tens"), turned = document.getElementById("turned"), mot = document.getElementById("mot");
@@ -117,6 +117,7 @@ function setMotion(v) {
   cancelAnimationFrame(rid); frame();
 }
 mot.addEventListener("click", () => setMotion(!on));
+setMotion(on);   // starts the loop; must come after the buttons above exist
 
 // Brief builder: live text, copy, and the form link only once it is a real URL.
 const ids = ["recipient", "occasion", "mood", "language", "story"];
