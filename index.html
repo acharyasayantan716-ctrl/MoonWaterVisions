@@ -19,6 +19,7 @@
 <script type="module" src="covers.js"></script>
 <script type="module" src="chatplus.js"></script>
 <script type="module" src="layout.js"></script>
+<script type="module" src="competition.js"></script>
 
 </head>
 <body>
@@ -54,6 +55,30 @@
 <label>Language<select id="b-language"><option>Bengali</option><option>Bengali with some English</option></select></label>
 <label>Memories, names, lines to include<textarea id="b-story" rows="4"></textarea></label></div>
 <div class="ticket"><small>Your brief</small><div id="brief-out" aria-live="polite"></div><button type="button" class="btn p" id="copy-brief">Copy brief</button> <a id="form-link" class="btn g" target="_blank" rel="noopener noreferrer" style="color:var(--pg-fg);border-color:var(--pg-border)" data-form="https://docs.google.com/forms/d/e/1FAIpQLSdGJguCYuj5fr7U2tejxWbyllrTuF6ZHAiayXn3Zq4r8RRiGQ/viewform" href="https://docs.google.com/forms/d/e/1FAIpQLSdGJguCYuj5fr7U2tejxWbyllrTuF6ZHAiayXn3Zq4r8RRiGQ/viewform">Open the Google Form</a></div></div></section>
+<section id="competition" class="panel contest" aria-labelledby="contest-heading">
+  <div class="sh"><h2 id="contest-heading">Devpost submission studio</h2><span class="contest-kicker">COMPETITION WORKSPACE</span></div>
+  <p class="sub">Turn the working site into a clear project story. Draft locally, track evidence, and copy a Devpost-ready outline when it is ready.</p>
+  <div class="contest-grid">
+    <div class="contest-editor">
+      <label>Project title<input id="dp-title" value="Moonwater Visions — an agentic Bengali music experience" maxlength="120"></label>
+      <label>One-line pitch<input id="dp-tagline" value="A living music portfolio where a browser-based AI assistant can explore releases, shape the atmosphere and help draft a Bengali song brief." maxlength="220"></label>
+      <label>Problem<textarea id="dp-problem" rows="2">Independent musicians often have fragmented portfolios: music, context, formats and audience interaction live in separate places.</textarea></label>
+      <label>What we built<textarea id="dp-solution" rows="3">Moonwater Visions brings releases, video formats, site search and a browser-based assistant into one responsive experience. The assistant can answer from the site's own content, spotlight releases, change the visual mood and help draft a custom-song brief. Visitors bring their own AI provider key; the site does not pretend to host a public MCP endpoint.</textarea></label>
+      <label>How it was built<textarea id="dp-tech" rows="2">A lightweight web experience with modular JavaScript, CSS-driven themes and motion, local layout controls, structured site data and a client-side assistant runtime.</textarea></label>
+      <div class="contest-actions"><button class="btn p" id="dp-copy" type="button">Copy Devpost draft</button><span id="dp-status" role="status" aria-live="polite">Draft stays in this browser.</span></div>
+    </div>
+    <aside class="contest-checks">
+      <div class="contest-progress"><strong id="dp-count">0 / 6</strong><span>evidence items ready</span><div class="contest-track"><i id="dp-progress"></i></div></div>
+      <label class="contest-check"><input type="checkbox" data-dp-check="demo"> <span><b>Demo video</b><small>Show the assistant, release spotlight and mood controls.</small></span></label>
+      <label class="contest-check"><input type="checkbox" data-dp-check="screens"> <span><b>Screenshots</b><small>Capture desktop, narrow layout and mobile states.</small></span></label>
+      <label class="contest-check"><input type="checkbox" data-dp-check="readme"> <span><b>README and setup</b><small>Explain architecture, provider-key setup and local run steps.</small></span></label>
+      <label class="contest-check"><input type="checkbox" data-dp-check="tech"> <span><b>Tech proof</b><small>List the actual stack, constraints and what runs in-browser.</small></span></label>
+      <label class="contest-check"><input type="checkbox" data-dp-check="testing"> <span><b>Test pass</b><small>Verify resizing, keyboard access and core assistant flows.</small></span></label>
+      <label class="contest-check"><input type="checkbox" data-dp-check="credits"> <span><b>Credits and permissions</b><small>Confirm ownership, AI disclosures and asset/music rights.</small></span></label>
+      <p class="contest-note">Checklist state and draft fields are saved only in this browser. This tool prepares your entry; it does not submit to Devpost or verify contest eligibility.</p>
+    </aside>
+  </div>
+</section>
 </div></div>
 </main>
 <footer><div class="wrap">Liberated Vibes Moonwatervisions · Kolkata · An open agentic website: the assistant runs in your browser, on your own AI key.</div></footer>

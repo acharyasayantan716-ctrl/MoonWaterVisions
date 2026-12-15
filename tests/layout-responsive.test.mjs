@@ -22,3 +22,21 @@ test("nested layout surfaces are observed for immediate resize propagation", () 
   assert.match(js, /new ResizeObserver\(\(\) => \{ refit\(\); queueFit\(\); \}\)/);
   assert.match(js, /\.cards,\.feat,\.devs,\.brief-grid,\.assistant-panels,\.mw-pane/);
 });
+
+test("release cards preserve vinyl proportions and collapse before card content is squeezed", () => {
+  assert.match(css, /#releases \.release[^}]*grid-template-columns:clamp\(92px,34%,124px\) minmax\(0,1fr\)/);
+  assert.match(css, /#releases \.release>\.cover[^}]*aspect-ratio:1\/1/);
+  assert.match(css, /#releases \.cover \.disc[^}]*aspect-ratio:1\/1/);
+  assert.match(css, /@container \(max-width:620px\)\{#releases \.cards\{grid-template-columns:minmax\(0,1fr\)!important\}\}/);
+  assert.match(css, /#releases\.mw-fixed \.cards\{flex:0 0 auto;grid-auto-rows:minmax\(132px,auto\)/);
+});
+
+test("Devpost workspace is included as a movable panel and has a local checklist", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../competition.js", import.meta.url), "utf8");
+  assert.match(html, /id="competition"/);
+  assert.match(html, /id="dp-copy"/);
+  assert.match(html, /data-dp-check="demo"/);
+  assert.match(app, /mw-devpost-draft-v1/);
+  assert.match(app, /navigator\.clipboard\.writeText/);
+});

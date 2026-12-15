@@ -33,3 +33,10 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 ## Roadmap to submit
 
 First join the hackathon on Devpost and read the rules page. Second, correct the content and deploy the site over HTTPS. Third, run the build check, the tests and check_partner against the live URL. Fourth, record a video under two minutes that shows the site running in a browser with you speaking over it (not an AI voice), upload it publicly to YouTube, and avoid copyrighted music. Fifth, take screenshots. Sixth, fill the Devpost form with the live site URL, a text description, the YouTube link and the screenshots, and submit well before 11 January 2027 at 16:00 UTC. If you used Mozilla Otari, also give your Otari account email and a sentence on one problem you hit. The judges score technical implementation, design, potential impact and quality of the idea, so the stretch goals are to let the assistant call another agentic website and to share a read through bridge/bridge-actions.js.
+
+## v30 — responsive release cards and Devpost workspace
+
+- Release cards now use a constrained two-column layout internally, with a square vinyl-art window and a centered, proportional record. Narrow release panels collapse to one card per row before labels and artwork become cramped.
+- Fixed-height release panels keep natural card heights and scroll rather than forcing every card into an undersized equal-height track.
+- Added the Devpost Submission Studio: editable project story fields, a six-item evidence checklist, local browser persistence, and a copyable Markdown draft. It prepares submission material but does not submit to Devpost or claim contest eligibility.
+- Responsive CSS and submission-studio structure are covered by the expanded layout tests.
