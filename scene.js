@@ -10,12 +10,13 @@ const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mood = MOODS.moonlit, ripples = [], t = 0;
-function size() { canvas.width = canvas.clientWidth * devicePixelRatio; canvas.height = canvas.clientHeight * devicePixelRatio; }
+function size() { canvas.width = Math.max(1, canvas.clientWidth) * devicePixelRatio; canvas.height = Math.max(1, canvas.clientHeight) * devicePixelRatio; if (still) frame(); }
 function ripple(x, y) { ripples.push({ x, y, r: 0 }); if (ripples.length > 24) ripples.shift(); }
 function frame() {
   const w = canvas.width, h = canvas.height, d = devicePixelRatio;
   ctx.fillStyle = mood.sky; ctx.fillRect(0, 0, w, h);
-  const mx = w / 2, my = h * 0.38, mr = h * 0.17;
+  const mx = w * 0.72, my = h * 0.34, mr = Math.min(h * 0.16, w * 0.12);
+  for (let i = 0; i < 70; i++) { ctx.fillStyle = `rgba(255,255,255,${0.15 + ((i * 37) % 10) / 20})`; ctx.fillRect(((i * 97) % 100) / 100 * w, ((i * 53) % 55) / 100 * h, d, d); }
   ctx.fillStyle = mood.moon; ctx.shadowColor = mood.moon; ctx.shadowBlur = 40 * d;
   ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
   for (let i = 0; i < 14; i++) {            // reflection broken by waves
@@ -31,7 +32,7 @@ function setMood(name) { if (MOODS[name]) { mood = MOODS[name]; document.querySe
 canvas.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); if (!still && t % 4 === 0) ripple((e.clientX - r.left) * devicePixelRatio, (e.clientY - r.top) * devicePixelRatio); });
 document.querySelectorAll(".moods button").forEach((b) => b.addEventListener("click", () => setMood(b.dataset.m)));
 window.addEventListener("mw-atmosphere", (e) => setMood(e.detail));
-addEventListener("resize", size); size(); setMood("moonlit"); frame();
+new ResizeObserver(size).observe(canvas); size(); setMood("moonlit"); frame();
 
 // Brief builder: live text, copy, and the form link only once it is a real URL.
 const ids = ["recipient", "occasion", "mood", "language", "story"];
@@ -46,3 +47,15 @@ document.getElementById("copy-brief").addEventListener("click", async (e) => {
 });
 const link = document.getElementById("form-link");
 if (/^https:\/\//.test(link.dataset.form)) link.href = link.dataset.form; else link.textContent = "Google Form link coming soon";
+
+// Quick-try buttons put a sample question in the chat box. The visitor still presses Send.
+document.querySelectorAll(".try").forEach((b) => b.addEventListener("click", () => {
+  const box = document.getElementById("ns-input");
+  document.getElementById("assistant").scrollIntoView({ behavior: "smooth" });
+  if (box) { box.value = b.dataset.q; box.dispatchEvent(new Event("input", { bubbles: true })); setTimeout(() => box.focus(), 500); }
+}));
+// A release gets a Watch button once site-content.json gives it a "watch" https link.
+fetch("site-content.json").then((r) => r.json()).then((c) => (c.records.releases || []).forEach((r) => {
+  const a = document.querySelector(`[data-watch="${r.id}"]`);
+  if (a && /^https:\/\//.test(r.watch || "")) { a.href = r.watch; a.classList.add("on"); }
+})).catch(() => {});
