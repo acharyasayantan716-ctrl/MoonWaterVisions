@@ -1,17 +1,31 @@
 // Dockable layout, Photoshop style. Panels: drag the grip to move, pull the bars and the column divider to resize, fold, reset.
 // Cards and sub-sections: a corner grip on each resizes it in both directions; neighbours in a row trade width so the row stays tidy.
 // Saved per screen size (phone, tablet, desktop) in this browser only.
-const TOP = "section.panel[id]", ROWS = [".feat", ".brief-grid"];
-const ITEMS = TOP + ", .feat>.f, .cards>.release, .devs>.dev, .brief-grid>div";
+const TOP = "section.panel[id]", ROWS = [".feat", ".brief-grid", ".assistant-panels"];
+// The chat and agents panes are filled in by the runtime, so each is wrapped in a pane that layout can size and move.
+document.querySelectorAll(".assistant-panels>[data-ns-slot]").forEach((s) => { const w = Object.assign(document.createElement("div"), { className: "mw-pane" }); s.before(w); w.append(s); });
+// New kinds of item are always listed last, so layouts saved earlier keep their numbering.
+const OLD = TOP + ", .feat>.f, .cards>.release, .devs>.dev, .brief-grid>div", NEW = ".assistant-panels>.mw-pane, header.hero";
 const cls = () => (innerWidth <= 760 ? "phone" : innerWidth <= 1100 ? "tablet" : "desktop");
 let cur = cls();
 const board = document.querySelector(".board"), bl = board.querySelector(".bl"), br = board.querySelector(".br"), about = document.getElementById("about");
 const top = Object.assign(document.createElement("div"), { className: "mw-zone" }); about.before(top); top.append(about);
 const zones = { top, bl, br }; Object.entries(zones).forEach(([k, z]) => { z.classList.add("mw-zone"); z.dataset.z = k; });
-const panels = [...document.querySelectorAll(TOP)], items = [...document.querySelectorAll(ITEMS)], rows = ROWS.map((s) => document.querySelector(s)).filter(Boolean);
+const panels = [...document.querySelectorAll(TOP)], items = [...document.querySelectorAll(OLD), ...document.querySelectorAll(NEW)], rows = ROWS.map((s) => document.querySelector(s)).filter(Boolean);
 const ids = (z) => [...z.children].filter((c) => c.matches(TOP)).map((c) => c.id);
 const DEF = { top: ids(top), bl: ids(bl), br: ids(br) };
-const S = { r: null, h: {}, c: [], i: {}, g: {} };
+const S = { r: null, h: {}, c: [], i: {}, g: {}, o: {} };
+const isTop = (n) => n.matches(TOP), movable = (n) => items.includes(n) && !isTop(n) && !n.matches(".ticket");
+const hosts = [...new Set(items.filter((n) => !isTop(n)).map((n) => n.parentElement))];
+const DEFO = hosts.map((h) => [...h.children].filter((n) => items.includes(n)));
+// Put a container's cards in a given order without touching anything else inside it.
+function place(h, order) {
+  const cur = [...h.children].filter((n) => items.includes(n));
+  if (order.length !== cur.length || !order.every((n) => cur.includes(n))) return;
+  const marks = cur.map((n) => { const m = document.createComment(""); n.before(m); return m; });
+  order.forEach((n, i) => marks[i].replaceWith(n));
+}
+function setO(h) { const k = hosts.indexOf(h), cur = [...h.children].filter((n) => items.includes(n)); if (cur.every((n, i) => n === DEFO[k][i])) delete S.o[k]; else S.o[k] = cur.map((n) => items.indexOf(n)); }
 const save = () => { try { localStorage.setItem("mw-layout-" + cur, JSON.stringify({ z: { top: ids(top), bl: ids(bl), br: ids(br) }, ...S })); } catch {} };
 const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
 
@@ -35,7 +49,8 @@ function setG(g, R) { const k = rows.indexOf(g); if (R) S.g[k] = R; else delete 
 function apply(L) {
   items.forEach((el) => { el.style.height = el.style.width = el.style.maxWidth = ""; el.classList.remove("mw-ifix", "mw-fixed"); });
   rows.forEach((g) => { g.style.removeProperty("--cols"); g.classList.remove("mw-row"); });
-  S.i = {}; S.g = {}; S.h = {};
+  S.i = {}; S.g = {}; S.h = {}; S.o = {};
+  hosts.forEach((h, k) => { const o = (L.o || {})[k], want = o ? o.map((i) => items[i]) : DEFO[k]; place(h, want); if (o) S.o[k] = o; });
   for (const k of Object.keys(zones)) for (const id of (L.z && L.z[k]) || []) { const el = document.getElementById(id); if (el && el.matches(TOP)) zones[k].append(el); }
   setR(L.r == null ? null : L.r);
   panels.forEach((p) => { setH(p, (L.h || {})[p.id] || 0); setC(p, (L.c || []).includes(p.id)); });
@@ -92,6 +107,29 @@ panels.forEach((p) => {
     bars(); grip.focus(); save();
   });
   bar.lastChild.addEventListener("click", () => { setC(p, !p.classList.contains("mw-c")); save(); });
+});
+
+// Move handle on every card: drag it onto another card in the same group to swap places, or use the arrow keys when it has focus.
+items.filter(movable).forEach((el) => {
+  const host = el.parentElement; if ([...host.children].filter(movable).length < 2) return;
+  const g = Object.assign(document.createElement("button"), { type: "button", className: "mw-ig", textContent: "⠿", title: "Drag to move this card (arrow keys work too)" });
+  g.setAttribute("aria-label", "Move this card: drag, or use the arrow keys"); el.append(g);
+  let tgt = null, after = false; const clear = () => { document.querySelectorAll(".mw-b,.mw-a").forEach((n) => n.classList.remove("mw-b", "mw-a")); };
+  g.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); e.stopPropagation(); g.setPointerCapture(e.pointerId); el.classList.add("mw-lift"); document.body.classList.add("mw-dragging2"); });
+  g.addEventListener("pointermove", (e) => {
+    if (!el.classList.contains("mw-lift")) return; clear(); tgt = null;
+    const t = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n !== el && n.parentElement === host && movable(n)); if (!t) return;
+    const r = t.getBoundingClientRect(), a = el.getBoundingClientRect(), side = Math.abs(r.top - a.top) < r.height / 2;
+    after = side ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2; tgt = t; t.classList.add(after ? "mw-a" : "mw-b");
+  });
+  const end = (drop) => { el.classList.remove("mw-lift"); document.body.classList.remove("mw-dragging2"); clear();
+    if (drop && tgt) { const cur = [...host.children].filter((n) => items.includes(n)).filter((n) => n !== el); cur.splice(cur.indexOf(tgt) + (after ? 1 : 0), 0, el); place(host, cur); setO(host); save(); } tgt = null; };
+  g.addEventListener("pointerup", () => end(true)); g.addEventListener("pointercancel", () => end(false));
+  g.addEventListener("keydown", (e) => {
+    const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault();
+    const cur = [...host.children].filter((n) => items.includes(n)), mv = cur.filter(movable), j = mv.indexOf(el) + d; if (j < 0 || j >= mv.length) return;
+    const a = cur.indexOf(el), b = cur.indexOf(mv[j]); [cur[a], cur[b]] = [cur[b], cur[a]]; place(host, cur); setO(host); save(); g.focus();
+  });
 });
 
 // Corner grip on every card and panel: width and height together. In a row, the next card gives or takes the width.

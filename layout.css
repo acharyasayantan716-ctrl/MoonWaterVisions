@@ -32,3 +32,22 @@ body.mw-sizing{user-select:none;cursor:ns-resize}
 @media (pointer:coarse){.mw-hs{height:26px}.mw-corner{width:32px;height:32px;opacity:.7}.mw-bar button{width:38px;height:38px}}
 html{-webkit-text-size-adjust:100%}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.mw-split{display:none}}
+
+/* Move handles and drop cues for cards; the chat and agents panes; the hero. */
+.mw-ig{position:absolute;top:6px;left:6px;width:26px;height:26px;padding:0;border-radius:8px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:grab;touch-action:none;font:14px/1 var(--mw-ui);opacity:0;z-index:4;transition:opacity .2s,border-color .2s}
+.mw-item:hover>.mw-ig,.mw-ig:focus-visible,.mw-lift>.mw-ig{opacity:1}
+.mw-ig:hover,.mw-ig:focus-visible{border-color:var(--pg-accent);color:var(--pg-fg)}
+.mw-b{box-shadow:-4px 0 0 var(--pg-accent),0 -4px 0 -1px transparent}
+.mw-a{box-shadow:4px 0 0 var(--pg-accent)}
+body.mw-dragging2{user-select:none;cursor:grabbing}
+.mw-pane{position:relative;min-width:0}
+.mw-pane>[data-ns-slot]{height:100%}
+.hero.mw-ifix{overflow:hidden;min-height:0}
+@media(max-width:760px){.mw-row{grid-template-columns:minmax(0,1fr)!important}}
+@media (pointer:coarse){.mw-ig{width:38px;height:38px;opacity:.7}}
+/* Phones: the top bar wraps onto a second line instead of running off the screen, and stops sticking so it does not eat the view. */
+@media(max-width:900px){.nav{position:static}.nav .wrap{height:auto;flex-wrap:wrap;row-gap:6px;padding-block:8px}.tog,.themes{flex-wrap:wrap;max-width:100%;overflow:visible}}
+/* Device frames in the formats panel never run past the panel. */
+.devs{flex-wrap:wrap}.dev,.dev .scr{max-width:100%}
+@media(max-width:560px){.devs{flex-direction:column;align-items:center}}
+.nav a.l{white-space:nowrap}
