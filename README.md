@@ -49,3 +49,12 @@ First join the hackathon on Devpost and read the rules page. Second, correct the
 - The board stacks earlier on narrower viewports, and nested panels continue to use container queries so a manually narrowed panel reflows independently of the browser width.
 - Added the Creative Sparkboard to the left column: a local creative-brief builder for songs, videos, covers and release campaigns, plus a persistent four-point release-readiness checklist. It does not send data to a service.
 - Existing sections, themes, artwork, agent runtime, site data, and user-controlled layout persistence remain in place.
+
+
+## v33 responsive layout update
+
+- Release cards now use a responsive tile grid with isolated vinyl artwork and a dedicated text column, preventing records from covering song titles or descriptions.
+- Panel and card sizing now has a consolidated responsive CSS stability layer with safer minimum widths, mobile stacking, and bounded panel scrolling.
+- Added the Lyric & Signal Notebook to the left workspace. It supports quick creative prompts, local autosave, copy, and clear; notes stay in the current browser.
+- Existing themes, animation, assistant/provider setup, agent actions, releases, formats, custom-song brief, Creative Sparkboard, and competition workspace are retained.
+- Regression suite: `node --test tests/*.test.mjs` (19 tests passing).

@@ -23,15 +23,14 @@ test("nested layout surfaces are observed for immediate resize propagation", () 
   assert.match(js, /\.cards,\.feat,\.devs,\.brief-grid,\.assistant-panels,\.mw-pane/);
 });
 
-test("release cards remain a strict one-song-per-row list at every width", () => {
-  assert.match(css, /#releases \.cards\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-auto-flow:row/);
-  assert.match(css, /#releases \.release[^}]*width:100%/);
-  assert.match(css, /#releases \.release[^}]*grid-template-columns:clamp\(88px,22%,132px\) minmax\(0,1fr\)/);
-  assert.match(css, /#releases \.cover[^}]*aspect-ratio:1\/1/);
-  assert.match(css, /#releases \.cover \.disc\{[\s\S]*?aspect-ratio:1\/1/);
-  assert.match(css, /@media\s*\(max-width:560px\)\{[\s\S]*?#releases \.cards\{grid-template-columns:minmax\(0,1fr\)!important;/);
+test("release cards use responsive tiles with isolated artwork and readable copy", () => {
+  assert.match(css, /#releases \.cards\{display:grid!important;grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,260px\),1fr\)\)!important/);
+  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{display:grid!important/);
+  assert.match(css, /#releases \.release>\.rb[^}]*grid-column:2/);
+  assert.match(css, /#releases \.cover \.disc\{[^}]*left:50%/);
+  assert.match(css, /contain:paint;isolation:isolate/);
   assert.match(js, /el\.closest\("#releases"\)/);
-  assert.match(js, /Release rows always inherit the full width of #releases/);
+  assert.match(css, /@container \(max-width:520px\)/);
 });
 
 test("Devpost workspace is included as a movable panel and has a local checklist", () => {
@@ -65,4 +64,13 @@ test("creative sparkboard is present and its local checklist persists", () => {
   assert.match(html, /data-studio-check="audio"/);
   assert.match(studio, /mw-studio-checks-v1/);
   assert.match(studio, /navigator\.clipboard\.writeText/);
+});
+
+test("local lyric notebook is present and persists only in this browser", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const notes = readFileSync(new URL("../field-notes.js", import.meta.url), "utf8");
+  assert.match(html, /id="field-notes"/);
+  assert.match(html, /id="field-note-text"/);
+  assert.match(notes, /mw-field-notes-v1/);
+  assert.match(notes, /localStorage\.setItem/);
 });
