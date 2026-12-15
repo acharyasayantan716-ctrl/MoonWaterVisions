@@ -23,37 +23,42 @@ test("nested layout surfaces are observed for immediate resize propagation", () 
   assert.match(js, /\.cards,\.feat,\.devs,\.brief-grid,\.assistant-panels,\.mw-pane/);
 });
 
-test("release cards use responsive tiles with isolated artwork and readable copy", () => {
-  assert.match(css, /#releases \.cards\{display:grid!important;grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,260px\),1fr\)\)!important/);
-  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{display:grid!important/);
+test("release cards use a strict responsive row with isolated artwork and readable copy", () => {
+  assert.match(css, /#releases \.cards\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)!important/);
+  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{[\s\S]*?display:grid/);
   assert.match(css, /#releases \.release>\.rb[^}]*grid-column:2/);
-  assert.match(css, /#releases \.cover \.disc\{[^}]*left:50%/);
-  assert.match(css, /contain:paint;isolation:isolate/);
+  assert.match(css, /#releases \.cover \.disc\{[^}]*right:50%/);
+  assert.match(css, /#releases \.cover \.disc\{[\s\S]*?transform:translate\(50%,-50%\)/);
   assert.match(js, /el\.closest\("#releases"\)/);
-  assert.match(css, /@container \(max-width:520px\)/);
+  assert.match(css, /@container \(max-width:420px\)/);
 });
 
-test("Devpost workspace is included as a movable panel and has a local checklist", () => {
+test("YouTube Audience Lab replaces the submission workflow and reuses the connected assistant", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const app = readFileSync(new URL("../competition.js", import.meta.url), "utf8");
-  assert.match(html, /id="competition"/);
-  assert.match(html, /id="dp-copy"/);
-  assert.match(html, /data-dp-check="demo"/);
-  assert.match(app, /mw-devpost-draft-v1/);
-  assert.match(app, /navigator\.clipboard\.writeText/);
+  const app = readFileSync(new URL("../youtube-lab.js", import.meta.url), "utf8");
+  assert.match(html, /id="youtube-lab"/);
+  assert.match(html, /id="yl-generate"/);
+  assert.match(html, /Audience retention diagnosis/);
+  assert.doesNotMatch(html, /Devpost submission studio|id="competition"|dp-copy/);
+  assert.match(app, /#agent-app #ns-input/);
+  assert.match(app, /#agent-app #ns-send/);
+  assert.match(app, /mw-youtube-audience-lab-v1/);
+  assert.match(app, /localStorage\.setItem/);
+  assert.match(app, /Do not pretend to have watched the video or accessed YouTube Studio/);
+  assert.doesNotMatch(app, /API_KEY|apiKey|fetch\(/);
 });
 
 test("vinyl artwork is paint-contained and song copy owns a separate grid track", () => {
-  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{display:grid!important/);
-  assert.match(css, /contain:paint;isolation:isolate/);
+  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{\s*display:grid/);
+  assert.match(css, /#releases \.release,#releases \.release\.mw-forced\{[\s\S]*?overflow:hidden/);
   assert.match(css, /#releases \.release>\.rb[^}]*grid-column:2/);
-  assert.match(css, /#releases \.cover \.disc\{[^}]*left:50%;right:auto/s);
+  assert.match(css, /#releases \.cover \.disc\{[^}]*right:50%/s);
 });
 
 test("column resizing has safe bounds and responds to cancellation", () => {
   assert.match(js, /Math\.min\(0\.76, Math\.max\(0\.24, r\)\)/);
   assert.match(js, /split\.onpointerup = split\.onpointercancel/);
-  assert.match(css, /@media\(max-width:980px\)\{\.board\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /@media\(max-width:900px\)\{\.board\{grid-template-columns:minmax\(0,1fr\)\}/);
 });
 
 test("creative sparkboard is present and its local checklist persists", () => {

@@ -20,7 +20,7 @@ if (button && status && release && output && seed) {
     const deliverable = output.value;
     const context = seed.value.trim();
     const prompt = [
-      `Act as the creative director and competition strategist for MoonWaterVisions. Build this deliverable: ${deliverable}.`,
+      `Act as the creative director and release strategist for MoonWaterVisions. Build this deliverable: ${deliverable}.`,
       `Selected release: ${project}.`,
       "Use the site's available release information and the user's notes. Clearly label assumptions and missing facts; never invent awards, audience metrics, links, credits, production details or judging criteria.",
       "Make the result specific, practical, visually distinctive and compact. Preserve the project's Bengali, psychedelic, alternative and independent-art identity where relevant. Include ready-to-use material, not generic advice.",

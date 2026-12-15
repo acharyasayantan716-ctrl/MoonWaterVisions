@@ -6,12 +6,12 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../ai-director.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../layout.css", import.meta.url), "utf8");
 
-test("AI Release Director offers release and competition-oriented outputs", () => {
+test("AI Release Director offers release-focused creative outputs", () => {
   assert.match(html, /id="ai-director"/);
   assert.match(html, /id="director-release"/);
   assert.match(html, /id="director-output"/);
   assert.match(html, /Thumbnail concepts/);
-  assert.match(html, /Competition pitch/);
+  assert.match(html, /Artist statement \+ release story/);
 });
 
 test("AI Release Director reuses the connected assistant rather than storing another key", () => {

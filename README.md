@@ -30,16 +30,11 @@ layout.js and layout.css make the page dockable, like a design app, and everythi
 
 extras.js adds a keyless site search over site-content.json and an agent-endpoint checker; it only reads same-origin files.
 
-## Roadmap to submit
-
-First join the hackathon on Devpost and read the rules page. Second, correct the content and deploy the site over HTTPS. Third, run the build check, the tests and check_partner against the live URL. Fourth, record a video under two minutes that shows the site running in a browser with you speaking over it (not an AI voice), upload it publicly to YouTube, and avoid copyrighted music. Fifth, take screenshots. Sixth, fill the Devpost form with the live site URL, a text description, the YouTube link and the screenshots, and submit well before 11 January 2027 at 16:00 UTC. If you used Mozilla Otari, also give your Otari account email and a sentence on one problem you hit. The judges score technical implementation, design, potential impact and quality of the idea, so the stretch goals are to let the assistant call another agentic website and to share a read through bridge/bridge-actions.js.
-
 ## v30 — responsive release cards and Devpost workspace
 
 - Release cards now use a constrained two-column layout internally, with a square vinyl-art window and a centered, proportional record. Narrow release panels collapse to one card per row before labels and artwork become cramped.
 - Fixed-height release panels keep natural card heights and scroll rather than forcing every card into an undersized equal-height track.
-- Added the Devpost Submission Studio: editable project story fields, a six-item evidence checklist, local browser persistence, and a copyable Markdown draft. It prepares submission material but does not submit to Devpost or claim contest eligibility.
-- Responsive CSS and submission-studio structure are covered by the expanded layout tests.
+- Historical note: this version previously included a local competition-draft panel; it was later removed from the product interface because external submission is not an app feature.
 
 ## v32 — stable resizing and Creative Sparkboard
 
@@ -56,5 +51,19 @@ First join the hackathon on Devpost and read the rules page. Second, correct the
 - Release cards now use a responsive tile grid with isolated vinyl artwork and a dedicated text column, preventing records from covering song titles or descriptions.
 - Panel and card sizing now has a consolidated responsive CSS stability layer with safer minimum widths, mobile stacking, and bounded panel scrolling.
 - Added the Lyric & Signal Notebook to the left workspace. It supports quick creative prompts, local autosave, copy, and clear; notes stay in the current browser.
-- Existing themes, animation, assistant/provider setup, agent actions, releases, formats, custom-song brief, Creative Sparkboard, and competition workspace are retained.
+- Existing themes, animation, assistant/provider setup, agent actions, releases, formats, custom-song brief, and Creative Sparkboard are retained.
 - Regression suite: `node --test tests/*.test.mjs` (19 tests passing).
+
+
+## v34 — AI Release Director
+
+- Added an AI Release Director that routes creative requests through the existing configured assistant, without introducing another provider key or API path.
+- Includes storyboard, thumbnail, short-form video and release-campaign workflows.
+
+## v35 — YouTube Audience Lab
+
+- Removed the Devpost submission studio from the app interface. External competition submission remains a separate manual activity, not a product workflow.
+- Replaced it with YouTube Audience Lab: title/thumbnail experiments, retention diagnosis, descriptions and chapters, Shorts opportunities, Community posts, and a two-week publishing plan.
+- The new workbench reuses the existing connected assistant, saves its brief locally, and clearly states that it cannot see private YouTube Studio analytics unless the user supplies the relevant signals.
+- Updated AI Release Director language to focus on artist statements and release storytelling rather than competition submissions.
+- Regression suite: `node --test tests/*.test.mjs` (22 tests passing).
