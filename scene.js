@@ -111,7 +111,7 @@ canvas.addEventListener("click", (e) => {
   else { ripple(x, y); tone(Math.floor(rnd(0, 6)), 1, 1.4); }
 });
 function setMotion(v) {
-  on = v; document.documentElement.dataset.motion = v ? "on" : "off";
+  on = fx.motion = v; document.documentElement.dataset.motion = v ? "on" : "off";
   try { localStorage.setItem("mw-motion", v ? "on" : "off"); } catch {}
   mot.setAttribute("aria-pressed", String(v)); mot.textContent = "Motion: " + (v ? "On" : "Off");
   cancelAnimationFrame(rid); frame();

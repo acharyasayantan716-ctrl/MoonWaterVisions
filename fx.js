@@ -1,5 +1,5 @@
 // Subtle extras: comets, drones, missiles and line-art instruments, plus a tiny synth. Canvas and Web Audio only, no network.
-export const fx = { tension: 0.25, level: 0, sound: false, turned: 0, px: 0, py: 0, ripple() {} };
+export const fx = { tension: 0.25, level: 0, sound: false, motion: true, turned: 0, px: 0, py: 0, ripple() {} };
 const rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
 let hd = [], hc = [], ms = [], fl = [], pd = [], pc = [];
 addEventListener("pointermove", (e) => { fx.px = e.clientX / innerWidth - 0.5; fx.py = e.clientY / innerHeight - 0.5; });
@@ -24,9 +24,9 @@ export function heroFx(c, w, h, d, t, col, on) {
   const hz = h * 0.62, k = fx.tension;
   if (!seeded && w > 1) { seeded = true; hd.push({ x: w * 0.22, y: 0.3 * hz, v: 0.45 * d, p: 1, s: 1.1 }); hc.push({ x: w * 0.55, y: 0.06 * h, a: 2.65, v: 2.2 * d }); }   // something is already moving when the page opens
   if (on) {
-    if (hd.length < 1 + k * 4 && Math.random() < 0.004 + k * 0.006) hd.push({ x: -20 * d, y: rnd(0.08, 0.5) * hz, v: rnd(0.3, 0.7) * d, p: rnd(0, 6), s: rnd(0.8, 1.2) });
-    if (!ms.length && Math.random() < 0.0004 + k * 0.003) ms.push({ x: rnd(0.05, 0.4) * w, y: 0.05 * h, vx: 3.4 * d, vy: 1.3 * d });
-    if (hc.length < 1 && Math.random() < 0.005) hc.push({ x: rnd(0.3, 1) * w, y: rnd(0.02, 0.2) * h, a: rnd(2.5, 2.9), v: 2.4 * d });
+    if (hd.length < 1 + k * 4 && Math.random() < 0.004 + k * 0.006) hd.push({ x: -20 * d, y: rnd(0.08, 0.5) * hz, v: rnd(0.3, 0.7) * d, p: rnd(0, 6), s: rnd(0.8, 1.2) }), sfx("hum", -0.8);
+    if (!ms.length && Math.random() < 0.0004 + k * 0.003) ms.push({ x: rnd(0.05, 0.4) * w, y: 0.05 * h, vx: 3.4 * d, vy: 1.3 * d }), sfx("missile", -0.4);
+    if (hc.length < 1 && Math.random() < 0.005) hc.push({ x: rnd(0.3, 1) * w, y: rnd(0.02, 0.2) * h, a: rnd(2.5, 2.9), v: 2.4 * d }), sfx("whoosh", 0.4);
   }
   hc = hc.filter((o) => { if (on) { o.x += Math.cos(o.a) * o.v; o.y += Math.sin(o.a) * o.v; } comet(c, o.x, o.y, o.a, 150 * d, 0.8, d, col); return o.x > -160 * d && o.y < hz; });
   hd = hd.filter((o) => { if (on) o.x += o.v; o.dy = o.y + Math.sin(t / 40 + o.p) * 5 * d; drone(c, o.x, o.dy, o.s, t, 0.6, d); return o.x < w + 30 * d; });
@@ -36,7 +36,7 @@ export function heroFx(c, w, h, d, t, col, on) {
     g.addColorStop(0, "rgba(255,190,120,.7)"); g.addColorStop(1, "rgba(255,120,60,0)");
     c.strokeStyle = g; c.lineWidth = 2 * d; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(tx, ty); c.stroke();
     c.fillStyle = "rgba(255,230,200,.8)"; c.beginPath(); c.arc(m.x, m.y, 2 * d, 0, TAU); c.fill();
-    if (m.y >= hz) { fl.push({ x: m.x, y: hz, r: 0 }); fx.ripple(m.x, hz + 12 * d); return false; }
+    if (m.y >= hz) { fl.push({ x: m.x, y: hz, r: 0 }); fx.ripple(m.x, hz + 12 * d); sfx("thud", m.x / w * 2 - 1); return false; }
     return m.x < w;
   });
   fl = fl.filter((f) => {
@@ -46,7 +46,7 @@ export function heroFx(c, w, h, d, t, col, on) {
   });
 }
 export function hit(x, y, d) { const i = hd.findIndex((o) => Math.hypot(o.x - x, (o.dy ?? o.y) - y) < 26 * d * o.s); if (i < 0) return false; hd.splice(i, 1); return true; }
-export function launch(x, y, d) { if (hc.length < 4) hc.push({ x, y, a: rnd(2.4, 2.9), v: 3.2 * d }); }
+export function launch(x, y, d) { if (hc.length < 4) { hc.push({ x, y, a: rnd(2.4, 2.9), v: 3.2 * d }); sfx("whoosh", Math.max(-1, Math.min(1, x / (innerWidth * d) * 2 - 1))); } }
 
 // Page layer: faint line-art instruments, a couple of far-off drones and the odd comet, behind the content.
 const SHAPES = {
@@ -86,11 +86,26 @@ export function tone(n, oct = 1, dur = 1.3, type = "triangle") {
   g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.5, s + 0.03); g.gain.exponentialRampToValueAtTime(0.001, s + dur);
   o.connect(g); g.connect(master); o.start(s); o.stop(s + dur + 0.05);
 }
+// Quiet effects tied to the visuals: comet whoosh, drone hum, missile and its thud. They obey both the Sound and Motion buttons, and ambient ones are rate-limited.
+let nb, last = 0;
+function sfx(kind, pan = 0) {
+  if (!fx.sound || !fx.motion || document.hidden) return; const a = audio(); if (!a) return;
+  const s = a.currentTime; if (kind !== "thud") { if (s - last < 2.5) return; last = s; }
+  const g = a.createGain(), f = a.createBiquadFilter(), p = a.createStereoPanner(), hum = kind === "hum", th = kind === "thud", ms = kind === "missile";
+  const dur = hum ? 2.4 : th ? 1 : ms ? 2 : 1.6, pk = hum ? 0.16 : th ? 0.5 : ms ? 0.35 : 0.3; let src; p.pan.value = pan;
+  if (hum || th) { src = a.createOscillator(); src.type = hum ? "sawtooth" : "sine"; src.frequency.setValueAtTime(hum ? 80 : 70, s); if (th) src.frequency.exponentialRampToValueAtTime(32, s + dur); f.type = "lowpass"; f.frequency.value = hum ? 240 : 160; }
+  else {
+    if (!nb) { nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    src = a.createBufferSource(); src.buffer = nb; f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(ms ? 3000 : 2400, s); f.frequency.exponentialRampToValueAtTime(ms ? 300 : 500, s + dur);
+  }
+  g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(pk, s + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0005, s + dur);
+  src.connect(f); f.connect(g); g.connect(p); p.connect(master); src.start(s); src.stop(s + dur + 0.1);
+}
 export const chord = () => [2, 4, 6].forEach((n, i) => setTimeout(() => tone(n, 1, 1.6), i * 90));
 export function measure() { if (!an || !fx.sound) { fx.level *= 0.9; return; } an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += Math.abs(v - 128); fx.level = Math.min(1, s / buf.length / 14); }
 function stopCards() { clearInterval(timer); if (playing) { playing.classList.remove("playing"); playing.querySelector(".play").textContent = "▶"; playing = null; } }
 export function setSound(on) {
-  fx.sound = on; if (on) audio(); else stopCards();
+  fx.sound = on; if (on) audio(); else { stopCards(); if (ac) ac.suspend(); }   // Off cuts every sound at once
   snd.setAttribute("aria-pressed", String(on)); snd.textContent = "Sound: " + (on ? "On" : "Off");
 }
 snd.addEventListener("click", () => setSound(!fx.sound));
@@ -106,3 +121,6 @@ document.querySelectorAll(".release").forEach((r) => {
     timer = setInterval(() => { deg = Math.max(0, Math.min(9, deg + Math.round(rnd(-2, 2)))); if (Math.random() < 0.8) tone(deg); if (step++ % 4 === 0) tone(0, -1, 2.4, "sine"); }, 340);
   });
 });
+
+// Pause the audio engine while the tab is hidden, so a background tab costs nothing.
+document.addEventListener("visibilitychange", () => { if (ac) { if (document.hidden) ac.suspend(); else if (fx.sound) ac.resume(); } });
