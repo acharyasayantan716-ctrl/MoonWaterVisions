@@ -132,6 +132,14 @@ document.getElementById("copy-brief").addEventListener("click", async (e) => {
 });
 const link = document.getElementById("form-link");
 if (/^https:\/\//.test(link.dataset.form)) link.href = link.dataset.form; else link.textContent = "Google Form link coming soon";
+// The form opens in its own small window. If the browser will not give one (phones, popup blockers),
+// the link's own target="_blank" opens it in a new tab instead, so it never replaces this page.
+link.addEventListener("click", (e) => {
+  if (!/^https:\/\//.test(link.dataset.form)) return;
+  const w = 760, h = Math.min(900, screen.availHeight - 60);
+  const win = window.open(link.dataset.form, "mw-form", `popup=yes,width=${w},height=${h},left=${Math.max(0, Math.round((screen.availWidth - w) / 2))},top=30`);
+  if (win) { e.preventDefault(); try { win.opener = null; } catch {} win.focus(); }
+});
 
 // Quick-try buttons put a sample question in the chat box. The visitor still presses Send.
 document.querySelectorAll(".try").forEach((b) => b.addEventListener("click", () => {
