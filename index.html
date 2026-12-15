@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberated Vibes Moonwatervisions – open agentic website</title>
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="site.js"></script>
+<style>
+body{margin:0 auto;max-width:860px;padding:28px 16px;font:16px/1.55 Georgia,serif;color:#1d1a2b;background:#f6f3fb}
+h1{font-size:2rem;margin:0 0 6px}h2{margin-top:30px}
+li{margin:6px 0}
+@media (prefers-color-scheme:dark){body{background:#151222;color:#eee9fa}a{color:#b7a6ff}}
+</style>
+</head>
+<body>
+<header>
+<h1>Liberated Vibes Moonwatervisions</h1>
+<p>Psychedelic, alternative and Bengali soul music from Kolkata. Ask the assistant below about the songs, or read the lists here.</p>
+</header>
+<main>
+<section id="about"><h2>About</h2><p>An independent music project from Kolkata. The same artist makes the music videos and lyric artworks.</p></section>
+<section id="releases"><h2>Songs and videos</h2>
+<ul>
+<li><b>Oshikaar</b>: a Bengali grunge song on the theme of denial.</li>
+<li><b>California_Kokhe</b>: music video in 16:9, 1:1 and 9:16.</li>
+<li><b>Krishno Pokhho</b>: music video with a 60-second karaoke reel.</li>
+<li><b>Din Jay Ami Jai</b> and <b>tomarechahi</b>: animated lyric-sync jukebox pages.</li>
+<li><b>A DENIAL</b>: 4K master with Bengali karaoke subtitles.</li>
+</ul></section>
+<section id="custom"><h2>Custom Bengali songs (Potro Barta)</h2><p>A Christmas 2026 campaign offers custom Bengali songs for free. Requests go through a Google Form, not through the assistant.</p></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask Moonwatervisions</h2>
+<p>Ask about the songs, the videos or the custom song gifts.</p>
+<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the page.</p>
+<div id="agent-app">
+<div data-ns-slot="header"></div>
+<div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+<div data-ns-slot="settings"></div>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Moonwatervisions: Open Agentic Web Challenge entry
+
+This is a static open agentic website for the Open Agentic Web Challenge on Devpost (https://cognizant-agenticweb.devpost.com/), deadline 11 January 2027 at 16:00 UTC. Rules: https://cognizant-agenticweb.devpost.com/rules. Submit from the Devpost project page after you join: https://devpost.com/submit-to/32026-open-agentic-web-challenge/manage/submissions. It is a read-only assistant for the Liberated Vibes Moonwatervisions music project, built from the contest's agentify-website skill (https://github.com/cognizant-ai-labs/agentic-web) with its runtime copied unchanged into runtime/.
+
+## Folder layout
+
+index.html is the page and holds the assistant mount. site.js boots the runtime. site-actions.js registers the two read actions search_site_content and get_site_records over site-content.json, which is the only data file you edit. moonwater_visions.hocon is the source of the agent network and moonwater_visions.network.json is generated from it, as are agent-mcp.json, .well-known/ and bridge/, so never edit those by hand. agent-manifest.json names the network and its actions. runtime/ is the contest's browser runtime. tests/ holds the checks. _headers and vercel.json set the CORS headers other sites need.
+
+## Before you deploy
+
+The content in site-content.json and index.html was written from your own project notes, so read every line and correct anything wrong. Add the real Google Form link and your song links there, then change the grounding rules in moonwater_visions.hocon if you add more things the assistant can do. After any change to the hocon or the manifest, run the build again from this folder: node PATH_TO_REPO/skills/agentify-website/scripts/build_network.mjs moonwater_visions.hocon --manifest agent-manifest.json (add --check to verify without writing), where the repo is a clone of https://github.com/cognizant-ai-labs/agentic-web. Then run node --test "tests/*.test.mjs". Node 22 or newer is required.
+
+## Try it locally
+
+Run node PATH_TO_REPO/skills/agentify-website/scripts/serve_site.mjs . --port 8080 and open http://127.0.0.1:8080/. Open the AI model settings under the chat, choose Connect with OpenRouter or Connect with Otari, or paste your own key (use one with a low spending limit), and try the sample questions. Delete the saved setup and close the tab afterwards.
+
+## Deploy (public HTTPS is required)
+
+Create a GitHub repository with this folder at its root, then import it into Vercel as a static project with no build command, or drag the folder onto Netlify. vercel.json and _headers already send the CORS header on the public agent files and the sandbox worker policy. Open the live URL, confirm the chat loads and that https://YOUR-URL/agent-manifest.json opens, then check the live site with node PATH_TO_REPO/skills/agentify-website/scripts/check_partner.mjs https://YOUR-URL/moonwater_visions. The network URL is the folder holding agent-manifest.json followed by moonwater_visions. Optionally add a row for your site to docs/agentic_websites.md in the contest repo through a pull request so others can find it.
+
+## Roadmap to submit
+
+First join the hackathon on Devpost and read the rules page. Second, correct the content and deploy the site over HTTPS. Third, run the build check, the tests and check_partner against the live URL. Fourth, record a video under two minutes that shows the site running in a browser with you speaking over it (not an AI voice), upload it publicly to YouTube, and avoid copyrighted music. Fifth, take screenshots. Sixth, fill the Devpost form with the live site URL, a text description, the YouTube link and the screenshots, and submit well before 11 January 2027 at 16:00 UTC. If you used Mozilla Otari, also give your Otari account email and a sentence on one problem you hit. The judges score technical implementation, design, potential impact and quality of the idea, so the stretch goals are to let the assistant call another agentic website and to share a read through bridge/bridge-actions.js.

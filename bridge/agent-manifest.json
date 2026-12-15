@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "moonwater_visions"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
