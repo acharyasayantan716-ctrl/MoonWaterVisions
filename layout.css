@@ -32,3 +32,8 @@ body.mw-sizing{user-select:none;cursor:ns-resize}
 @media (pointer:coarse){.mw-hs{height:26px}.mw-corner{width:32px;height:32px;opacity:.7}.mw-bar button{width:38px;height:38px}}
 html{-webkit-text-size-adjust:100%}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.mw-split{display:none}}
+
+/* v27: paired vertical resizing keeps neighbouring panels in sync.
+   Fixed-height panels scroll internally; their media retain intrinsic aspect ratios. */
+.panel.mw-fixed{box-sizing:border-box;min-height:120px;overflow:auto}
+.mw-hs{box-sizing:border-box;flex:none}
