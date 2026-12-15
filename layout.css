@@ -1,5 +1,5 @@
 /* Dockable panels: grips, folding, height handles and the column divider. Loaded after fonts.css. */
-.panel{position:relative}
+.panel{position:relative;container-type:inline-size}
 .mw-zone{min-width:0}
 .board{column-gap:0!important;grid-template-columns:minmax(0,var(--c1,1.7fr)) 14px minmax(0,var(--c2,1fr))}
 .mw-split{position:relative;cursor:col-resize;touch-action:none;outline:0}
@@ -21,4 +21,14 @@ body.mw-dragging .mw-zone{outline:1px dashed var(--pg-border);outline-offset:4px
 .mw-hs::after{content:"";position:absolute;top:50%;left:50%;width:64px;height:5px;margin:-2px 0 0 -32px;border-radius:3px;background:var(--pg-muted);opacity:.5;transition:background .2s,opacity .2s,width .2s,margin .2s}
 .mw-hs:hover::after,.mw-hs:focus-visible::after{background:var(--pg-accent);opacity:1;width:120px;margin-left:-60px}
 body.mw-sizing{user-select:none;cursor:ns-resize}
+.mw-item:not(.ticket){position:relative}
+.mw-corner{position:absolute;right:2px;bottom:2px;width:18px;height:18px;cursor:nwse-resize;touch-action:none;opacity:.35;z-index:3;outline:0;background:linear-gradient(135deg,transparent 50%,var(--pg-muted) 50% 60%,transparent 60% 72%,var(--pg-muted) 72% 82%,transparent 82%);transition:opacity .2s}
+.mw-item:hover>.mw-corner,.mw-corner:hover,.mw-corner:focus-visible{opacity:1}
+.mw-ifix{overflow:auto}
+.mw-row{grid-template-columns:var(--cols)}
+/* Inside any panel the cards reflow to the panel's own width, so widening or narrowing one panel keeps everything tidy. */
+@container (max-width:700px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container (max-width:560px){.feat,.brief-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media (pointer:coarse){.mw-hs{height:26px}.mw-corner{width:32px;height:32px;opacity:.7}.mw-bar button{width:38px;height:38px}}
+html{-webkit-text-size-adjust:100%}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.mw-split{display:none}}

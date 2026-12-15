@@ -24,7 +24,7 @@ The grunge blues / metal type is self-hosted in fonts/ and wired up in fonts.css
 
 ## Layout
 
-layout.js and layout.css make the panels dockable, like a design app. Drag a panel by its grip (top right) to move it between the full-width row and the two columns, or focus the grip and use the arrow keys. Pull the bar between the columns to resize them, pull the bar under any panel to make it taller or shorter (double-click a bar to reset it), and use the arrow button to fold a panel. The layout is saved in the visitor's own browser; the Reset layout button in the top bar restores the original.
+layout.js and layout.css make the panels dockable, like a design app. Drag a panel by its grip (top right) to move it between the full-width row and the two columns, or focus the grip and use the arrow keys. Pull the bar between the columns to resize them, pull the bar under any panel to make it taller or shorter (double-click a bar to reset it), and use the arrow button to fold a panel. Every card and panel also has a corner grip (bottom right): drag it to change width and height together, and in a row the neighbouring card gives or takes the width so the row stays even; double-click the grip to reset. Panels reflow their cards to their own width, so the page stays tidy at any size. The layout is saved per screen size (phone, tablet, desktop) in the visitor's own browser; the Reset layout button in the top bar restores the original.
 
 ## Extra panels
 
