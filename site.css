@@ -115,3 +115,20 @@ footer{padding:14px 0 24px;margin-top:10px;font-size:.8rem}
 .devs .dev:nth-child(2) .scr{width:84px!important}
 .devs .dev:nth-child(3) .scr{width:56px!important}
 .br .brief-grid{grid-template-columns:1fr}.br .ticket{position:static}.br .brief-grid>div:first-child{grid-template-columns:1fr 1fr}
+/* ---- motion graphics ---- */
+@keyframes spin{to{transform:rotate(360deg)}}
+html{background:var(--pg-bg)}body{background:transparent!important}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+:root[data-theme="light"] #bg{display:none}:root[data-theme="light"] body{background:var(--pg-bg)!important}
+.panel{background:color-mix(in srgb,var(--pg-card) 90%,transparent);backdrop-filter:blur(6px)}
+.brand i{width:22px;height:22px;position:relative;background:repeating-radial-gradient(circle,#0b0b0f 0 2px,#26262e 2px 3px);box-shadow:0 0 12px color-mix(in srgb,var(--pg-accent) 55%,transparent);animation:spin 3s linear infinite}
+.brand i::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--pg-accent)}
+.cover::before{width:62px;height:62px;right:-14px;top:50%;margin-top:-31px;opacity:.95;
+ background:radial-gradient(circle,#fff 0 3px,var(--c1) 4px 11px,#111 12px 13px,transparent 14px),repeating-radial-gradient(circle,rgba(0,0,0,.65) 0 2px,rgba(255,255,255,.1) 2px 4px);animation:spin 5s linear infinite}
+.release:hover .cover::before{animation-duration:1.4s}
+.hero h1{background:linear-gradient(90deg,#fff,#cfd8ff,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 7s linear infinite;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.7))}
+@keyframes sheen{to{background-position:200% 0}}
+.f .ic{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 16px var(--pg-accent)}}
+@media(prefers-reduced-motion:reduce){.brand i,.cover::before,.hero h1,.f .ic{animation:none}}
+.hero{min-height:270px}
