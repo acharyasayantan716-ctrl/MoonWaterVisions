@@ -106,32 +106,3 @@ section.panel.mw-fixed .xa-row{flex:1 0 auto}
 body.mw-colsizing{cursor:col-resize!important}
 .dev.mw-forced{flex:1 1 0;min-width:0}
 .dev.mw-forced .scr{width:100%!important}
-
-/* ---- Fluid canvas sizing: every nested surface follows its available track ---- */
-.mw-zone,.board,.board>.bl,.board>.br,.panel,.panel>* ,
-.feat,.cards,.brief-grid,.devs,.assistant-panels,.mw-pane,
-.mw-item,.release,.f,.dev,.ticket{box-sizing:border-box;min-width:0}
-.panel.mw-fixed{height:var(--mw-panel-height,auto);min-height:0;overflow:hidden;box-sizing:border-box}
-.panel.mw-fixed>.sh{flex:0 0 auto;min-width:0}
-.panel.mw-fixed>:is(.feat,.cards,.devs,.brief-grid,#agent-app,#xs-out,#xa-list){flex:1 1 0;min-height:0;min-width:0;align-self:stretch}
-.panel.mw-fixed>.sub{flex:0 0 auto}
-.panel.mw-fixed .feat,.panel.mw-fixed .cards{align-content:stretch;align-items:stretch;grid-auto-rows:minmax(0,1fr);min-height:0}
-.panel.mw-fixed .feat>.f,.panel.mw-fixed .cards>.release{height:100%;min-height:0;min-width:0}
-.mw-forced{box-sizing:border-box;min-width:0;min-height:0}
-.mw-forced.f{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:hidden}
-.mw-forced.f p{flex:1 1 auto;min-height:0}
-.mw-forced.f .try{margin-top:auto;align-self:flex-start;max-width:100%}
-.mw-forced.release{display:flex;flex-direction:row;align-items:stretch;height:100%;min-height:0;overflow:hidden}
-.mw-forced.release>.cover{height:auto;min-height:0;align-self:stretch;flex:0 0 clamp(64px,28%,180px);aspect-ratio:auto;max-width:38%;}
-.mw-forced.release>.rb{display:flex;flex:1 1 0;flex-direction:column;justify-content:flex-start;min-width:0;min-height:0;overflow:auto}
-.mw-forced.release>.rb>p{flex:1 1 auto;min-height:0}
-.mw-forced.release .watch{align-self:flex-start;margin-top:auto}
-.mw-forced.dev{display:flex;flex:1 1 0;align-items:stretch;justify-content:stretch;min-width:0;min-height:0}
-.mw-forced.dev .scr{flex:1 1 0;width:auto!important;height:100%;min-height:0;max-width:100%;}
-.mw-rowfix{align-content:stretch;align-items:stretch;grid-auto-rows:minmax(0,1fr)}
-.mw-rowfix>.mw-item{height:100%;min-height:0;align-self:stretch}
-.mw-pane.mw-forced{height:100%;width:100%;min-height:0;min-width:0}
-.mw-pane.mw-forced>[data-ns-slot],.mw-pane.mw-forced>[data-ns-slot]>*{width:100%;height:100%;min-height:0;min-width:0}
-.panel.mw-fixed :is(img,video,canvas,iframe){max-width:100%;}
-@container (max-width:700px){.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
-@container (max-width:560px){.mw-forced.release>.cover{flex-basis:64px}}

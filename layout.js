@@ -178,14 +178,7 @@ items.forEach((el) => {
 const forced = (el) => el.classList.contains("mw-ifix") || !!panelOf(el) || !!rowOf(el)?.classList.contains("mw-rowfix");
 function refit() { for (const el of items) if (!isTop(el)) el.classList.toggle("mw-forced", forced(el)); }
 // Anything that changes a panel's size (a column drag, a panel moving, the window) refits.
-if (window.ResizeObserver) {
-  // Observe the full layout tree, not just the outer panels. A card can be resized
-  // by its parent, by a grid-track change, or by its own handle; all descendants
-  // are refitted on the same rendering cycle without waiting for a window resize.
-  const ro = new ResizeObserver(() => { refit(); queueFit(); });
-  [board, ...panels, ...items, ...rows, ...document.querySelectorAll('.cards,.feat,.devs,.brief-grid,.assistant-panels,.mw-pane')]
-    .filter(Boolean).forEach((el) => ro.observe(el));
-}
+if (window.ResizeObserver) { const ro = new ResizeObserver(queueFit); panels.forEach((p) => ro.observe(p)); ro.observe(board); }
 // Content that arrives later (web fonts, covers, search results, the chat) refits too. Only added or removed nodes and text count, so the scaling itself never re-triggers it.
 document.fonts?.ready.then(queueFit); addEventListener("load", queueFit);
 new MutationObserver(queueFit).observe(document.querySelector("main"), { childList: true, subtree: true, characterData: true });
@@ -209,9 +202,4 @@ const rb = Object.assign(document.createElement("button"), { type: "button", tex
 rb.addEventListener("click", () => { try { localStorage.removeItem("mw-layout-" + cur); } catch {} apply({ z: DEF }); });
 document.querySelector(".tog")?.append(rb);
 apply(load() || { z: DEF });
-let tm; addEventListener("resize", () => {
-  // Keep the saved phone/tablet/desktop profile switch, but refit immediately
-  // while the viewport is moving so intermediate widths never leave stale gaps.
-  refit(); queueFit(); clearTimeout(tm);
-  tm = setTimeout(() => { const c = cls(); if (c === cur) return; cur = c; apply(load() || { z: DEF }); }, 120);
-});
+let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(() => { const c = cls(); if (c === cur) return; cur = c; apply(load() || { z: DEF }); }, 250); });
