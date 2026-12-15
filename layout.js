@@ -1,6 +1,6 @@
 // Dockable layout, Photoshop style. Panels: drag the grip to move, pull the bars and the column divider to resize, fold, reset.
 // Cards and sub-sections: a corner grip on each resizes it in both directions; neighbours in a row trade width so the row stays tidy.
-// A panel or card that is given a height also makes its contents use it: lists and panes stretch, and the text, covers and screens inside scale (refit) until nothing overflows and no blank space is left.
+// A panel or card that is given a height also makes its contents use it: lists and panes stretch, and covers, screens, text areas and lists grow to fill it. Text size never changes.
 // Saved per screen size (phone, tablet, desktop) in this browser only.
 const TOP = "section.panel[id]", ROWS = [".feat", ".brief-grid", ".assistant-panels"];
 // The chat and agents panes are filled in by the runtime, so each is wrapped in a pane that layout can size and move.
@@ -31,7 +31,6 @@ const save = () => { try { localStorage.setItem("mw-layout-" + cur, JSON.stringi
 const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
 
 // Fit: every card that has been given a size scales its contents so they fill it. Queued so a drag costs one pass per frame.
-const SKIP = ".mw-corner,.mw-ig,.mw-bar,.mw-hs,canvas", ZMIN = 0.55, ZMAX = 2.0;
 let fq = 0; const queueFit = () => { if (!fq) fq = requestAnimationFrame(() => { fq = 0; refit(); }); };
 function setR(r) {
   S.r = r == null ? null : Math.min(0.8, Math.max(0.2, r));
@@ -175,24 +174,9 @@ items.forEach((el) => {
   c.addEventListener("dblclick", () => { if (el.matches(TOP)) setH(el, 0); else setI(el, 0); setI(el, undefined, 0); const g = rowOf(el); if (g) setG(g, null); save(); });
 });
 
-// Fit. Loose text (such as a screen's caption) gets a span so it scales with its card.
-items.forEach((el) => [...el.childNodes].forEach((n) => { if (n.nodeType === 3 && n.textContent.trim()) { const t = Object.assign(document.createElement("span"), { className: "mw-t" }); n.before(t); t.append(n); } }));
-const fitOK = (el) => !isTop(el) && !el.matches(".hero,.mw-pane");
+// Fill. Fonts never change size. A card that has been given a size is marked (mw-forced) and its contents stretch to it in CSS.
 const forced = (el) => el.classList.contains("mw-ifix") || !!panelOf(el) || !!rowOf(el)?.classList.contains("mw-rowfix");
-const zoomKids = (el, z) => [...el.children].forEach((c) => { if (!c.matches(SKIP)) c.style.zoom = z === 1 ? "" : String(z); });
-const fits = (m) => m.scrollHeight <= m.clientHeight + 1 && m.scrollWidth <= m.clientWidth + 1;
-// Cards of one group (a row, a list, a panel's body) share one scale: the largest at which every card fits, so text stays even across a row.
-function refit() {
-  const groups = new Map();
-  for (const el of items) { if (isTop(el)) continue; const f = forced(el); el.classList.toggle("mw-forced", f); if (!fitOK(el)) continue; if (!f || !el.offsetHeight) { zoomKids(el, 1); continue; } const h = el.parentElement; (groups.get(h) || groups.set(h, []).get(h)).push(el); }
-  for (const [h, ms] of groups) {
-    const set = (z) => ms.forEach((m) => zoomKids(m, z));
-    const ok = () => ms.every(fits) && h.scrollWidth <= h.clientWidth + 1 && h.scrollHeight <= h.clientHeight + 1;
-    let lo = ZMIN, hi = ZMAX; set(hi); if (ok()) continue; set(lo); if (!ok()) continue;
-    for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; set(mid); if (ok()) lo = mid; else hi = mid; }
-    set(lo);
-  }
-}
+function refit() { for (const el of items) if (!isTop(el)) el.classList.toggle("mw-forced", forced(el)); }
 // Anything that changes a panel's size (a column drag, a panel moving, the window) refits.
 if (window.ResizeObserver) { const ro = new ResizeObserver(queueFit); panels.forEach((p) => ro.observe(p)); ro.observe(board); }
 // Content that arrives later (web fonts, covers, search results, the chat) refits too. Only added or removed nodes and text count, so the scaling itself never re-triggers it.
@@ -203,9 +187,9 @@ new MutationObserver(queueFit).observe(document.querySelector("main"), { childLi
 const split = Object.assign(document.createElement("div"), { className: "mw-split", tabIndex: 0, title: "Drag to make the columns wider or narrower, double-click to reset" });
 split.setAttribute("role", "separator"); split.setAttribute("aria-orientation", "vertical"); split.setAttribute("aria-label", "Resize the two columns"); bl.after(split);
 split.addEventListener("pointerdown", (e) => {
-  e.preventDefault(); split.setPointerCapture(e.pointerId);
+  e.preventDefault(); split.setPointerCapture(e.pointerId); document.body.classList.add("mw-colsizing", "mw-sizing");
   split.onpointermove = (ev) => { const b = board.getBoundingClientRect(); setR((ev.clientX - b.left) / b.width); };
-  split.onpointerup = () => { split.onpointermove = split.onpointerup = null; save(); };
+  split.onpointerup = () => { split.onpointermove = split.onpointerup = null; document.body.classList.remove("mw-colsizing", "mw-sizing"); save(); };
 });
 split.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault();

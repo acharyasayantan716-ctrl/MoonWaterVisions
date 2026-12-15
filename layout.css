@@ -3,9 +3,9 @@
 .mw-zone{min-width:0}
 .board{column-gap:0!important;grid-template-columns:minmax(0,var(--c1,1.7fr)) 14px minmax(0,var(--c2,1fr))}
 .mw-split{position:relative;cursor:col-resize;touch-action:none;outline:0}
-.mw-split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--pg-border);transition:background .2s}
-.mw-split::before{content:"";position:absolute;top:50%;left:50%;width:8px;height:56px;margin:-28px 0 0 -4px;border-radius:5px;background:var(--pg-muted);opacity:.6;z-index:1;transition:background .2s,opacity .2s}
-.mw-split:hover::after,.mw-split:focus-visible::after,.mw-split:hover::before,.mw-split:focus-visible::before{background:var(--pg-accent);opacity:1}
+.mw-split{align-self:stretch}
+.mw-split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--pg-accent);opacity:0;transition:opacity .15s}
+.mw-split:hover::after,.mw-split:focus-visible::after,body.mw-colsizing .mw-split::after{background:var(--pg-accent);opacity:1}
 .mw-bar{position:absolute;top:8px;right:10px;display:flex;gap:4px;z-index:3}
 .mw-bar button{width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:pointer;font:14px/1 var(--mw-ui);opacity:.5;transition:opacity .2s,border-color .2s}
 .panel:hover .mw-bar button,.mw-bar button:focus-visible{opacity:1}
@@ -18,8 +18,8 @@
 body.mw-dragging{user-select:none;cursor:grabbing}
 body.mw-dragging .mw-zone{outline:1px dashed var(--pg-border);outline-offset:4px;min-height:60px}
 .mw-hs{position:relative;height:14px;margin:-12px 0 0;cursor:ns-resize;touch-action:none;outline:0;z-index:2}
-.mw-hs::after{content:"";position:absolute;top:50%;left:50%;width:64px;height:5px;margin:-2px 0 0 -32px;border-radius:3px;background:var(--pg-muted);opacity:.5;transition:background .2s,opacity .2s,width .2s,margin .2s}
-.mw-hs:hover::after,.mw-hs:focus-visible::after{background:var(--pg-accent);opacity:1;width:120px;margin-left:-60px}
+.mw-hs::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--pg-accent);opacity:0;transition:opacity .15s}
+.mw-hs:hover::after,.mw-hs:focus-visible::after{opacity:1}
 body.mw-sizing{user-select:none;cursor:ns-resize}
 .mw-item:not(.ticket){position:relative}
 .mw-corner{position:absolute;right:2px;bottom:2px;width:18px;height:18px;cursor:nwse-resize;touch-action:none;opacity:.35;z-index:3;outline:0;background:linear-gradient(135deg,transparent 50%,var(--pg-muted) 50% 60%,transparent 60% 72%,var(--pg-muted) 72% 82%,transparent 82%);transition:opacity .2s}
@@ -78,7 +78,6 @@ section.panel.mw-fixed .dev{justify-content:center;min-height:0}
 section.panel.mw-fixed .mw-rowfix{grid-auto-rows:minmax(0,1fr)}
 .mw-rowfix>.mw-item{min-height:0}
 .mw-forced:not(.mw-pane):not(.hero){overflow:auto;min-height:0}
-.mw-t{display:block}
 /* Search: the results area is a well that fills the panel. */
 section.panel.mw-fixed #xs-out{overflow:auto;border:1px dashed var(--pg-border);border-radius:10px;padding:8px}
 section.panel.mw-fixed #xs-out:empty::before{content:"Results appear here";color:var(--pg-muted);font-size:.82rem}
@@ -94,3 +93,16 @@ section.panel.mw-fixed .xa-row{flex:1 0 auto}
 .mw-pane.mw-forced>[data-ns-slot]{flex:1 1 0;height:auto!important;min-height:0;display:flex;flex-direction:column}
 .mw-pane.mw-forced>[data-ns-slot]>*{flex:1 1 0;min-height:0!important}
 #agent-app .mw-pane.mw-forced .ns-chat{min-height:0}
+
+/* ---- Fonts stay the same size; elements grow to fill ---- */
+.f.mw-forced p{flex:1}
+.release.mw-forced .rb{display:flex;flex-direction:column}.release.mw-forced .rb p{flex:1}
+.dev.mw-forced .scr{flex:1 1 0;min-height:0;width:auto!important;max-width:100%}
+.brief-grid>div:first-child.mw-forced{grid-template-rows:auto auto minmax(0,1fr)}
+.brief-grid>div:first-child label:nth-of-type(5){grid-column:1/-1}
+.brief-grid>div:first-child.mw-forced label:nth-of-type(5){display:flex;flex-direction:column;min-height:0}
+.brief-grid>div:first-child.mw-forced textarea{flex:1;height:auto;min-height:48px;resize:none}
+.ticket.mw-forced{display:flex;flex-direction:column}.ticket.mw-forced #brief-out{flex:1;overflow:auto}
+body.mw-colsizing{cursor:col-resize!important}
+.dev.mw-forced{flex:1 1 0;min-width:0}
+.dev.mw-forced .scr{width:100%!important}
