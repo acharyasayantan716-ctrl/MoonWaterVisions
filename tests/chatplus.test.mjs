@@ -1,0 +1,3 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { buildMessage } from "../chatplus.js";
+test("text attachments are folded into the message", () => { const m = buildMessage("Summarise", [{ kind: "text", name: "a.txt", text: "hello" }]); assert.match(m, /^Summarise/); assert.match(m, /Attached file: a\.txt/); assert.match(m, /hello/); });
+test("images are never sent, and an empty message gets a default", () => { assert.equal(buildMessage("hi", [{ kind: "image", name: "s.png" }]), "hi"); assert.match(buildMessage("", [{ kind: "text", name: "a.txt", text: "x" }]), /^Please read the attached file/); });

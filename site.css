@@ -157,3 +157,57 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 @media(max-width:560px){.xa-row{grid-template-columns:14px 1fr auto}.xa-row code{display:none}}
 .xa-row{padding:6px 0}.xs-chips{margin:8px 0 4px}
 .themes{max-width:100%;overflow-x:auto;scrollbar-width:none}
+/* ---- live vinyl covers: five different records ---- */
+.cover::before{display:none}
+.cover{width:116px;min-height:104px}
+.disc{position:absolute;width:86px;height:86px;right:-10px;top:50%;margin-top:-43px;border-radius:50%;transform:rotate(var(--rot,0deg));box-shadow:0 5px 16px rgba(0,0,0,.55);z-index:0}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,.38) 0 1px,transparent 1px 3px)}
+.disc::after{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#0b0b0b 0 9%,var(--c1) 11% 100%);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.arm{position:absolute;right:6px;top:-4px;width:3px;height:54px;background:linear-gradient(#eee,#9aa);border-radius:2px;transform-origin:50% 3px;transform:rotate(26deg);transition:transform .8s cubic-bezier(.16,1,.3,1);z-index:1;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.arm::before{content:"";position:absolute;left:-4px;top:-3px;width:11px;height:11px;border-radius:50%;background:#cfd6df}
+.arm::after{content:"";position:absolute;left:-2px;bottom:-4px;width:7px;height:9px;background:#222;border-radius:2px}
+.release.playing .arm,.cover.sync .arm{transform:rotate(14deg)}
+.cover>*:not(.disc):not(.arm):not(.pt):not(.play){position:relative;z-index:1}
+.cover .eq{margin-top:auto}
+.cover.sync .eq i{animation:none;transition:height .09s linear}
+.pt{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pt i{position:absolute;opacity:0}
+/* 1 Oshikaar (ember): black vinyl, red splatter, rising sparks, fast and jittery */
+[data-vinyl=ember] .disc{background:radial-gradient(circle at 28% 24%,#ff4a2a 0 7%,transparent 8%),radial-gradient(circle at 72% 66%,#ff7a3a 0 5%,transparent 6%),radial-gradient(circle at 60% 20%,#c4180f 0 4%,transparent 5%),radial-gradient(circle at 20% 70%,#ff4a2a 0 3%,transparent 4%),#0c0c0e}
+[data-vinyl=ember] .disc::after{background:radial-gradient(circle,#0b0b0b 0 9%,#ff5a36 11% 100%)}
+[data-vinyl=ember] .pt i{width:3px;height:3px;border-radius:50%;background:#ffae5a;box-shadow:0 0 6px #ff6a2a;bottom:6px;animation:spark 2.4s ease-in infinite}
+[data-vinyl=ember] .pt i:nth-child(1){left:12%}[data-vinyl=ember] .pt i:nth-child(2){left:28%;animation-delay:.5s}[data-vinyl=ember] .pt i:nth-child(3){left:44%;animation-delay:1.1s}[data-vinyl=ember] .pt i:nth-child(4){left:60%;animation-delay:.3s}[data-vinyl=ember] .pt i:nth-child(5){left:76%;animation-delay:1.6s}[data-vinyl=ember] .pt i:nth-child(6){left:90%;animation-delay:.9s}
+@keyframes spark{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(10px,-90px)}}
+/* 2 California_Kokhe (psychedelic): rainbow picture disc, colours keep shifting */
+[data-vinyl=psy] .disc{background:conic-gradient(#ff3d81,#ffb02e,#5cf2a0,#35b8ff,#8b5cff,#ff3d81);animation:hue 6s linear infinite}
+[data-vinyl=psy] .disc::after{background:radial-gradient(circle,#0b0b0b 0 9%,#fff 11% 60%,#ff3d81 62% 100%)}
+[data-vinyl=psy] .pt i{left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 3s ease-out infinite}
+[data-vinyl=psy] .pt i:nth-child(2){animation-delay:.9s}[data-vinyl=psy] .pt i:nth-child(3){animation-delay:1.8s}[data-vinyl=psy] .pt i:nth-child(n+4){display:none}
+@keyframes ring{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+/* 3 Krishno Pokhho (gold): brushed gold with a gliding shine and twinkles */
+[data-vinyl=gold] .disc{background:conic-gradient(#6b4a10,#ffd76a,#8a5f14,#ffe9a8,#6b4a10,#ffd76a,#8a5f14,#ffe9a8,#6b4a10)}
+[data-vinyl=gold] .disc::after{background:radial-gradient(circle,#0b0b0b 0 9%,#3a2608 11% 100%)}
+[data-vinyl=gold] .pt i{width:7px;height:7px;background:radial-gradient(circle,#fff 0 25%,transparent 27%),linear-gradient(90deg,transparent 40%,#ffe9a8 50%,transparent 60%);border-radius:50%;animation:twinkle 2.6s ease-in-out infinite}
+[data-vinyl=gold] .pt i:nth-child(1){left:10%;top:18%}[data-vinyl=gold] .pt i:nth-child(2){left:32%;top:70%;animation-delay:.6s}[data-vinyl=gold] .pt i:nth-child(3){left:55%;top:12%;animation-delay:1.2s}[data-vinyl=gold] .pt i:nth-child(4){left:20%;top:44%;animation-delay:1.8s}[data-vinyl=gold] .pt i:nth-child(n+5){display:none}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.3)}}
+/* 4 Niraala (moonlit): clear blue vinyl, crescent label, twinkling stars, slow */
+[data-vinyl=moon] .disc{background:radial-gradient(circle at 30% 30%,rgba(120,190,255,.55),transparent 55%),radial-gradient(circle,#0e2a66 0 100%);}
+[data-vinyl=moon] .disc::after{background:radial-gradient(circle at 62% 42%,#0e1a44 0 34%,transparent 36%),radial-gradient(circle,#dfeaff 0 100%)}
+[data-vinyl=moon] .pt i{width:3px;height:3px;border-radius:50%;background:#dfeaff;box-shadow:0 0 5px #8ec5ff;animation:twinkle 3s ease-in-out infinite}
+[data-vinyl=moon] .pt i:nth-child(1){left:8%;top:20%}[data-vinyl=moon] .pt i:nth-child(2){left:25%;top:60%;animation-delay:.7s}[data-vinyl=moon] .pt i:nth-child(3){left:40%;top:14%;animation-delay:1.4s}[data-vinyl=moon] .pt i:nth-child(4){left:70%;top:80%;animation-delay:2s}[data-vinyl=moon] .pt i:nth-child(5){left:55%;top:50%;animation-delay:.3s}[data-vinyl=moon] .pt i:nth-child(6){left:85%;top:30%;animation-delay:1.1s}
+/* 5 Dhon (violet): split-colour vinyl with a pulsing aura */
+[data-vinyl=violet] .disc{background:conic-gradient(#c77dff 0 50%,#1b0a2b 50% 100%);box-shadow:0 0 calc(10px + var(--lv,0)*26px) rgba(199,125,255,.65),0 5px 16px rgba(0,0,0,.55)}
+[data-vinyl=violet] .disc::after{background:radial-gradient(circle,#0b0b0b 0 9%,#ffe3ff 11% 100%)}
+[data-vinyl=violet] .pt i{left:80%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:1px solid rgba(199,125,255,.7);animation:ring 3.4s ease-out infinite}
+[data-vinyl=violet] .pt i:nth-child(2){animation-delay:1.1s}[data-vinyl=violet] .pt i:nth-child(3){animation-delay:2.2s}[data-vinyl=violet] .pt i:nth-child(n+4){display:none}
+.cover.sync .disc{filter:brightness(calc(1 + var(--lv,0)*.5))}
+@media(prefers-reduced-motion:reduce){.pt i{animation:none!important}}
+/* chat extras */
+button.cp{padding:6px 10px!important;background:transparent!important;color:var(--pg-fg)!important;border:1px solid var(--pg-border)!important;border-radius:8px;cursor:pointer;font-size:1rem;line-height:1}
+button.cp:hover,button.cp:focus-visible{border-color:var(--pg-accent)!important}
+.cp-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px 0}.cp-chips:empty{display:none}
+.cp-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:4px 8px;border:1px solid var(--pg-border);border-radius:10px;background:var(--pg-msg);font-size:.82rem}
+.cp-chip img{width:34px;height:24px;object-fit:cover;border-radius:4px}.cp-chip a{color:var(--pg-accent)}
+.cp-chip button{background:none;border:0;color:var(--pg-muted);cursor:pointer;padding:0 2px}
+.cp-note{margin:4px 10px 0;color:var(--pg-muted);font-size:.78rem}
+.cp-drop{outline:2px dashed var(--pg-accent);outline-offset:-4px}

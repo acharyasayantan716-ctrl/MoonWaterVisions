@@ -87,6 +87,10 @@ function bedPlay() {
 // If the browser pauses the track by itself while Sound is on and the tab is visible, resume it.
 bed.addEventListener("pause", () => { if (bedOn && fx.sound && !document.hidden && !bed.ended) setTimeout(() => { if (bedOn && fx.sound && bed.paused && !document.hidden) bed.play().catch(() => {}); }, 300); });
 bed.addEventListener("error", () => { bedOn = false; if (snd) snd.title = "Ambient track audio/ambient.mp3 was not found on the site"; console.warn("audio/ambient.mp3 failed to load"); });
+// Let the visuals read the ambient track's level. The track still goes straight to the speakers at the same volume.
+let bedAn, bedBuf;
+function tapBed() { if (bedAn || !ac) return; try { const n = ac.createMediaElementSource(bed); bedAn = ac.createAnalyser(); bedAn.fftSize = 256; bedBuf = new Uint8Array(256); n.connect(bedAn); bedAn.connect(ac.destination); } catch { bedAn = null; } }
+export function bedLevel() { if (!bedAn || bed.paused || !fx.sound) return 0; bedAn.getByteTimeDomainData(bedBuf); let t = 0; for (const v of bedBuf) t += Math.abs(v - 128); return Math.min(1, t / bedBuf.length / 3); }
 export const setScale = (m) => { scale = SCALES[m] || scale; };
 function audio() {
   if (!ac) { try { ac = new AudioContext(); } catch { return null; } master = ac.createGain(); master.gain.value = 0.5; an = ac.createAnalyser(); an.fftSize = 256; buf = new Uint8Array(256); const cp = ac.createDynamicsCompressor(); master.connect(cp); cp.connect(an); an.connect(ac.destination); }
@@ -122,7 +126,7 @@ export const chord = () => [2, 4, 6].forEach((n, i) => setTimeout(() => tone(n, 
 export function measure() { if (!an || !fx.sound) { fx.level *= 0.9; return; } an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += Math.abs(v - 128); fx.level = Math.min(1, s / buf.length / 14); }
 function stopCards() { clearInterval(timer); if (bedOn && fx.sound) bedTo(BED_VOL); if (playing) { playing.classList.remove("playing"); playing.querySelector(".play").textContent = "▶"; playing = null; } }
 export function setSound(on) {
-  fx.sound = on; if (on) { audio(); bedPlay(); } else { stopCards(); clearInterval(fade); bed.pause(); bed.volume = 0; bedOn = false; if (ac) ac.suspend(); }   // Off cuts every sound at once
+  fx.sound = on; if (on) { audio(); tapBed(); bedPlay(); } else { stopCards(); clearInterval(fade); bed.pause(); bed.volume = 0; bedOn = false; if (ac) ac.suspend(); }   // Off cuts every sound at once
   snd.setAttribute("aria-pressed", String(on)); snd.textContent = "Sound: " + (on ? "On" : "Off");
 }
 snd.addEventListener("click", () => setSound(!fx.sound));
