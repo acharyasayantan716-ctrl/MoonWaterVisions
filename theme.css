@@ -6,7 +6,7 @@
 body{background:var(--pg-bg);color:var(--pg-fg)}
 a{color:var(--pg-accent)}
 .themes{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;gap:6px;padding:8px 0}
-.themes button{font:600 .8rem system-ui,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
+.themes button{font:600 .8rem var(--mw-ui);padding:6px 12px;border-radius:99px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
 .themes button[aria-pressed="true"]{background:var(--pg-btn);color:#fff;border-color:var(--pg-btn)}
 .themes button:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
 .panel{background:var(--pg-card);border:1px solid var(--pg-border);border-radius:14px;padding:6px 22px 18px;margin:16px 0}

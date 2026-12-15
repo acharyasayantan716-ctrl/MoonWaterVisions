@@ -18,6 +18,10 @@ Run node PATH_TO_REPO/skills/agentify-website/scripts/serve_site.mjs . --port 80
 
 Create a GitHub repository with this folder at its root, then import it into Vercel as a static project with no build command, or drag the folder onto Netlify. vercel.json and _headers already send the CORS header on the public agent files and the sandbox worker policy. Open the live URL, confirm the chat loads and that https://YOUR-URL/agent-manifest.json opens, then check the live site with node PATH_TO_REPO/skills/agentify-website/scripts/check_partner.mjs https://YOUR-URL/moonwater_visions. The network URL is the folder holding agent-manifest.json followed by moonwater_visions. Optionally add a row for your site to docs/agentic_websites.md in the contest repo through a pull request so others can find it.
 
+## Fonts
+
+The grunge blues / metal type is self-hosted in fonts/ and wired up in fonts.css, so the site makes no external font requests. Rubik Dirt is the gritty display face for the main title, Oswald is the condensed poster face for section heads, buttons and labels, and Special Elite is the worn-typewriter face for body text and chat. All three are under the SIL Open Font License; the licence files sit in fonts/. To change a face, edit the three --mw-display, --mw-ui and --mw-body variables at the top of the rules in fonts.css.
+
 ## Extra panels
 
 extras.js adds a keyless site search over site-content.json and an agent-endpoint checker; it only reads same-origin files.

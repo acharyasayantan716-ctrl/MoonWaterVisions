@@ -3,8 +3,8 @@
 :root{--pg-shadow:0 8px 30px rgba(0,0,0,.35)}
 :root[data-theme="light"]{--pg-shadow:0 6px 20px rgba(59,42,115,.10)}
 html{background:var(--pg-bg)}
-body{background:radial-gradient(1200px 500px at 50% -120px,color-mix(in srgb,var(--pg-accent) 14%,transparent),transparent),var(--pg-bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
-h1{font-family:Georgia,serif;letter-spacing:-.01em}
+body{background:radial-gradient(1200px 500px at 50% -120px,color-mix(in srgb,var(--pg-accent) 14%,transparent),transparent),var(--pg-bg);font-family:var(--mw-body);letter-spacing:.005em}
+h1{font-family:var(--mw-display);letter-spacing:-.01em}
 .panel{box-shadow:var(--pg-shadow);border-color:var(--pg-border)}
 .panel h2{display:flex;align-items:center;gap:10px}
 .panel h2::before{content:"";width:4px;height:1.1em;border-radius:3px;background:linear-gradient(var(--pg-accent),var(--pg-btn))}
