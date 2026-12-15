@@ -76,7 +76,7 @@ let scale = SCALES.moonlit, ac, master, an, buf, timer = 0, step = 0, deg = 2, p
 const snd = document.getElementById("snd");
 export const setScale = (m) => { scale = SCALES[m] || scale; };
 function audio() {
-  if (!ac) { try { ac = new AudioContext(); } catch { return null; } master = ac.createGain(); master.gain.value = 0.16; an = ac.createAnalyser(); an.fftSize = 256; buf = new Uint8Array(256); master.connect(an); an.connect(ac.destination); }
+  if (!ac) { try { ac = new AudioContext(); } catch { return null; } master = ac.createGain(); master.gain.value = 0.5; an = ac.createAnalyser(); an.fftSize = 256; buf = new Uint8Array(256); const cp = ac.createDynamicsCompressor(); master.connect(cp); cp.connect(an); an.connect(ac.destination); }
   if (ac.state === "suspended") ac.resume(); return ac;
 }
 export function tone(n, oct = 1, dur = 1.3, type = "triangle") {
@@ -92,8 +92,8 @@ function sfx(kind, pan = 0) {
   if (!fx.sound || !fx.motion || document.hidden) return; const a = audio(); if (!a) return;
   const s = a.currentTime; if (kind !== "thud") { if (s - last < 2.5) return; last = s; }
   const g = a.createGain(), f = a.createBiquadFilter(), p = a.createStereoPanner(), hum = kind === "hum", th = kind === "thud", ms = kind === "missile";
-  const dur = hum ? 2.4 : th ? 1 : ms ? 2 : 1.6, pk = hum ? 0.16 : th ? 0.5 : ms ? 0.35 : 0.3; let src; p.pan.value = pan;
-  if (hum || th) { src = a.createOscillator(); src.type = hum ? "sawtooth" : "sine"; src.frequency.setValueAtTime(hum ? 80 : 70, s); if (th) src.frequency.exponentialRampToValueAtTime(32, s + dur); f.type = "lowpass"; f.frequency.value = hum ? 240 : 160; }
+  const dur = hum ? 2.4 : th ? 1 : ms ? 2 : 1.6, pk = hum ? 0.45 : th ? 1 : ms ? 0.9 : 0.8; let src; p.pan.value = pan;
+  if (hum || th) { src = a.createOscillator(); src.type = hum ? "sawtooth" : "sine"; src.frequency.setValueAtTime(hum ? 140 : 120, s); if (th) src.frequency.exponentialRampToValueAtTime(48, s + dur); f.type = "lowpass"; f.frequency.value = hum ? 700 : 320; }
   else {
     if (!nb) { nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     src = a.createBufferSource(); src.buffer = nb; f.type = "bandpass"; f.Q.value = 0.9; f.frequency.setValueAtTime(ms ? 3000 : 2400, s); f.frequency.exponentialRampToValueAtTime(ms ? 300 : 500, s + dur);
@@ -105,7 +105,7 @@ export const chord = () => [2, 4, 6].forEach((n, i) => setTimeout(() => tone(n, 
 export function measure() { if (!an || !fx.sound) { fx.level *= 0.9; return; } an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += Math.abs(v - 128); fx.level = Math.min(1, s / buf.length / 14); }
 function stopCards() { clearInterval(timer); if (playing) { playing.classList.remove("playing"); playing.querySelector(".play").textContent = "▶"; playing = null; } }
 export function setSound(on) {
-  fx.sound = on; if (on) audio(); else { stopCards(); if (ac) ac.suspend(); }   // Off cuts every sound at once
+  fx.sound = on; if (on) { audio(); setTimeout(() => { tone(2, 1, 0.9); sfx("whoosh", 0); }, 60); } else { stopCards(); if (ac) ac.suspend(); }   // Off cuts every sound at once
   snd.setAttribute("aria-pressed", String(on)); snd.textContent = "Sound: " + (on ? "On" : "Off");
 }
 snd.addEventListener("click", () => setSound(!fx.sound));
