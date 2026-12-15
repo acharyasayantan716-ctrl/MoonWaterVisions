@@ -38,3 +38,11 @@ test("no action can submit a request or run irreversibly", async () => {
   assert.equal(defs.every((d) => d.effect !== "irreversible"), true);
   assert.equal((await PageActions.fill({ recipient: "x" })).ok, false);
 });
+
+test("every release has an https YouTube link and the two new songs are listed", async () => {
+  const all = (await ContentActions.records({ collection: "releases" })).records ?? snapshot.records.releases;
+  const list = snapshot.records.releases;
+  assert.deepEqual(list.map((r) => r.id), ["oshikaar", "california-kokhe", "krishno-pokhho", "niraala", "dhon"]);
+  assert.equal(list.every((r) => /^https:\/\/youtu\.be\//.test(r.watch)), true);
+  assert.equal(JSON.stringify(all).includes("Niraala"), true);
+});

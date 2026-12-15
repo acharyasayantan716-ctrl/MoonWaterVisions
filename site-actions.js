@@ -249,7 +249,7 @@ export class ContentActions {
  */
 export class PageActions {
   static MOODS = ["ember", "moonlit", "psychedelic", "gold"];
-  static RELEASES = ["oshikaar", "california-kokhe", "krishno-pokhho"];
+  static RELEASES = ["oshikaar", "california-kokhe", "krishno-pokhho", "niraala", "dhon"];
   static FIELDS = ["recipient", "occasion", "mood", "language", "style", "story"];
 
   /**
