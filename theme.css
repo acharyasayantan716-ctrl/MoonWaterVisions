@@ -1,0 +1,44 @@
+/* Themes: dracula (default), midnight, light. Page colors are --pg-* on :root; the runtime's --ns-* map to them. */
+:root,:root[data-theme="dracula"]{color-scheme:dark;--pg-bg:#1e1f29;--pg-card:#282a36;--pg-fg:#f8f8f2;--pg-muted:#a9afd0;--pg-accent:#bd93f9;--pg-btn:#6d4bd1;--pg-border:#44475a;--pg-msg:#343746;--pg-input:#21222c;--pg-warn:#ffb86c}
+:root[data-theme="midnight"]{color-scheme:dark;--pg-bg:#0a101d;--pg-card:#101a2e;--pg-fg:#e6edf7;--pg-muted:#9aa9c9;--pg-accent:#5cc8ff;--pg-btn:#0369a1;--pg-border:#24324f;--pg-msg:#18243d;--pg-input:#0b1424;--pg-warn:#fbbf24}
+:root[data-theme="light"]{color-scheme:light;--pg-bg:#f4f1fa;--pg-card:#ffffff;--pg-fg:#1d1a2b;--pg-muted:#58536e;--pg-accent:#3b2a73;--pg-btn:#3b2a73;--pg-border:#d9d2ec;--pg-msg:#efeaf9;--pg-input:#ffffff;--pg-warn:#8a4b00}
+
+body{background:var(--pg-bg);color:var(--pg-fg)}
+a{color:var(--pg-accent)}
+.themes{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;gap:6px;padding:8px 0}
+.themes button{font:600 .8rem system-ui,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
+.themes button[aria-pressed="true"]{background:var(--pg-btn);color:#fff;border-color:var(--pg-btn)}
+.themes button:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.panel{background:var(--pg-card);border:1px solid var(--pg-border);border-radius:14px;padding:6px 22px 18px;margin:16px 0}
+h1,h2{color:var(--pg-fg)}
+.assistant-note{color:var(--pg-muted);font-size:.92rem}
+#assistant-status{color:var(--pg-warn)}
+
+#agent-app{--ns-bg:var(--pg-card);--ns-fg:var(--pg-fg);--ns-primary:var(--pg-btn);--ns-accent:var(--pg-accent);--ns-border:var(--pg-border);--ns-panelbg:var(--pg-card);--ns-msgbg:var(--pg-msg);--ns-muted:var(--pg-muted);--ns-header-fg:var(--pg-fg);color:var(--pg-fg)}
+#agent-app .ns-header{color:var(--pg-fg)}
+#agent-app .ns-header *{color:inherit}
+#agent-app .ns-chat{background:var(--pg-card);border-color:var(--pg-border)}
+#agent-app .ns-msg.bot{color:var(--pg-fg)}
+#agent-app input,#agent-app select,#agent-app textarea{background:var(--pg-input);color:var(--pg-fg);border-color:var(--pg-border)}
+#agent-app input::placeholder{color:var(--pg-muted)}
+#agent-app .ns-settings,#agent-app .ns-settings-body{color:var(--pg-fg)}
+#agent-app .ns-settings summary,#agent-app .ns-settings-body label,#agent-app .ns-hint,#agent-app .ns-or{color:var(--pg-muted)}
+#agent-app .ns-in-use{color:var(--pg-fg)}
+#agent-app .ns-key-help{background:var(--pg-input);border-color:var(--pg-border);color:var(--pg-fg)}
+#agent-app .ns-key-help>a,#agent-app .ns-openrouter-key a,#agent-app .ns-otari-key a{color:var(--pg-accent)}
+#agent-app .ns-key-providers a{background:var(--pg-card);color:var(--pg-fg);border:1px solid var(--pg-border)}
+#agent-app .ns-key-providers a:hover{border-color:var(--pg-accent)}
+#agent-app .ns-anode{background:var(--pg-msg);color:var(--pg-fg)}
+#agent-app .ns-anode .ns-adot{background:var(--pg-border)}
+#agent-app .ns-w-choice,#agent-app .ns-w-choice:disabled:hover{background:var(--pg-msg);color:var(--pg-fg)}
+#agent-app .ns-w-choice:hover:not(:disabled){background:var(--pg-input)}
+#agent-app .ns-consent,#agent-app .ns-linker{background:var(--pg-msg);color:var(--pg-fg);border-color:var(--pg-warn)}
+#agent-app .ns-consent-req{color:var(--pg-muted)}
+#agent-app .ns-devtoggle{color:var(--pg-muted);border-color:var(--pg-border)}
+#agent-app .ns-devtoggle.on{background:var(--pg-btn);border-color:var(--pg-btn);color:#fff}
+#agent-app .ns-llmbadge.error,#agent-app .ns-llmbadge.pending,#agent-app .ns-llmbadge.mock,#agent-app .ns-llmbadge.real{background:var(--pg-msg);color:var(--pg-warn);border-color:var(--pg-warn)}
+#agent-app .ns-llmbadge.real{color:#50fa7b;border-color:#50fa7b}
+#agent-app .ns-msgs .ns-turn-status{color:var(--pg-muted)}
+body > dialog{background:var(--pg-card);color:var(--pg-fg);border:1px solid var(--pg-border)}
+body > dialog::backdrop{background:rgba(0,0,0,.6)}
+.assistant-review{background:var(--pg-card);color:var(--pg-fg)}

@@ -1,1 +1,18 @@
-{"protocol":"nsdeploy-link/v1","exports":[{"network":"moonwater_visions","front_man":"moonwater_assistant","aliases":["moonwater_visions","moonwater_assistant"],"url":"moonwater_visions"}],"imports":[],"link_updates":{"mode":"browser-local"}}
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "moonwater_visions",
+      "front_man": "moonwater_assistant",
+      "aliases": [
+        "moonwater_visions",
+        "moonwater_assistant"
+      ],
+      "url": "moonwater_visions"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
