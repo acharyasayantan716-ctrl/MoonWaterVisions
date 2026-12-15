@@ -40,3 +40,12 @@ First join the hackathon on Devpost and read the rules page. Second, correct the
 - Fixed-height release panels keep natural card heights and scroll rather than forcing every card into an undersized equal-height track.
 - Added the Devpost Submission Studio: editable project story fields, a six-item evidence checklist, local browser persistence, and a copyable Markdown draft. It prepares submission material but does not submit to Devpost or claim contest eligibility.
 - Responsive CSS and submission-studio structure are covered by the expanded layout tests.
+
+## v32 — stable resizing and Creative Sparkboard
+
+- Release cards use a strict two-track grid with the vinyl artwork isolated and paint-contained; the spinning record is centered and clipped inside its own cover, while the title, description, tags and Watch action occupy an independent text column.
+- Release rows retain natural content height when their parent panel is resized. Text does not get squeezed underneath artwork, and narrow panels preserve a readable text track.
+- Column resizing is bounded to a safe 24–76% split, accounts for the divider width, and cleans up pointer-cancel events. Resized panels have usable minimum dimensions and a viewport-aware maximum height; their content scrolls instead of being clipped.
+- The board stacks earlier on narrower viewports, and nested panels continue to use container queries so a manually narrowed panel reflows independently of the browser width.
+- Added the Creative Sparkboard to the left column: a local creative-brief builder for songs, videos, covers and release campaigns, plus a persistent four-point release-readiness checklist. It does not send data to a service.
+- Existing sections, themes, artwork, agent runtime, site data, and user-controlled layout persistence remain in place.

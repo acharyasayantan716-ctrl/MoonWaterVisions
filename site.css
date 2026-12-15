@@ -211,3 +211,26 @@ button.cp:hover,button.cp:focus-visible{border-color:var(--pg-accent)!important}
 .cp-chip button{background:none;border:0;color:var(--pg-muted);cursor:pointer;padding:0 2px}
 .cp-note{margin:4px 10px 0;color:var(--pg-muted);font-size:.78rem}
 .cp-drop{outline:2px dashed var(--pg-accent);outline-offset:-4px}
+
+/* Creative Sparkboard: a compact, useful studio surface that follows its panel width. */
+.studio{min-width:0}
+.studio-kicker{margin-left:auto;color:var(--pg-accent);font:700 .64rem var(--mw-ui);letter-spacing:.12em;white-space:nowrap}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px;min-width:0}
+.studio-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.studio-controls label{display:grid;gap:4px;min-width:0;color:var(--pg-muted);font:600 .72rem var(--mw-ui)}
+.studio-controls label:nth-child(3){grid-column:1/-1}
+.studio-controls input,.studio-controls select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:8px 9px;border:1px solid var(--pg-border);border-radius:8px;background:var(--pg-input);color:var(--pg-fg);font:400 .8rem var(--mw-body)}
+.studio-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.studio-actions .btn{padding:6px 11px;font-size:.74rem}
+.studio-output{min-width:0;padding:11px 12px;border:1px solid var(--pg-border);border-radius:11px;background:linear-gradient(145deg,var(--pg-msg),var(--pg-card));}
+.studio-output small{color:var(--pg-accent);font:700 .65rem var(--mw-ui);letter-spacing:.1em}
+.studio-output p{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--pg-fg);font-size:.78rem;line-height:1.55}
+.studio-foot{display:flex;align-items:center;gap:9px;margin-top:12px;color:var(--pg-muted);font:600 .7rem var(--mw-ui)}
+.studio-foot b{color:var(--pg-accent);font-variant-numeric:tabular-nums}
+.studio-progress{height:5px;flex:1;overflow:hidden;border-radius:9px;background:var(--pg-border)}
+.studio-progress i{display:block;width:0;height:100%;background:var(--pg-accent);transition:width .2s}
+.studio-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin-top:8px}
+.studio-checks label{display:flex;align-items:center;gap:7px;min-width:0;color:var(--pg-muted);font-size:.72rem;line-height:1.35}
+.studio-checks input{accent-color:var(--pg-accent);flex:none}
+@container (max-width:500px){.studio-grid{grid-template-columns:minmax(0,1fr)}.studio-controls{grid-template-columns:minmax(0,1fr)}.studio-controls label:nth-child(3){grid-column:auto}}
+@container (max-width:340px){.studio-checks{grid-template-columns:minmax(0,1fr)}}

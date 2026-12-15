@@ -33,11 +33,11 @@ const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" +
 // Fit: every card that has been given a size scales its contents so they fill it. Queued so a drag costs one pass per frame.
 let fq = 0; const queueFit = () => { if (!fq) fq = requestAnimationFrame(() => { fq = 0; refit(); }); };
 function setR(r) {
-  S.r = r == null ? null : Math.min(0.8, Math.max(0.2, r));
+  S.r = r == null ? null : Math.min(0.76, Math.max(0.24, r));
   if (S.r == null) { board.style.removeProperty("--c1"); board.style.removeProperty("--c2"); queueFit(); return; }
   board.style.setProperty("--c1", S.r + "fr"); board.style.setProperty("--c2", 1 - S.r + "fr"); queueFit();
 }
-function setH(p, h) { if (h) S.h[p.id] = h; else delete S.h[p.id]; p.style.height = h ? h + "px" : ""; p.classList.toggle("mw-fixed", !!h); queueFit(); }
+function setH(p, h) { if (h) h = Math.max(160, Math.min(Math.round(innerHeight * 0.88), h)); if (h) S.h[p.id] = h; else delete S.h[p.id]; p.style.height = h ? h + "px" : ""; p.classList.toggle("mw-fixed", !!h); queueFit(); }
 function setC(p, on) {
   S.c = S.c.filter((x) => x !== p.id); if (on) S.c.push(p.id); p.classList.toggle("mw-c", on);
   const b = p.querySelector(".mw-fold"); b.textContent = on ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!on)); queueFit();
@@ -87,7 +87,7 @@ function bars() {
       e.preventDefault(); b.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
       const y0 = e.clientY, h0 = p.getBoundingClientRect().height;
       b.onpointermove = (ev) => setH(p, Math.max(120, Math.round(h0 + ev.clientY - y0)));
-      b.onpointerup = () => { b.onpointermove = b.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
+      b.onpointerup = b.onpointercancel = () => { b.onpointermove = b.onpointerup = b.onpointercancel = null; document.body.classList.remove("mw-sizing"); save(); };
     });
     b.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault();
@@ -157,7 +157,7 @@ const norm = (g) => { const w = kids(g).map((n) => n.getBoundingClientRect().wid
 const panelOf = (el) => el.closest("section.panel.mw-fixed");
 function sizeTo(el, w, h, R0, w0, ph, h0) {
   if (h != null) {
-    h = Math.max(60, Math.round(h)); const p = panelOf(el);
+    h = Math.max(110, Math.round(h)); const p = panelOf(el);
     if (el.matches(TOP)) setH(el, h);
     else if (p && ph != null) setH(p, Math.max(120, Math.round(ph + h - h0)));   // cards fill a panel that has a height, so their height is the panel's
     else setI(el, h);
@@ -177,7 +177,7 @@ items.forEach((el) => {
     e.preventDefault(); e.stopPropagation(); c.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
     const x0 = e.clientX, y0 = e.clientY, r = el.getBoundingClientRect(), g = rowOf(el), R0 = g && norm(g), pp = panelOf(el), ph = pp && pp.getBoundingClientRect().height;
     c.onpointermove = (ev) => sizeTo(el, r.width + ev.clientX - x0, r.height + ev.clientY - y0, R0, r.width, ph, r.height);
-    c.onpointerup = () => { c.onpointermove = c.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
+    c.onpointerup = c.onpointercancel = () => { c.onpointermove = c.onpointerup = c.onpointercancel = null; document.body.classList.remove("mw-sizing"); save(); };
   });
   c.addEventListener("keydown", (e) => {
     const m = { ArrowRight: [24, 0], ArrowLeft: [-24, 0], ArrowDown: [0, 24], ArrowUp: [0, -24] }[e.key]; if (!m) return; e.preventDefault();
@@ -207,8 +207,8 @@ const split = Object.assign(document.createElement("div"), { className: "mw-spli
 split.setAttribute("role", "separator"); split.setAttribute("aria-orientation", "vertical"); split.setAttribute("aria-label", "Resize the two columns"); bl.after(split);
 split.addEventListener("pointerdown", (e) => {
   e.preventDefault(); split.setPointerCapture(e.pointerId); document.body.classList.add("mw-colsizing", "mw-sizing");
-  split.onpointermove = (ev) => { const b = board.getBoundingClientRect(); setR((ev.clientX - b.left) / b.width); };
-  split.onpointerup = () => { split.onpointermove = split.onpointerup = null; document.body.classList.remove("mw-colsizing", "mw-sizing"); save(); };
+  split.onpointermove = (ev) => { const b = board.getBoundingClientRect(); setR((ev.clientX - b.left) / Math.max(1, b.width - 12)); };
+  split.onpointerup = split.onpointercancel = () => { split.onpointermove = split.onpointerup = split.onpointercancel = null; document.body.classList.remove("mw-colsizing", "mw-sizing"); save(); };
 });
 split.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault();
@@ -218,7 +218,7 @@ split.addEventListener("dblclick", () => { setR(null); save(); });
 
 // Reset button, then restore this screen size's saved layout. Crossing a size class (rotating a phone, resizing a window) switches layouts.
 const rb = Object.assign(document.createElement("button"), { type: "button", textContent: "Reset layout", title: "Put every panel and card back where it started" });
-rb.addEventListener("click", () => { try { localStorage.removeItem("mw-layout-" + cur); } catch {} apply({ z: DEF }); });
+rb.addEventListener("click", () => { try { ["desktop", "tablet", "phone"].forEach((k) => localStorage.removeItem("mw-layout-" + k)); localStorage.removeItem("mw-layout"); } catch {} apply({ z: DEF }); });
 document.querySelector(".tog")?.append(rb);
 apply(load() || { z: DEF });
 let tm; addEventListener("resize", () => {

@@ -254,3 +254,36 @@ body.mw-colsizing{cursor:col-resize!important}
 .contest-note{margin:auto 0 0;padding-top:7px;border-top:1px solid var(--pg-border);font-size:.68rem;line-height:1.4;color:var(--pg-muted)}
 @container (max-width:620px){.contest-grid{grid-template-columns:minmax(0,1fr)}.contest-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.contest-progress,.contest-note{grid-column:1/-1}}
 @container (max-width:360px){.contest-checks{grid-template-columns:minmax(0,1fr)}}
+
+/* v32 stability layer: preserve the visual system while making every track shrink safely. */
+.board{grid-template-columns:minmax(0,var(--c1,1.7fr)) 12px minmax(0,var(--c2,1fr));min-width:0;align-items:start}
+.board>.bl,.board>.br,.mw-zone{min-width:0;width:100%}
+.board>.bl,.board>.br{overflow:visible}
+section.panel{min-width:0;max-width:100%}
+section.panel.mw-fixed{min-height:160px;max-height:88vh;overflow:auto;overscroll-behavior:contain}
+section.panel.mw-fixed>.mw-bar{position:sticky;top:0;align-self:flex-end;margin-bottom:-28px}
+.mw-hs{margin:0 0 10px;height:10px;z-index:5}
+.mw-hs::after{left:12px;right:12px;border-radius:2px}
+.mw-corner{z-index:8;touch-action:none}
+.mw-split{min-width:12px}
+.mw-row{min-width:0}
+.mw-row>*{min-width:0;max-width:100%}
+.mw-forced:not(.mw-pane):not(.hero){overflow:auto;overscroll-behavior:contain}
+/* A release cover is an isolated viewport: the spinning record can never paint over its text sibling. */
+#releases .release,#releases .release.mw-forced{display:grid!important;grid-template-columns:clamp(92px,24%,128px) minmax(0,1fr)!important;grid-template-rows:minmax(0,auto)!important;align-items:stretch;gap:0;min-height:118px;height:auto;overflow:hidden;isolation:isolate}
+#releases .release>.cover,#releases .release.mw-forced>.cover{position:relative;grid-column:1;grid-row:1;width:100%;height:100%;min-height:118px;max-width:100%;aspect-ratio:auto;align-self:stretch;justify-self:stretch;overflow:hidden;contain:paint;isolation:isolate}
+#releases .release>.rb,#releases .release.mw-forced>.rb{position:relative;z-index:1;grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;max-width:100%;height:auto;max-height:none;overflow:hidden;padding:10px 12px;gap:4px}
+#releases .rb b{display:block;position:relative;z-index:1;max-width:100%;min-width:0;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+#releases .rb p{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+#releases .rb .watch{position:relative;z-index:1;align-self:flex-start;margin-top:6px}
+#releases .cover .disc{position:absolute;left:50%;right:auto;top:50%;width:min(78%,88px);height:auto;aspect-ratio:1/1;margin:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg));z-index:0;max-width:100%}
+#releases .cover .arm{right:7%;top:4%;height:42%;max-height:52px;z-index:2}
+#releases .cover .pt{z-index:1}
+#releases .cover .eq{position:absolute;left:7px;bottom:7px;z-index:3}
+#releases .mw-forced.release>.cover{flex:none;max-width:100%}
+#releases .mw-forced.release>.rb{flex:none;min-height:0}
+#releases .release.mw-forced .rb p{flex:0 0 auto}
+@container (max-width:390px){#releases .release,#releases .release.mw-forced{grid-template-columns:82px minmax(0,1fr)!important}#releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}#releases .cover .disc{width:74%}}
+@media(max-width:980px){.board{grid-template-columns:minmax(0,1fr)}.mw-split{display:none}}
+@media(max-width:560px){#releases .cards{gap:9px}#releases .release,#releases .release.mw-forced{grid-template-columns:84px minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){.mw-split::after,.mw-hs::after,.mw-bar button,.mw-ig,.mw-corner{transition:none}}
