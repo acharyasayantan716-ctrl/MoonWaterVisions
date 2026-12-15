@@ -23,12 +23,15 @@ test("nested layout surfaces are observed for immediate resize propagation", () 
   assert.match(js, /\.cards,\.feat,\.devs,\.brief-grid,\.assistant-panels,\.mw-pane/);
 });
 
-test("release cards preserve vinyl proportions and collapse before card content is squeezed", () => {
-  assert.match(css, /#releases \.release[^}]*grid-template-columns:clamp\(92px,34%,124px\) minmax\(0,1fr\)/);
-  assert.match(css, /#releases \.release>\.cover[^}]*aspect-ratio:1\/1/);
-  assert.match(css, /#releases \.cover \.disc[^}]*aspect-ratio:1\/1/);
-  assert.match(css, /@container \(max-width:620px\)\{#releases \.cards\{grid-template-columns:minmax\(0,1fr\)!important\}\}/);
-  assert.match(css, /#releases\.mw-fixed \.cards\{flex:0 0 auto;grid-auto-rows:minmax\(132px,auto\)/);
+test("release cards remain a strict one-song-per-row list at every width", () => {
+  assert.match(css, /#releases \.cards\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-auto-flow:row/);
+  assert.match(css, /#releases \.release[^}]*width:100%/);
+  assert.match(css, /#releases \.release[^}]*grid-template-columns:clamp\(88px,22%,132px\) minmax\(0,1fr\)/);
+  assert.match(css, /#releases \.cover[^}]*aspect-ratio:1\/1/);
+  assert.match(css, /#releases \.cover \.disc\{[\s\S]*?aspect-ratio:1\/1/);
+  assert.match(css, /@media\s*\(max-width:560px\)\{[\s\S]*?#releases \.cards\{grid-template-columns:minmax\(0,1fr\)!important;/);
+  assert.match(js, /el\.closest\("#releases"\)/);
+  assert.match(js, /Release rows always inherit the full width of #releases/);
 });
 
 test("Devpost workspace is included as a movable panel and has a local checklist", () => {

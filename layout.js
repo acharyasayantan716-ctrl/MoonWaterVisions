@@ -48,7 +48,17 @@ function setI(el, h, w) {                       // size of a card: undefined lea
   const k = items.indexOf(el), o = (S.i[k] = { ...S.i[k] }), g = rowOf(el);
   if (h !== undefined && g) setRH(g, h);
   else if (h !== undefined) { o.h = h || undefined; el.style.height = h ? h + "px" : ""; el.classList.toggle("mw-ifix", !!h); }
-  if (w !== undefined) { o.w = w || undefined; el.style.width = w ? w + "px" : ""; el.style.maxWidth = w ? "100%" : ""; }
+  // Release rows always inherit the full width of #releases. Their corner
+  // grip may adjust height, but must never create a narrow floating card.
+  if (w !== undefined && el.closest("#releases")) {
+    delete o.w;
+    el.style.removeProperty("width");
+    el.style.removeProperty("max-width");
+  } else if (w !== undefined) {
+    o.w = w || undefined;
+    el.style.width = w ? w + "px" : "";
+    el.style.maxWidth = w ? "100%" : "";
+  }
   if (!o.h && !o.w) delete S.i[k];
   queueFit();
 }
@@ -152,7 +162,9 @@ function sizeTo(el, w, h, R0, w0, ph, h0) {
     else if (p && ph != null) setH(p, Math.max(120, Math.round(ph + h - h0)));   // cards fill a panel that has a height, so their height is the panel's
     else setI(el, h);
   }
-  if (w == null || Math.abs(w - w0) < 2) return;
+  // A release card is a list row, not a free-standing tile. Its width is
+  // controlled exclusively by the resizable parent panel.
+  if (el.closest("#releases") || w == null || Math.abs(w - w0) < 2) return;
   const g = rowOf(el); if (!g) return setI(el, undefined, Math.max(120, Math.round(w)));
   const sib = kids(g), k = sib.indexOf(el), j = k < sib.length - 1 ? k + 1 : k - 1; if (j < 0) return;
   const d = Math.max(0.12 - R0[k], Math.min(R0[j] - 0.12, (w - w0) / g.clientWidth)), R = [...R0]; R[k] += d; R[j] -= d;
