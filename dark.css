@@ -1,0 +1,34 @@
+/* Dark, professional skin. Loaded last. Replaces every hard-coded light colour in the runtime's chat, settings, trace and dialogs with the page's theme variables. */
+:root[data-theme="dark"]{color-scheme:dark;--pg-bg:#0c0c10;--pg-card:#15151b;--pg-fg:#ececf2;--pg-muted:#9b9bb0;--pg-accent:#8fa8ff;--pg-btn:#4a63e0;--pg-border:#2a2a35;--pg-msg:#1d1d26;--pg-input:#0f0f14;--pg-warn:#f2b45a}
+:root{--pg-shadow:0 8px 30px rgba(0,0,0,.35)}
+:root[data-theme="light"]{--pg-shadow:0 6px 20px rgba(59,42,115,.10)}
+html{background:var(--pg-bg)}
+body{background:radial-gradient(1200px 500px at 50% -120px,color-mix(in srgb,var(--pg-accent) 14%,transparent),transparent),var(--pg-bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
+h1{font-family:Georgia,serif;letter-spacing:-.01em}
+.panel{box-shadow:var(--pg-shadow);border-color:var(--pg-border)}
+.panel h2{display:flex;align-items:center;gap:10px}
+.panel h2::before{content:"";width:4px;height:1.1em;border-radius:3px;background:linear-gradient(var(--pg-accent),var(--pg-btn))}
+.themes{background:color-mix(in srgb,var(--pg-bg) 82%,transparent);backdrop-filter:blur(8px)}
+.themes button,.moods button{transition:background .2s,border-color .2s,color .2s}
+.themes button:hover,.moods button:hover,.moods button[aria-pressed="true"]{border-color:var(--pg-accent);color:var(--pg-fg)}
+.release:hover{border-color:var(--pg-accent)}
+#scene{border-color:var(--pg-border);box-shadow:var(--pg-shadow)}
+.hero::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(transparent 45%,rgba(0,0,0,.65));pointer-events:none}
+.hero h1,.hero .lead{z-index:2}
+.brief input:focus,.brief select:focus,.brief textarea:focus,#agent-app input:focus{outline:2px solid var(--pg-accent);outline-offset:1px}
+/* runtime surfaces that ship white */
+#agent-app,#agent-app .ns-chat,#agent-app .ns-agents,#agent-app .ns-settings,#agent-app .ns-inputbar,#agent-app .ns-msgs{background:var(--pg-card)!important;color:var(--pg-fg)}
+#agent-app .ns-inputbar{border-top-color:var(--pg-border)!important}
+#agent-app .ns-msg.bot{background:var(--pg-msg)!important}
+#agent-app .ns-widget,#agent-app .ns-tbox,#agent-app .ns-node,#agent-app .ns-mact,#agent-app .ns-row,#agent-app .ns-row pre,#agent-app .ns-w-choice,#agent-app .ns-anode,#agent-app .ns-key-help,#agent-app .ns-consent,#agent-app .ns-linker{background:var(--pg-msg)!important;color:var(--pg-fg)!important;border-color:var(--pg-border)}
+#agent-app .ns-tbox.leaf{background:var(--pg-card)!important;color:var(--pg-muted)!important}
+#agent-app .ns-tbox.active,#agent-app .ns-node.active{background:var(--pg-btn)!important;color:#fff!important;border-color:var(--pg-accent)}
+#agent-app .ns-node.origin{background:var(--pg-msg)!important;border-color:var(--pg-warn)}
+#agent-app .ns-row.k-remote_call,#agent-app .ns-row.k-mcp_call,#agent-app .ns-row.k-error{background:var(--pg-msg)!important}
+#agent-app .ns-consent-actions button.ghost,#agent-app .ns-w-btn.ghost,#agent-app .ns-settings-body button.ghost{color:var(--pg-muted);border-color:var(--pg-border)}
+#agent-app button:focus-visible,.themes button:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+#agent-app .ns-llmbadge{background:var(--pg-msg)!important}
+.ns-modal-card,.ns-modal-card pre{background:var(--pg-card)!important;color:var(--pg-fg)!important;border:1px solid var(--pg-border)}
+.ns-modal-card pre{background:var(--pg-input)!important}
+::selection{background:var(--pg-btn);color:#fff}
+*{scrollbar-color:var(--pg-border) transparent}

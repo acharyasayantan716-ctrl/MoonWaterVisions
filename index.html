@@ -1,40 +1,63 @@
 <!doctype html>
-<html lang="en" data-theme="dracula">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liberated Vibes Moonwatervisions – open agentic website</title>
 <link rel="stylesheet" href="assistant.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="dark.css">
 <script>try{var t=localStorage.getItem("mw-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="module" src="site.js"></script>
+<script type="module" src="scene.js"></script>
 <style>
 body{margin:0 auto;max-width:900px;padding:8px 16px 48px;font:16px/1.6 Georgia,"Times New Roman",serif}
 h1{font-size:2.1rem;line-height:1.15;margin:10px 0 8px}
 h2{font-size:1.35rem;margin:22px 0 8px}
 li{margin:7px 0}
 .lead{color:var(--pg-muted);margin:0 0 6px}
+#scene{display:block;width:100%;height:260px;border-radius:14px;border:1px solid var(--pg-border);background:#0b0d17}
+.hero{position:relative}.hero h1{position:absolute;left:18px;bottom:44px;margin:0;text-shadow:0 2px 12px #000;color:#f8f8f2}
+.hero .lead{position:absolute;left:18px;bottom:14px;margin:0;color:#d9dcf2;text-shadow:0 1px 8px #000;max-width:80%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.release{border:1px solid var(--pg-border);border-radius:12px;padding:12px 14px;background:var(--pg-msg);transition:box-shadow .4s,transform .4s}
+.release.spot{box-shadow:0 0 0 2px var(--pg-accent),0 0 28px var(--pg-accent);transform:translateY(-3px)}
+.chip{display:inline-block;font:600 .72rem system-ui,sans-serif;padding:2px 8px;border-radius:99px;border:1px solid var(--pg-border);color:var(--pg-muted);margin:2px 4px 0 0}
+.ratios{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.ratios div{border:1px dashed var(--pg-accent);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 .78rem system-ui,sans-serif;color:var(--pg-muted);padding:6px}
+.moods{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.moods button,.brief button{font:600 .8rem system-ui,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--pg-border);background:var(--pg-card);color:var(--pg-fg);cursor:pointer}
+.brief label{display:block;font:600 .8rem system-ui,sans-serif;color:var(--pg-muted);margin-top:10px}
+.brief input,.brief select,.brief textarea{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--pg-border);background:var(--pg-input);color:var(--pg-fg);font:inherit}
+#brief-out{white-space:pre-wrap;background:var(--pg-input);border:1px solid var(--pg-border);border-radius:8px;padding:10px;margin:10px 0}
 </style>
 </head>
 <body>
 <div class="themes" role="group" aria-label="Theme">
+<button type="button" data-t="dark">Dark</button>
+<button type="button" data-t="light">Light</button>
 <button type="button" data-t="dracula">Dracula</button>
 <button type="button" data-t="midnight">Midnight</button>
-<button type="button" data-t="light">Light</button>
 </div>
-<header>
+<header class="hero"><canvas id="scene" aria-label="Animated moon over water. Move the pointer over it to make ripples."></canvas>
 <h1>Liberated Vibes Moonwatervisions</h1>
-<p class="lead">Psychedelic, alternative and Bengali soul music from Kolkata. Ask the assistant below about the songs, or read the lists here.</p>
-</header>
+<p class="lead">Psychedelic, alternative and Bengali soul music from Kolkata. The assistant below can drive this page.</p></header>
+<div class="moods" role="group" aria-label="Scene mood"><button data-m="ember">Ember</button><button data-m="moonlit">Moonlit</button><button data-m="psychedelic">Psychedelic</button><button data-m="gold">Gold</button></div>
 <main>
-<section id="about" class="panel"><h2>About</h2><p>An independent music project from Kolkata. The same artist makes the music videos.</p></section>
-<section id="releases" class="panel"><h2>Songs and videos</h2>
-<ul>
-<li><b>Oshikaar</b>: a Bengali grunge song on the theme of denial.</li>
-<li><b>California_Kokhe</b>: music video in 16:9, 1:1 and 9:16.</li>
-<li><b>Krishno Pokhho</b>: music video with a 60-second karaoke reel.</li>
-</ul></section>
+<section id="about" class="panel"><h2>About</h2><p>An independent music project from Kolkata. The same artist also makes the music videos.</p></section>
+<section id="releases" class="panel"><h2>Songs and videos</h2><div class="cards">
+<article class="release" id="rel-oshikaar"><b>Oshikaar</b><p>A Bengali grunge song on the theme of denial.</p><span class="chip">grunge</span><span class="chip">denial</span><span class="chip">NEXMUSE 2027</span><span class="chip">Chroma Awards S2</span></article>
+<article class="release" id="rel-california-kokhe"><b>California_Kokhe</b><p>Music video with karaoke subtitles.</p><span class="chip">16:9</span><span class="chip">1:1</span><span class="chip">9:16</span></article>
+<article class="release" id="rel-krishno-pokhho"><b>Krishno Pokhho</b><p>Music video with a 60-second karaoke reel.</p><span class="chip">karaoke reel</span></article>
+</div></section>
+<section id="formats" class="panel"><h2>One video, three shapes</h2><div class="ratios"><div style="width:176px;aspect-ratio:16/9">16:9 YouTube</div><div style="width:100px;aspect-ratio:1/1">1:1 feeds</div><div style="width:72px;aspect-ratio:9/16">9:16 reels</div></div></section>
 <section id="custom" class="panel"><h2>Custom Bengali songs (Potro Barta)</h2><p>A Christmas 2026 campaign offers custom Bengali songs for free. Requests go through a Google Form, not through the assistant.</p></section>
+<section id="brief" class="panel brief"><h2>Song brief builder</h2><p>Write the brief yourself, or ask the assistant to fill it in. Then copy it into the Google Form. Nothing is sent from this page.</p>
+<label>Who is it for?<input id="b-recipient"></label><label>Occasion<input id="b-occasion"></label>
+<label>Mood<select id="b-mood"><option>soul</option><option>grunge</option><option>psychedelic</option><option>alternative</option></select></label>
+<label>Language<select id="b-language"><option>Bengali</option><option>Bengali with some English</option></select></label>
+<label>Memories, names, lines to include<textarea id="b-story" rows="3"></textarea></label>
+<div id="brief-out" aria-live="polite"></div><button type="button" id="copy-brief">Copy brief</button> <a id="form-link" data-form="REPLACE_WITH_GOOGLE_FORM_URL" href="#custom">Open the Google Form</a></section>
 <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
 <h2 id="assistant-heading">Ask Moonwatervisions</h2>
 <p>Ask about the songs, the videos or the custom song gifts.</p>
@@ -51,7 +74,7 @@ li{margin:7px 0}
 (function(){var r=document.documentElement,bs=document.querySelectorAll(".themes button");
 function set(t){r.setAttribute("data-theme",t);bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===t))});try{localStorage.setItem("mw-theme",t)}catch(e){}}
 bs.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.t)})});
-set(r.getAttribute("data-theme")||"dracula");})();
+set(r.getAttribute("data-theme")||"dark");})();
 </script>
 </body>
 </html>

@@ -241,5 +241,97 @@ export class ContentActions {
   }
 }
 
-// The runtime calls the module's registerActions export.
-export const registerActions = ContentActions.registerActions;
+
+/**
+ * Actions that let the assistant operate this page. Reads match releases; writes are
+ * undoable page changes (spotlight a card, change the moon's mood, fill the brief form).
+ * Nothing here is irreversible: the site cannot submit the song request for anyone.
+ */
+export class PageActions {
+  static MOODS = ["ember", "moonlit", "psychedelic", "gold"];
+  static RELEASES = ["oshikaar", "california-kokhe", "krishno-pokhho"];
+  static FIELDS = ["recipient", "occasion", "mood", "language", "style", "story"];
+
+  /**
+   * Register the page-driving and matching actions.
+   *
+   * :param actions: The runtime registry facade.
+   */
+  static register(actions) {
+    const text = (max, description) => ({ type: "string", maxLength: max, description });
+    const obj = (properties, required = []) => ({ type: "object", additionalProperties: false, required, properties });
+    actions.register({
+      name: "match_releases", effect: "read",
+      description: "Find releases by video format and/or a keyword (theme, kind, feature such as karaoke). Use it for questions like which release has a 9:16 cut.",
+      inputSchema: obj({ format: { type: "string", enum: ["16:9", "1:1", "9:16"] }, keyword: text(60, "One word such as grunge, karaoke or denial.") }),
+      execute: PageActions.match,
+    });
+    actions.register({
+      name: "show_release", effect: "write",
+      description: "Scroll to a release card on the page and spotlight it for the visitor.",
+      inputSchema: obj({ id: { type: "string", enum: PageActions.RELEASES } }, ["id"]),
+      execute: PageActions.show,
+    });
+    actions.register({
+      name: "set_atmosphere", effect: "write",
+      description: "Change the mood of the moon-and-water scene at the top of the page: ember (grunge, denial), moonlit (calm), psychedelic, gold (soul).",
+      inputSchema: obj({ mood: { type: "string", enum: PageActions.MOODS } }, ["mood"]),
+      execute: PageActions.atmosphere,
+    });
+    actions.register({
+      name: "fill_song_brief", effect: "write",
+      description: "Fill in the song brief builder on the page from what the visitor told you. The visitor can edit it, then copy it into the Google Form. This does not submit anything.",
+      inputSchema: obj({
+        recipient: text(80, "Who the song is for."), occasion: text(80, "Occasion."),
+        mood: { type: "string", enum: ["grunge", "soul", "psychedelic", "alternative"] },
+        language: { type: "string", enum: ["Bengali", "Bengali with some English"] },
+        story: text(600, "Memories, names or lines the visitor wants in the song."),
+      }),
+      execute: PageActions.fill,
+    });
+  }
+
+  /** :return: Releases that match the format and keyword, read from the snapshot. */
+  static async match(args) {
+    const snapshot = await ContentActions.load();
+    const word = String(args.keyword || "").toLowerCase();
+    const hits = snapshot.records.releases.filter((r) =>
+      (!args.format || r.formats.includes(args.format)) && (!word || JSON.stringify(r).toLowerCase().includes(word)));
+    return { source: snapshot.source, fetchedAt: snapshot.fetchedAt, matches: hits, note: "Formats list only what the snapshot states; an empty list means not stated." };
+  }
+
+  /** Spotlight a card. :return: Whether the card was found. */
+  static async show(args) {
+    const card = typeof document === "undefined" ? null : document.getElementById("rel-" + args.id);
+    if (!card) return { ok: false, reason: "No page to show it on." };
+    document.querySelectorAll(".release.spot").forEach((el) => el.classList.remove("spot"));
+    card.classList.add("spot");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    return { ok: true, shown: args.id };
+  }
+
+  /** Change the scene mood. :return: The mood now shown. */
+  static async atmosphere(args) {
+    if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("mw-atmosphere", { detail: args.mood }));
+    return { ok: true, mood: args.mood };
+  }
+
+  /** Fill the brief form fields. :return: The fields that were set. */
+  static async fill(args) {
+    if (typeof document === "undefined") return { ok: false, reason: "No page." };
+    const set = [];
+    for (const key of PageActions.FIELDS) {
+      const el = document.getElementById("b-" + key);
+      if (el && args[key]) { el.value = args[key]; set.push(key); }
+    }
+    document.getElementById("b-story")?.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("brief")?.scrollIntoView({ behavior: "smooth" });
+    return { ok: true, filled: set, submitted: false };
+  }
+}
+
+/** The runtime calls this export: the snapshot reads plus the page actions. */
+export async function registerActions(actions) {
+  await ContentActions.registerActions(actions);
+  PageActions.register(actions);
+}

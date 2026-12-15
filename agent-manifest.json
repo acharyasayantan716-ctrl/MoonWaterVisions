@@ -1,29 +1,80 @@
 {
   "brand": "Moonwatervisions Assistant",
-  "networks": [{
-    "name": "moonwater_visions",
-    "front_man": "moonwater_assistant",
-    "hocon": "./moonwater_visions.network.json",
-    "description": "Ask about the Liberated Vibes Moonwatervisions songs, videos and custom Bengali song gifts.",
-    "tags": ["agentified-website"],
-    "sample_queries": [
-      "Which releases are Bengali grunge songs?",
-      "Which videos come in a 9:16 vertical cut?",
-      "How do I get a custom Bengali song?",
-      "Can you book a custom song for me right now?"
-    ]
-  }],
-  "llm_router": {"base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1"},
+  "networks": [
+    {
+      "name": "moonwater_visions",
+      "front_man": "moonwater_assistant",
+      "hocon": "./moonwater_visions.network.json",
+      "description": "Ask about the Liberated Vibes Moonwatervisions songs, videos and custom Bengali song gifts.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which releases are Bengali grunge songs?",
+        "Show me the 9:16 cut and put the page in a moody ember mood.",
+        "Help me write a song brief for my sister's birthday.",
+        "Can you book a custom song for me right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
   "allowed_peers": [],
-  "peer_policy": {"mode": "closed", "deny_origins": [], "note": "Local agents and page-local actions only."},
-  "agent_mcp": {"protocol": "nsdeploy-agent-mcp/v1", "network": "moonwater_visions", "front_man": "moonwater_assistant", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host."},
-  "theme": {"primary": "#3b2a73"},
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "moonwater_visions",
+    "front_man": "moonwater_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b2a73"
+  },
   "linking": {
     "protocol": "nsdeploy-link/v1",
-    "exports": [{"network": "moonwater_visions", "front_man": "moonwater_assistant", "aliases": ["moonwater_visions", "moonwater_assistant"], "url": "moonwater_visions"}],
+    "exports": [
+      {
+        "network": "moonwater_visions",
+        "front_man": "moonwater_assistant",
+        "aliases": [
+          "moonwater_visions",
+          "moonwater_assistant"
+        ],
+        "url": "moonwater_visions"
+      }
+    ],
     "imports": [],
-    "link_updates": {"mode": "browser-local"}
+    "link_updates": {
+      "mode": "browser-local"
+    }
   },
-  "deployment": {"mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false},
-  "actions": {"version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["search_site_content", "get_site_records"]}
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_site_content",
+      "get_site_records",
+      "match_releases",
+      "show_release",
+      "set_atmosphere",
+      "fill_song_brief"
+    ]
+  }
 }
