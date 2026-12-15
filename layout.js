@@ -19,10 +19,30 @@ function setC(p, on) {
   S.c = S.c.filter((x) => x !== p.id); if (on) S.c.push(p.id); p.classList.toggle("mw-c", on);
   const b = p.querySelector(".mw-fold"); b.textContent = on ? "▸" : "▾"; b.setAttribute("aria-expanded", String(!on));
 }
+// A divider bar sits under every panel: drag it (or use Up/Down when focused) to make that panel taller or shorter.
+function bars() {
+  document.querySelectorAll(".mw-hs").forEach((x) => x.remove());
+  panels.forEach((p) => {
+    const b = Object.assign(document.createElement("div"), { className: "mw-hs", tabIndex: 0, title: "Drag to make this panel taller or shorter, double-click to reset" });
+    b.setAttribute("role", "separator"); b.setAttribute("aria-orientation", "horizontal"); b.setAttribute("aria-label", "Resize panel height"); p.after(b);
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); b.setPointerCapture(e.pointerId); document.body.classList.add("mw-sizing");
+      const y0 = e.clientY, h0 = p.getBoundingClientRect().height;
+      b.onpointermove = (ev) => setH(p, Math.max(120, Math.round(h0 + ev.clientY - y0)));
+      b.onpointerup = () => { b.onpointermove = b.onpointerup = null; document.body.classList.remove("mw-sizing"); save(); };
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return; e.preventDefault();
+      setH(p, Math.max(120, Math.round(p.getBoundingClientRect().height + (e.key === "ArrowDown" ? 30 : -30)))); save();
+    });
+    b.addEventListener("dblclick", () => { setH(p, 0); save(); });
+  });
+}
 function apply(L) {
   for (const k of Object.keys(zones)) for (const id of (L.z && L.z[k]) || []) { const el = document.getElementById(id); if (el && el.matches(TOP)) zones[k].append(el); }
   const h = { ...(L.h || {}) }; S.h = {}; setR(L.r == null ? null : L.r);
   panels.forEach((p) => { setH(p, h[p.id] || 0); setC(p, (L.c || []).includes(p.id)); });
+  bars();
 }
 
 // Reordering: drag the grip, or focus it and use the arrow keys.
@@ -32,8 +52,7 @@ const endDrag = () => { mark.remove(); if (drag) drag.classList.remove("mw-lift"
 panels.forEach((p) => {
   const bar = document.createElement("div"); bar.className = "mw-bar";
   bar.innerHTML = '<button type="button" class="mw-grip" aria-label="Move panel: drag, or use the arrow keys" title="Drag to move (arrow keys work too)">⠿</button><button type="button" class="mw-fold" aria-label="Fold or unfold panel" title="Fold or unfold">▾</button>';
-  const rs = document.createElement("div"); rs.className = "mw-rs"; rs.title = "Drag to resize, double-click to reset"; rs.setAttribute("role", "separator"); rs.setAttribute("aria-label", "Resize panel height");
-  p.prepend(bar); p.append(rs);
+  p.prepend(bar);
   const grip = bar.firstChild;
   grip.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); drag = p; p.classList.add("mw-lift"); document.body.classList.add("mw-dragging"); });
   grip.addEventListener("pointermove", (e) => {
@@ -43,7 +62,7 @@ panels.forEach((p) => {
     const next = [...z.children].filter((c) => c.matches(TOP) && c !== p).find((c) => { const r = c.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
     z.insertBefore(mark, next || null);
   });
-  grip.addEventListener("pointerup", () => { if (drag !== p) return; if (mark.parentNode) mark.replaceWith(p); endDrag(); save(); });
+  grip.addEventListener("pointerup", () => { if (drag !== p) return; if (mark.parentNode) mark.replaceWith(p); endDrag(); bars(); save(); });
   grip.addEventListener("pointercancel", endDrag);
   grip.addEventListener("keydown", (e) => {
     if (!e.key.startsWith("Arrow")) return; e.preventDefault();
@@ -51,20 +70,13 @@ panels.forEach((p) => {
     if (k === "ArrowUp" && i > 0) z.insertBefore(p, sib[i - 1]); else if (k === "ArrowDown" && i < sib.length - 1) sib[i + 1].after(p);
     else if (k === "ArrowLeft" && z === br) bl.append(p); else if (k === "ArrowRight" && z === bl) br.append(p);
     else if (k === "ArrowUp" && i === 0 && z !== top) top.append(p); else if (k === "ArrowDown" && i === sib.length - 1 && z === top) bl.prepend(p);
-    grip.focus(); save();
+    bars(); grip.focus(); save();
   });
   bar.lastChild.addEventListener("click", () => { setC(p, !p.classList.contains("mw-c")); save(); });
-  rs.addEventListener("pointerdown", (e) => {
-    e.preventDefault(); rs.setPointerCapture(e.pointerId);
-    const y0 = e.clientY, h0 = p.getBoundingClientRect().height;
-    rs.onpointermove = (ev) => setH(p, Math.max(120, Math.round(h0 + ev.clientY - y0)));
-    rs.onpointerup = () => { rs.onpointermove = rs.onpointerup = null; save(); };
-  });
-  rs.addEventListener("dblclick", () => { setH(p, 0); save(); });
 });
 
 // Column divider between the left and right stacks.
-const split = Object.assign(document.createElement("div"), { className: "mw-split", tabIndex: 0, title: "Drag to resize the columns, double-click to reset" });
+const split = Object.assign(document.createElement("div"), { className: "mw-split", tabIndex: 0, title: "Drag to make the columns wider or narrower, double-click to reset" });
 split.setAttribute("role", "separator"); split.setAttribute("aria-orientation", "vertical"); split.setAttribute("aria-label", "Resize the two columns"); bl.after(split);
 split.addEventListener("pointerdown", (e) => {
   e.preventDefault(); split.setPointerCapture(e.pointerId);
