@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="dark.css">
 <link rel="preload" href="fonts/special-elite-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=43">
+<link rel="stylesheet" href="site.css?v=44">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="layout.css?v=43">
+<link rel="stylesheet" href="layout.css?v=44">
 <script>try{var t=localStorage.getItem("mw-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="module" src="site.js"></script>
 <script type="module" src="scene.js"></script>
@@ -24,6 +24,7 @@
 <script type="module" src="field-notes.js"></script>
 <script type="module" src="ai-director.js"></script>
 <script type="module" src="youtube-lab.js"></script>
+<script type="module" src="vibe.js"></script>
 <script type="module" src="tour.js"></script>
 
 </head>
@@ -31,6 +32,7 @@
 <canvas id="bg" aria-hidden="true"></canvas>
 <nav class="nav"><div class="wrap"><a class="brand" href="#top"><i></i>Moonwatervisions</a><a class="l" href="#releases">Songs</a><a class="l" href="#formats">Formats</a><a class="l" href="#brief">Custom song</a><a class="l" href="#assistant">Assistant</a>
 <div class="tog"><button id="snd" type="button" aria-pressed="false" title="Turn all sound on or off: effects and vibe loops">Sound: Off</button><button id="mot" type="button" aria-pressed="true" title="Turn all moving graphics on or off">Motion: On</button><button id="snowbtn" type="button" aria-pressed="true" title="Turn the gentle holiday snowfall on or off">Snow: On</button></div>
+<button id="tourbtn" class="tour-btn" type="button" title="A guided walkthrough of this page, one card at a time">Take the tour</button>
 <div class="themes" role="group" aria-label="Theme"><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button><button type="button" data-t="dracula">Dracula</button><button type="button" data-t="midnight">Midnight</button></div></div></nav>
 <div class="wrap" id="top">
 <header class="hero"><canvas id="scene" aria-label="Animated moon over water. Move the pointer over it to make ripples."></canvas>
@@ -135,6 +137,14 @@
   <textarea id="yl-context" rows="3" maxlength="5000" placeholder="Paste a video URL, lyrics/transcript, current title, impressions, CTR, average view duration, retention notes or audience comments. Remove private information."></textarea>
   <div class="yl-actions"><button class="btn p" id="yl-generate" type="button">Ask AI to improve this release</button><button class="btn g" id="yl-clear" type="button">Clear notes</button><span id="yl-status" role="status" aria-live="polite">Ready · uses your connected assistant</span></div>
   <p class="yl-footnote">Studio CSV metrics are real report data imported locally. Saving a channel URL only stores its profile link; it does not grant account access. Private analytics are not fetched automatically. For live private data, a secure server-side OAuth integration with Google's YouTube Analytics API would be required.</p>
+</section>
+<section id="vibe" class="panel vibe" aria-labelledby="vibe-h">
+<div class="sh"><h2 id="vibe-h">Vibe matcher · no key needed</h2><span class="studio-kicker">FIND YOUR SONG</span></div>
+<p class="sub">Pick a mood and the moon scene changes with it. Add how you will watch and it picks the release that comes in that shape.</p>
+<div class="vibe-row" role="group" aria-label="Mood"><button type="button" class="try" data-g="mood" data-vibe="ember" aria-pressed="false">Ember</button><button type="button" class="try" data-g="mood" data-vibe="moonlit" aria-pressed="false">Moonlit</button><button type="button" class="try" data-g="mood" data-vibe="psychedelic" aria-pressed="false">Psychedelic</button><button type="button" class="try" data-g="mood" data-vibe="gold" aria-pressed="false">Gold</button></div>
+<div class="vibe-row" role="group" aria-label="How you will watch"><button type="button" class="try" data-g="way" data-vibe="screen" aria-pressed="false">Big screen</button><button type="button" class="try" data-g="way" data-vibe="feed" aria-pressed="false">Feed</button><button type="button" class="try" data-g="way" data-vibe="phone" aria-pressed="false">Phone</button><button type="button" class="try" data-g="way" data-vibe="sing" aria-pressed="false">Sing along</button></div>
+<div id="vibe-out" aria-live="polite"></div>
+<p id="vibe-xmas" class="vibe-xmas"></p>
 </section>
 </div></div>
 </main>

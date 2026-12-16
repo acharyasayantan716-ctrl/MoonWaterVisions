@@ -248,3 +248,25 @@ button.cp:hover,button.cp:focus-visible{border-color:var(--pg-accent)!important}
 .tour-actions .btn:disabled{opacity:.45;cursor:default}
 .tour-on{outline:2px solid var(--pg-accent);outline-offset:5px;border-radius:14px}
 @media (prefers-reduced-motion:no-preference){.tour-on{transition:outline-color .3s}}
+
+/* Vibe matcher */
+.vibe-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.vibe-row .try{margin-top:0}
+.vibe-row .try[aria-pressed="true"]{background:var(--pg-accent);border-color:var(--pg-accent);border-style:solid;color:var(--pg-bg)}
+.vibe-k{color:var(--pg-accent);font:700 .62rem var(--mw-ui);letter-spacing:.12em}
+.vibe-xmas{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--pg-border);color:var(--pg-muted);font-size:.8rem}
+#vibe-out .xs-r b{display:block}
+
+/* Walkthrough cards: a floating step card, a dimmed page and a one-time welcome prompt. */
+.tp{position:fixed;z-index:60;left:50%;bottom:20px;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:14px 16px;border:1px solid var(--pg-accent);border-radius:14px;background:var(--pg-card);color:var(--pg-fg);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tp[hidden]{display:none}
+.tp small{color:var(--pg-accent);font:700 .65rem var(--mw-ui);letter-spacing:.1em;text-transform:uppercase}
+.tp b{display:block;margin:4px 0 4px;font:600 1rem var(--mw-ui)}
+.tp p{margin:0 0 12px;font-size:.84rem;line-height:1.5;color:var(--pg-muted)}
+.tp-row{display:flex;gap:7px;align-items:center}.tp-row .btn{padding:6px 12px;font-size:.76rem}.tp-row .tp-skip{margin-left:auto;background:none;border:0;color:var(--pg-muted);font:600 .74rem var(--mw-ui);cursor:pointer;text-decoration:underline}
+.tp-bar{height:3px;border-radius:2px;background:var(--pg-border);margin:0 0 10px;overflow:hidden}.tp-bar i{display:block;height:100%;width:0;background:var(--pg-accent);transition:width .3s}
+.tp-dim{position:fixed;inset:0;z-index:55;background:rgba(4,4,12,.28);pointer-events:none}
+.tp-dim[hidden]{display:none}
+.tour-on{position:relative;z-index:56}
+.tour-btn{font:600 .72rem var(--mw-ui);padding:6px 10px;border-radius:99px;border:1px solid var(--pg-accent);background:none;color:var(--pg-accent);cursor:pointer}
+.tour-btn:hover{background:var(--pg-accent);color:var(--pg-bg)}

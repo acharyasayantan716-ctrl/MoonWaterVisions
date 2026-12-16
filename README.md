@@ -87,3 +87,9 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 - snow.js adds a very light snowfall: one fixed canvas that never takes clicks, sits under the top bar, uses soft low-opacity flakes and adapts its colour to the theme.
 - It follows the Motion switch, has its own Snow switch in the top bar (saved in the visitor's browser), stops for visitors who ask their device to reduce motion, and pauses in hidden tabs.
 - Remove it entirely by deleting the snow.js script tag and the Snow button in index.html.
+
+## v44 — clearer snowfall, Vibe matcher, guided walkthrough
+- `snow.js`: one fixed full-window canvas, so snow falls over the whole page while you scroll. Three depths, brighter cores, so it no longer reads as background stars. Still off with Motion off, Snow off, or "reduce motion".
+- `vibe.js` + new "Vibe matcher" panel (fills the bottom-right gap): pick a mood and/or how you will watch; the scene follows the mood, the matching release is suggested, and a brief can be started in that mood. Includes a Christmas countdown line. Pairings are two small tables at the top of `vibe.js`.
+- `tour.js` / `tour-steps.js`: floating step cards with a progress bar, Back / Next / Skip, arrow keys and Esc. A "Take the tour" button in the top bar, and a one-time welcome prompt for first-time visitors (`mw-tour-seen` in localStorage). Steps now also cover the top-bar switches, themes and movable panels.
+- `tests/vibe.test.mjs` added; cache version `?v=44`.

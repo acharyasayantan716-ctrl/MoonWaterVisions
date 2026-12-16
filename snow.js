@@ -1,4 +1,4 @@
-// Gentle holiday snowfall: a single fixed canvas that never takes clicks, sits under the top bar, and stays out of the way.
+// Gentle holiday snowfall over the WHOLE page: one fixed, full-window canvas, so the flakes keep falling as you scroll. It never takes clicks and sits under the top bar.
 // It follows the Motion switch, has its own Snow switch, honours "reduce motion", pauses in hidden tabs and adapts its colour to the theme.
 const KEY = "mw-snow";
 const root = document.documentElement;
@@ -16,26 +16,35 @@ const ctx = cv.getContext("2d");
 let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, last = 0, t = 0;
 const rand = (a, b) => a + Math.random() * (b - a);
 
-// One soft, feathered flake drawn once per colour and reused, so every flake is a cheap image stamp.
+// Each flake is a small image stamp: a bright core with a soft edge, so it reads as snow and not as a faint star.
 const sprites = {};
-function sprite(rgb) {
-  if (sprites[rgb]) return sprites[rgb];
-  const s = document.createElement("canvas"); s.width = s.height = 48;
-  const g = s.getContext("2d"), gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
-  gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(0.4, `rgba(${rgb},0.7)`); gr.addColorStop(1, `rgba(${rgb},0)`);
-  g.fillStyle = gr; g.fillRect(0, 0, 48, 48);
-  return (sprites[rgb] = s);
+function sprite(rgb, soft) {
+  const key = rgb + (soft ? "s" : "c");
+  if (sprites[key]) return sprites[key];
+  const s = document.createElement("canvas"); s.width = s.height = 64;
+  const g = s.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const core = soft ? 0.25 : 0.5;
+  gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(core, `rgba(${rgb},${soft ? 0.7 : 0.9})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return (sprites[key] = s);
 }
 
+// Three depths: many small faint flakes far away, some medium ones, and a few larger, slightly blurred ones close up.
 function make(initial) {
-  const depth = Math.random();                  // 0 = far and faint, 1 = near and a little larger
+  const k = Math.random(), layer = k < 0.6 ? 0 : k < 0.9 ? 1 : 2;
+  const P = [
+    { r: [1.0, 1.7], v: [14, 22], a: [0.35, 0.55] },
+    { r: [1.7, 2.6], v: [24, 36], a: [0.5, 0.7] },
+    { r: [2.8, 4.2], v: [40, 58], a: [0.55, 0.8] },
+  ][layer];
   return {
+    layer,
     x: rand(0, W),
     y: initial ? rand(0, H) : rand(-20, -4),
-    r: 0.9 + depth * 2.1,
-    v: 10 + depth * 26,                         // px per second
-    a: 0.18 + depth * 0.4,
-    sway: rand(6, 20) * (0.4 + depth),
+    r: rand(...P.r),
+    v: rand(...P.v),                            // px per second
+    a: rand(...P.a),
+    sway: rand(8, 22) * (0.5 + layer * 0.35),
     ph: rand(0, Math.PI * 2),
     f: rand(0.25, 0.6),
   };
@@ -46,26 +55,26 @@ function resize() {
   W = window.innerWidth; H = window.innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = Math.round(Math.min(64, Math.max(22, W / 24)));
+  const n = Math.round(Math.min(110, Math.max(34, W / 13)));
   while (flakes.length < n) flakes.push(make(true));
   flakes.length = n;
 }
 
 function colour() {
-  return root.dataset.theme === "light" ? "112,128,176" : "236,244,255";
+  return root.dataset.theme === "light" ? "96,112,170" : "240,247,255";
 }
 
 function frame(ts) {
   raf = requestAnimationFrame(frame);
   const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; t += dt;
   ctx.clearRect(0, 0, W, H);
-  const rgb = colour(), img = sprite(rgb), wind = Math.sin(t * 0.18) * 7;   // a slow, shared breeze
+  const rgb = colour(), crisp = sprite(rgb, false), soft = sprite(rgb, true), wind = Math.sin(t * 0.18) * 7;   // a slow, shared breeze
   for (const f of flakes) {
     f.y += f.v * dt;
     f.x += (wind * (0.3 + f.r * 0.25) + Math.cos(t * f.f + f.ph) * f.sway * 0.5) * dt;
     if (f.y > H + 8 || f.x < -20 || f.x > W + 20) { Object.assign(f, make(false)); if (f.x < 0 || f.x > W) f.x = rand(0, W); }
-    const d = f.r * 3.4;
-    ctx.globalAlpha = f.a; ctx.drawImage(img, f.x - d / 2, f.y - d / 2, d, d);
+    const d = f.r * (f.layer === 2 ? 3.6 : 2.6);
+    ctx.globalAlpha = f.a; ctx.drawImage(f.layer === 2 ? soft : crisp, f.x - d / 2, f.y - d / 2, d, d);
   }
   ctx.globalAlpha = 1;
 }
