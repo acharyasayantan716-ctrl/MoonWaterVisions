@@ -55,7 +55,7 @@ function resize() {
   W = window.innerWidth; H = window.innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const n = Math.round(Math.min(110, Math.max(34, W / 13)));
+  const n = Math.round(Math.min(110, Math.max(34, W / 13)) * (calm() ? 0.5 : 1));
   while (flakes.length < n) flakes.push(make(true));
   flakes.length = n;
 }
@@ -66,7 +66,7 @@ function colour() {
 
 function frame(ts) {
   raf = requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts; t += dt;
+  const dt = Math.min(0.05, (ts - (last || ts)) / 1000) * (calm() ? 0.5 : 1); last = ts; t += dt;
   ctx.clearRect(0, 0, W, H);
   const rgb = colour(), crisp = sprite(rgb, false), soft = sprite(rgb, true), wind = Math.sin(t * 0.18) * 7;   // a slow, shared breeze
   for (const f of flakes) {
@@ -79,13 +79,16 @@ function frame(ts) {
   ctx.globalAlpha = 1;
 }
 
-const active = () => wanted && root.dataset.motion !== "off" && !reduce?.matches;
+// "Reduce motion" no longer hides the snow (the rest of the site keeps animating, so it looked broken). It gets a calmer version instead: fewer, slower, no sway.
+const calm = () => !!reduce?.matches;
+const active = () => wanted && root.dataset.motion !== "off";
 
 function sync() {
   const on = active() && !document.hidden;
   if (on && !raf) { resize(); last = 0; raf = requestAnimationFrame(frame); }
   if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
   cv.style.opacity = active() ? "1" : "0";
+  root.dataset.snow = active() && raf ? "running" : "off";
   if (!active() && !raf) ctx.clearRect(0, 0, W, H);
   const b = document.getElementById("snowbtn");
   if (b) { b.setAttribute("aria-pressed", String(wanted)); b.textContent = "Snow: " + (wanted ? "On" : "Off"); }
@@ -93,7 +96,7 @@ function sync() {
 
 window.addEventListener("resize", () => { if (raf) resize(); });
 document.addEventListener("visibilitychange", sync);
-reduce?.addEventListener?.("change", sync);
+reduce?.addEventListener?.("change", () => { resize(); sync(); });
 new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
 document.getElementById("snowbtn")?.addEventListener("click", () => {
   wanted = !wanted;

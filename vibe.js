@@ -54,7 +54,7 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
     const rec = ((data && data.records && data.records.releases) || []).find((x) => x.id === r.song);
     const name = rec ? rec.name : r.song, card = el("div", "xs-r");
     card.append(el("small", "vibe-k", "YOUR MATCH"), el("b", "", name));
-    const facts = rec ? [r.why, rec.note].filter(Boolean).join(" ") : r.why;
+    const facts = (rec && rec.note) || r.why;   // the site data already says it; the pairing note is only a fallback
     if (facts) card.append(el("p", "", facts));
     const row = el("div", "xs-act");
     const show = el("button", "try", "Show card"); show.type = "button"; show.addEventListener("click", () => spotlight(r.song)); row.append(show);

@@ -239,3 +239,11 @@ body.mw-colsizing{cursor:col-resize!important}
 
 /* A folded Songs panel must hide its list */
 #releases.mw-c>.cards{display:none!important}
+
+/* v44.1: the right column stretches to the left one, and the Vibe matcher takes the spare height, so no blank space is left at the bottom right. */
+.board>.br{display:flex;flex-direction:column;align-self:stretch}
+.board>.br>#vibe{flex:1 1 auto;display:flex;flex-direction:column}
+#vibe-out{flex:1 1 auto;min-height:120px;margin-top:12px;padding:10px;border:1px dashed var(--pg-border);border-radius:10px;display:flex;flex-direction:column;justify-content:center}
+#vibe-out .xs-r{margin-top:0}
+#vibe-out>.xs-hint{margin:0;text-align:center}
+.vibe-xmas{flex:none}

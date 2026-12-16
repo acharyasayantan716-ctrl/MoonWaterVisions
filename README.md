@@ -93,3 +93,7 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 - `vibe.js` + new "Vibe matcher" panel (fills the bottom-right gap): pick a mood and/or how you will watch; the scene follows the mood, the matching release is suggested, and a brief can be started in that mood. Includes a Christmas countdown line. Pairings are two small tables at the top of `vibe.js`.
 - `tour.js` / `tour-steps.js`: floating step cards with a progress bar, Back / Next / Skip, arrow keys and Esc. A "Take the tour" button in the top bar, and a one-time welcome prompt for first-time visitors (`mw-tour-seen` in localStorage). Steps now also cover the top-bar switches, themes and movable panels.
 - `tests/vibe.test.mjs` added; cache version `?v=44`.
+
+## v45 — fixes after the live check
+- Snow: "reduce motion" no longer hides it (the rest of the site keeps animating, so the snow looked broken on those devices). It gets a calmer version instead: half as many flakes, half speed. `<html data-snow="running">` shows when it is drawing.
+- Vibe matcher: the right column now stretches to the left one and the panel takes the spare height, so no blank space is left at the bottom right. Duplicate sentence in the match card removed. Cache version `?v=45`.
