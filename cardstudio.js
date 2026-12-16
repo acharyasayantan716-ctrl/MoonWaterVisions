@@ -74,7 +74,7 @@ if (typeof document !== "undefined" && document.getElementById("cardstudio")) {
   });
   $("card-ai").addEventListener("click", () => {
     const input = document.querySelector("#agent-app #ns-input"), send = document.querySelector("#agent-app #ns-send");
-    if (!input || !send || send.disabled) { status.textContent = "Connect your AI provider in Ask Moonwatervisions first, then try again."; $("assistant")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!input || !send || send.disabled || window.mwNeedsKey?.()) { status.textContent = "Connect your AI provider in Ask Moonwatervisions first, then try again."; $("assistant")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     const v = val();
     input.value = `Write 3 short, original lines (each under 70 characters) for a share card for the song "${v.release}" by MoonWaterVisions. Mood: ${v.style}.${v.to ? " It is a gift for " + v.to + "." : ""} Do not quote any real lyrics and do not invent facts about the song. Give only the three lines.`;
     input.dispatchEvent(new Event("input", { bubbles: true })); send.click();

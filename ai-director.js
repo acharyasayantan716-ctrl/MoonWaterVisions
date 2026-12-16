@@ -10,7 +10,7 @@ if (button && status && release && output && seed) {
   button.addEventListener("click", () => {
     const assistantInput = document.querySelector("#agent-app #ns-input");
     const assistantSend = document.querySelector("#agent-app #ns-send");
-    if (!assistantInput || !assistantSend || assistantSend.disabled) {
+    if (!assistantInput || !assistantSend || assistantSend.disabled || window.mwNeedsKey?.()) {
       status.textContent = "Connect your AI provider in Ask Moonwatervisions first, then try again.";
       document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
