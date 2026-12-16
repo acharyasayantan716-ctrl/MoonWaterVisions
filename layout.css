@@ -128,7 +128,7 @@ body.mw-colsizing{cursor:col-resize!important}
 .mw-forced.release .watch{align-self:flex-start;margin-top:auto}
 .mw-forced.dev{display:flex;flex:1 1 0;align-items:stretch;justify-content:stretch;min-width:0;min-height:0}
 .mw-forced.dev .scr{flex:1 1 0;width:auto!important;height:100%;min-height:0;max-width:100%;}
-.mw-rowfix{align-content:stretch;align-items:stretch;grid-auto-rows:minmax(0,1fr)}
+.mw-rowfix{align-content:stretch;align-items:stretch}
 .mw-rowfix>.mw-item{height:100%;min-height:0;align-self:stretch}
 .mw-pane.mw-forced{height:100%;width:100%;min-height:0;min-width:0}
 .mw-pane.mw-forced>[data-ns-slot],.mw-pane.mw-forced>[data-ns-slot]>*{width:100%;height:100%;min-height:0;min-width:0}
@@ -137,99 +137,24 @@ body.mw-colsizing{cursor:col-resize!important}
 @container (max-width:560px){.mw-forced.release>.cover{flex-basis:64px}}
 
 
-/* ---- Release cards: a strict one-song-per-row vinyl list ---- */
-/* The release list is intentionally not an auto-fit grid. Each song owns a
-   full row at every breakpoint; resizing the panel changes only row width. */
-#releases{min-width:0;overflow:visible}
-#releases .cards{
-  display:grid;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-auto-columns:minmax(0,1fr);
-  grid-auto-flow:row;
-  grid-auto-rows:auto;
-  align-content:start;
-  align-items:stretch;
-  gap:12px;
-  width:100%;
-  min-width:0;
-}
-#releases.mw-fixed{overflow:auto}
-#releases.mw-fixed .cards{
-  flex:0 0 auto;
-  grid-template-columns:minmax(0,1fr)!important;
-  grid-auto-rows:auto;
-  align-content:start;
-}
-#releases .release,#releases .release.mw-forced{
-  display:grid;
-  grid-template-columns:clamp(88px,22%,132px) minmax(0,1fr);
-  grid-template-rows:minmax(0,1fr);
-  align-items:stretch;
-  width:100%;
-  max-width:none;
-  min-width:0;
-  min-height:112px;
-  height:auto;
-  aspect-ratio:auto;
-  overflow:hidden;
-  transform:none;
-}
-#releases .release>.cover,#releases .release.mw-forced>.cover{
-  grid-column:1;
-  grid-row:1;
-  width:100%;
-  max-width:none;
-  min-width:0;
-  min-height:0;
-  height:auto;
-  aspect-ratio:1/1;
-  align-self:start;
-  justify-self:stretch;
-  flex:none;
-  padding:8px;
-  overflow:hidden;
-}
-#releases .release>.rb,#releases .release.mw-forced>.rb{
-  grid-column:2;
-  grid-row:1;
-  min-width:0;
-  min-height:0;
-  max-height:none;
-  overflow-wrap:anywhere;
-  overflow:visible;
-  padding:10px 12px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  align-items:flex-start;
-  gap:4px;
-}
-#releases .rb b{max-width:100%;overflow-wrap:anywhere}
-#releases .rb p{margin:2px 0 4px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
-#releases .rb .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere;align-self:flex-start}
-#releases .rb .watch{align-self:flex-start;margin-top:auto}
-#releases .cover .disc{
-  width:min(78%,86px);
-  height:auto;
-  aspect-ratio:1/1;
-  right:50%;
-  top:50%;
-  margin:0;
-  transform:translate(50%,-50%) rotate(var(--rot,0deg));
-  max-width:100%;
-}
+/* ---- Release list: one song per row ---- */
+#releases{min-width:0;min-height:0;container-type:inline-size}
+#releases .cards{grid-template-columns:minmax(0,1fr)!important}
+#releases>.cards{display:flex!important;flex-direction:column;gap:10px;min-width:0;min-height:0}
+#releases.mw-fixed>.cards{flex:1 1 auto;overflow:hidden auto;overscroll-behavior:contain}
+#releases .release,#releases .release.mw-forced{display:grid!important;grid-template-columns:clamp(76px,22cqi,104px) minmax(0,1fr)!important;flex:0 0 auto;width:100%;height:auto!important;min-height:0;overflow:hidden;transform:none}
+#releases .release>.cover{box-sizing:border-box;width:100%;height:auto!important;min-height:76px;max-width:none;aspect-ratio:auto;align-self:stretch;overflow:hidden}
+#releases .release>.rb{grid-column:2;display:block!important;min-width:0;padding:12px 14px;overflow:visible;overflow-wrap:anywhere}
+#releases .rb b{display:block}
+#releases .rb p{margin:3px 0 8px;line-height:1.45}
+#releases .rb .chip{display:inline-block;margin:0 5px 5px 0;white-space:nowrap}
+#releases .rb br{display:none}
+#releases .rb .watch{display:table;margin-top:5px}
+#releases .cover .disc{position:absolute;width:78%;height:auto;aspect-ratio:1/1;right:50%;top:50%;margin:0;transform:translate(50%,-50%) rotate(var(--rot,0deg))}
 #releases .cover .arm{right:8%;top:3%;height:42%;max-height:54px}
 #releases .cover .eq{position:absolute;left:7px;bottom:7px;z-index:2}
-#releases .release.mw-forced>.rb>p{flex:0 0 auto;min-height:0}
-@container (max-width:420px){
-  #releases .release,#releases .release.mw-forced{grid-template-columns:clamp(76px,25%,100px) minmax(0,1fr)}
-  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}
-}
-@media(max-width:560px){
-  #releases .cards{grid-template-columns:minmax(0,1fr)!important;gap:10px}
-  #releases .release,#releases .release.mw-forced{grid-template-columns:84px minmax(0,1fr)}
-  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 10px}
-}
+@container (max-width:420px){#releases .release>.rb{padding:9px 10px}}
+#releases .release>.mw-ig,#releases .release>.mw-corner{display:none!important}
 
 /* YouTube Audience Lab — compact companion panel, same responsive panel system. */
 .youtube-lab{min-width:0;container-type:inline-size}
@@ -288,130 +213,6 @@ body.mw-colsizing{cursor:col-resize!important}
 @container (max-width:460px){.ai-director .director-grid{grid-template-columns:minmax(0,1fr)}}
 
 
-/* ---- Stable release list + predictable panel resizing (v36.1) ---- */
-/* Release cards are content-sized rows. They never participate in the generic
-   equal-height card grid, and resizing the parent changes width, not row order. */
-#releases{
-  min-width:0;
-  min-height:0;
-  container-type:inline-size;
-}
-#releases>.cards{
-  display:flex!important;
-  flex-direction:column;
-  flex-wrap:nowrap;
-  align-items:stretch;
-  justify-content:flex-start;
-  gap:10px;
-  width:100%;
-  min-width:0;
-  min-height:0;
-  height:auto;
-  overflow:visible;
-}
-#releases.mw-fixed>.cards{
-  flex:1 1 auto;
-  height:auto;
-  overflow-x:hidden;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  scrollbar-gutter:stable;
-}
-#releases .release,
-#releases .release.mw-forced{
-  display:grid!important;
-  grid-template-columns:clamp(76px,18cqi,112px) minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,auto);
-  align-items:stretch;
-  align-self:stretch;
-  flex:0 0 auto;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  min-height:0;
-  height:auto!important;
-  max-height:none;
-  aspect-ratio:auto;
-  overflow:hidden;
-  transform:none;
-}
-#releases .release>.cover,
-#releases .release.mw-forced>.cover{
-  grid-column:1;
-  grid-row:1;
-  width:100%;
-  height:auto!important;
-  min-width:0;
-  min-height:76px;
-  max-width:none;
-  aspect-ratio:1/1;
-  align-self:center;
-  justify-self:stretch;
-  flex:none;
-  overflow:hidden;
-}
-#releases .release>.rb,
-#releases .release.mw-forced>.rb{
-  grid-column:2;
-  grid-row:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  align-items:flex-start;
-  gap:4px;
-  min-width:0;
-  min-height:0;
-  max-height:none;
-  height:auto;
-  overflow:visible;
-  padding:10px 12px;
-}
-#releases .rb b,
-#releases .rb p,
-#releases .rb .chip,
-#releases .rb .watch{
-  max-width:100%;
-  overflow-wrap:anywhere;
-}
-#releases .rb p{
-  flex:0 0 auto!important;
-  min-height:0;
-  margin:2px 0 4px;
-  line-height:1.42;
-}
-#releases .rb .chip{white-space:normal;align-self:flex-start}
-#releases .rb .watch{align-self:flex-start;margin-top:4px}
-#releases .release .cover .disc{
-  position:absolute;
-  width:min(78%,86px);
-  height:auto;
-  aspect-ratio:1/1;
-  right:50%;
-  top:50%;
-  margin:0;
-  max-width:100%;
-  transform:translate(50%,-50%) rotate(var(--rot,0deg));
-}
-#releases .release .cover .arm{right:8%;top:3%;height:42%;max-height:54px}
-#releases .release .cover .eq{position:absolute;left:7px;bottom:7px;z-index:2}
-#releases .release>.mw-ig,
-#releases .release>.mw-corner{display:none!important}
-#releases .release.mw-forced{overflow:hidden}
-#releases .release.mw-forced>.rb>p{flex:0 0 auto!important}
-#releases .release .cover>*{max-width:100%}
-@container (max-width:440px){
-  #releases .release,#releases .release.mw-forced{
-    grid-template-columns:76px minmax(0,1fr)!important;
-  }
-  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}
-}
-@media(max-width:560px){
-  #releases>.cards{gap:9px}
-  #releases .release,#releases .release.mw-forced{
-    grid-template-columns:76px minmax(0,1fr)!important;
-  }
-  #releases .release>.rb,#releases .release.mw-forced>.rb{padding:8px 9px}
-}
 /* Resize grips stay visible enough to discover, but do not sit over content. */
 .mw-hs{height:12px;margin:0;z-index:1}
 .mw-hs::after{left:12px;right:12px;border-radius:2px}
@@ -426,3 +227,13 @@ body.mw-colsizing{cursor:col-resize!important}
 @media(prefers-reduced-motion:reduce){
   .mw-bar button,.mw-hs::after,.mw-corner,.mw-ig{transition:none}
 }
+
+/* Keep header labels clear of the move and fold buttons */
+.panel>.sh{padding-right:64px;flex-wrap:wrap}
+/* Notebook uses the full panel width */
+#field-notes #field-note-text{display:block;width:100%!important;max-width:100%;min-height:120px;box-sizing:border-box;margin:8px 0 10px;padding:10px 12px;border:1px solid var(--pg-border);border-radius:9px;background:var(--pg-input);color:var(--pg-fg);font:400 .85rem/1.5 var(--mw-body);resize:vertical}
+#field-notes :has(>#field-note-status){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#field-notes #field-note-status{margin-right:auto;color:var(--pg-muted);font-size:.78rem}
+
+/* A folded Songs panel must hide its list */
+#releases.mw-c>.cards{display:none!important}
