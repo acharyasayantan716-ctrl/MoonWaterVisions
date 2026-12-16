@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="dark.css">
 <link rel="preload" href="fonts/special-elite-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=45">
+<link rel="stylesheet" href="site.css?v=46">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="layout.css?v=45">
+<link rel="stylesheet" href="layout.css?v=46">
 <script>try{var t=localStorage.getItem("mw-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="module" src="site.js"></script>
 <script type="module" src="scene.js"></script>
@@ -25,6 +25,7 @@
 <script type="module" src="ai-director.js"></script>
 <script type="module" src="youtube-lab.js"></script>
 <script type="module" src="vibe.js"></script>
+<script type="module" src="cardstudio.js"></script>
 <script type="module" src="tour.js"></script>
 
 </head>
@@ -81,6 +82,20 @@
 <div class="tour-card" aria-live="polite"><small id="tour-step">Ready</small><b id="tour-title">Start here</b><p id="tour-text">A 60-second walk through what this site does. It needs no key and sends nothing.</p></div>
 <ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol>
 <div class="tour-actions"><button class="btn p" id="tour-start" type="button">Start the tour</button><button class="btn g" id="tour-prev" type="button" disabled>Back</button><button class="btn g" id="tour-next" type="button" disabled>Next</button><button class="btn g" id="tour-auto" type="button" aria-pressed="false" disabled>Auto-play</button></div>
+</section>
+<section id="cardstudio" class="panel cardstudio" aria-labelledby="card-h">
+<div class="sh"><h2 id="card-h">Share-card studio · no key needed</h2><span class="studio-kicker">MAKE A PICTURE</span></div>
+<p class="sub">Type a line, pick a release and a mood, and save a card for Instagram, Reels or a Christmas message. It is drawn in your browser.</p>
+<div class="card-grid"><div class="card-controls">
+<label>Release<select id="card-release"><option value="oshikaar">Oshikaar</option><option value="california-kokhe">California_Kokhe</option><option value="krishno-pokhho">Krishno Pokhho</option><option value="niraala">Niraala</option><option value="dhon">Dhon</option></select></label>
+<label>Mood<select id="card-style"><option value="moonlit">Moonlit</option><option value="ember">Ember</option><option value="psychedelic">Psychedelic</option><option value="gold">Gold</option></select></label>
+<label class="wide">Your line<input id="card-line" maxlength="90" placeholder="e.g. Happy Christmas, from Kolkata with love"></label>
+<label>For <span>(optional)</span><input id="card-to" maxlength="30"></label>
+<label>From <span>(optional)</span><input id="card-from" maxlength="30"></label>
+<label>Shape<select id="card-size"><option value="4:5">4:5 · Feed</option><option value="9:16">9:16 · Reels</option><option value="1:1">1:1 · Square</option></select></label>
+<div class="card-actions wide"><button class="btn p" id="card-download" type="button">Save PNG</button><button class="btn g" id="card-copy" type="button">Copy caption</button><button class="btn g" id="card-ai" type="button">Ask AI for line ideas</button></div>
+<p id="card-status" class="xs-hint wide" role="status" aria-live="polite">Nothing leaves this page.</p>
+</div><div class="card-stage"><canvas id="card-canvas" width="1080" height="1350" aria-label="Preview of your share card"></canvas></div></div>
 </section>
 </div><div class="br"><section id="releases" class="panel"><div class="sh"><h2>Songs and videos</h2></div><div class="cards"><article class="release" id="rel-oshikaar"><div class="cover" style="--c1:#ff6b4a;--c2:#2a0a12"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Oshikaar</b><p>A Bengali grunge song on the theme of denial.</p></div><div class="rfoot"><div class="tags"><span class=chip>grunge</span><span class=chip>denial</span><span class=chip>NEXMUSE 2027</span><span class=chip>Chroma Awards S2</span></div><a class="btn p watch" data-watch="oshikaar" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-california-kokhe"><div class="cover" style="--c1:#7a5cff;--c2:#0b6b6f"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>California_Kokhe</b><p>Music video with karaoke subtitles.</p></div><div class="rfoot"><div class="tags"><span class=chip>16:9</span><span class=chip>1:1</span><span class=chip>9:16</span></div><a class="btn p watch" data-watch="california-kokhe" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-krishno-pokhho"><div class="cover" style="--c1:#ffb347;--c2:#5a1f4a"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Krishno Pokhho</b><p>Music video with a 60-second karaoke reel.</p></div><div class="rfoot"><div class="tags"><span class=chip>karaoke reel</span></div><a class="btn p watch" data-watch="krishno-pokhho" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-niraala"><div class="cover" style="--c1:#4cc9f0;--c2:#1b1f4b"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Niraala</b><p>Listen on YouTube.</p></div><div class="rfoot"><div class="tags"><span class=chip>YouTube</span></div><a class="btn p watch" data-watch="niraala" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-dhon"><div class="cover" style="--c1:#c77dff;--c2:#2b0f3a"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Dhon</b><p>Listen on YouTube.</p></div><div class="rfoot"><div class="tags"><span class=chip>YouTube</span></div><a class="btn p watch" data-watch="dhon" href="#" target="_blank" rel="noopener">Watch</a></div></article></div></section>
 <section id="formats" class="panel"><div class="sh"><h2>One video, three shapes · karaoke subtitles</h2></div>

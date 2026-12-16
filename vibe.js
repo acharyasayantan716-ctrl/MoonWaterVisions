@@ -49,11 +49,11 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
   }
   function render() {
     out.replaceChildren();
-    const r = pick(mood, way);
-    if (!r) { out.append(el("p", "xs-hint", "Pick a mood, how you will watch, or both.")); return; }
+    const dflt = !pick(mood, way);
+    const r = dflt ? { song: "oshikaar", why: "", brief: "grunge", start: true } : pick(mood, way);
     const rec = ((data && data.records && data.records.releases) || []).find((x) => x.id === r.song);
     const name = rec ? rec.name : r.song, card = el("div", "xs-r");
-    card.append(el("small", "vibe-k", "YOUR MATCH"), el("b", "", name));
+    card.append(el("small", "vibe-k", r.start ? "NOT SURE? START HERE" : "YOUR MATCH"), el("b", "", name));
     const facts = (rec && rec.note) || r.why;   // the site data already says it; the pairing note is only a fallback
     if (facts) card.append(el("p", "", facts));
     const row = el("div", "xs-act");

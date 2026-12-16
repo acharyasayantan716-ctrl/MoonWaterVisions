@@ -13,7 +13,7 @@ test("every tour step points at a part of the page that exists", () => {
   }
 });
 test("steps are short and only use the two safe actions", () => {
-  assert.equal(STEPS.length >= 5 && STEPS.length <= 12, true);
+  assert.equal(STEPS.length >= 5 && STEPS.length <= 14, true);
   for (const s of STEPS) { assert.equal(s.title.length <= 40 && s.text.length <= 190, true, s.title); assert.equal(Object.keys(s.act || {}).every((k) => k === "mood" || k === "search"), true, s.title); }
 });
 test("the tour panel and its controls are in the page", () => {

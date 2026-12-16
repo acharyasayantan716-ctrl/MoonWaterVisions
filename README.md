@@ -97,3 +97,9 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 ## v45 — fixes after the live check
 - Snow: "reduce motion" no longer hides it (the rest of the site keeps animating, so the snow looked broken on those devices). It gets a calmer version instead: half as many flakes, half speed. `<html data-snow="running">` shows when it is drawing.
 - Vibe matcher: the right column now stretches to the left one and the panel takes the spare height, so no blank space is left at the bottom right. Duplicate sentence in the match card removed. Cache version `?v=45`.
+
+## v46 — sharper snow, Share-card studio, self-balancing columns
+- `snow.js`: sharp, smaller flakes. Most are crisp dots; a few are tiny six-armed crystals that turn slowly. Sizes vary continuously (many small, few larger) and larger flakes fall a little faster. No blur.
+- `cardstudio.js` + "Share-card studio" panel (bottom of the left column): a line, a release and a mood become a PNG card (4:5, 9:16 or 1:1) drawn in the browser, plus a caption copy and an "Ask AI for line ideas" button that reuses the connected assistant. Keyless.
+- `layout.css`: both columns stretch to the taller one and the last panel of each (Share-card studio left, Vibe matcher right) takes the spare height, so a gap cannot open at the bottom of either column. Vibe matcher shows a default "start here" match instead of an empty box.
+- `tests/cardstudio.test.mjs` added; cache version `?v=46`; walkthrough now has 13 steps.

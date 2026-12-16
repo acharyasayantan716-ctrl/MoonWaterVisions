@@ -247,3 +247,7 @@ body.mw-colsizing{cursor:col-resize!important}
 #vibe-out .xs-r{margin-top:0}
 #vibe-out>.xs-hint{margin:0;text-align:center}
 .vibe-xmas{flex:none}
+
+/* v46: both columns stretch to the taller one, and the last panel of each takes the spare height, so a gap can never open at the bottom of either column. */
+.board>.bl{display:flex;flex-direction:column;align-self:stretch}
+.board>.bl>#cardstudio{flex:1 1 auto;display:flex;flex-direction:column}
