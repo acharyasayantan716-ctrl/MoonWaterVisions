@@ -27,8 +27,8 @@ function place(h, order) {
   order.forEach((n, i) => marks[i].replaceWith(n));
 }
 function setO(h) { const k = hosts.indexOf(h), cur = [...h.children].filter((n) => items.includes(n)); if (cur.every((n, i) => n === DEFO[k][i])) delete S.o[k]; else S.o[k] = cur.map((n) => items.indexOf(n)); }
-const save = () => { try { localStorage.setItem("mw-layout-" + cur, JSON.stringify({ z: { top: ids(top), bl: ids(bl), br: ids(br) }, ...S })); } catch {} };
-const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
+const save = () => { try { localStorage.setItem("mw-layout2-" + cur, JSON.stringify({ z: { top: ids(top), bl: ids(bl), br: ids(br) }, ...S })); } catch {} };
+const load = () => { try { return JSON.parse(localStorage.getItem("mw-layout2-" + cur) || (cur === "desktop" && localStorage.getItem("mw-layout")) || "null"); } catch { return null; } };
 
 // Fit: every card that has been given a size scales its contents so they fill it. Queued so a drag costs one pass per frame.
 let fq = 0; const queueFit = () => { if (!fq) fq = requestAnimationFrame(() => { fq = 0; refit(); }); };
@@ -219,7 +219,7 @@ split.addEventListener("dblclick", () => { setR(null); save(); });
 
 // Reset button, then restore this screen size's saved layout. Crossing a size class (rotating a phone, resizing a window) switches layouts.
 const rb = Object.assign(document.createElement("button"), { type: "button", textContent: "Reset layout", title: "Put every panel and card back where it started" });
-rb.addEventListener("click", () => { try { ["desktop", "tablet", "phone"].forEach((k) => localStorage.removeItem("mw-layout-" + k)); localStorage.removeItem("mw-layout"); } catch {} apply({ z: DEF }); });
+rb.addEventListener("click", () => { try { ["desktop", "tablet", "phone"].forEach((k) => localStorage.removeItem("mw-layout2-" + k)); localStorage.removeItem("mw-layout"); } catch {} apply({ z: DEF }); });
 document.querySelector(".tog")?.append(rb);
 apply(load() || { z: DEF });
 let tm; addEventListener("resize", () => {

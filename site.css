@@ -234,3 +234,17 @@ button.cp:hover,button.cp:focus-visible{border-color:var(--pg-accent)!important}
 .studio-checks input{accent-color:var(--pg-accent);flex:none}
 @container (max-width:500px){.studio-grid{grid-template-columns:minmax(0,1fr)}.studio-controls{grid-template-columns:minmax(0,1fr)}.studio-controls label:nth-child(3){grid-column:auto}}
 @container (max-width:340px){.studio-checks{grid-template-columns:minmax(0,1fr)}}
+
+/* Judges' tour: a compact card, a progress line and four small buttons. */
+.tour{min-width:0}
+.tour-card{padding:11px 13px;border:1px solid var(--pg-border);border-radius:11px;background:linear-gradient(145deg,var(--pg-msg),var(--pg-card));min-height:96px}
+.tour-card small{color:var(--pg-accent);font:700 .65rem var(--mw-ui);letter-spacing:.1em;text-transform:uppercase}
+.tour-card b{display:block;margin:4px 0 3px;font:600 .95rem var(--mw-ui);color:var(--pg-fg)}
+.tour-card p{margin:0;font-size:.8rem;line-height:1.5;color:var(--pg-muted)}
+.tour-dots{display:flex;gap:6px;list-style:none;margin:11px 0;padding:0}
+.tour-dots li{flex:1;height:4px;border-radius:3px;background:var(--pg-border);transition:background .3s}
+.tour-dots li.done{background:var(--pg-accent);opacity:.5}.tour-dots li.on{background:var(--pg-accent)}
+.tour-actions{display:flex;gap:7px;flex-wrap:wrap}.tour-actions .btn{padding:6px 11px;font-size:.74rem}
+.tour-actions .btn:disabled{opacity:.45;cursor:default}
+.tour-on{outline:2px solid var(--pg-accent);outline-offset:5px;border-radius:14px}
+@media (prefers-reduced-motion:no-preference){.tour-on{transition:outline-color .3s}}

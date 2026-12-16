@@ -1,112 +1,117 @@
 {
- "source": "this site",
- "fetchedAt": "2026-12-15",
- "pages": [
-  {
-   "url": "#about",
-   "title": "About the project",
-   "text": "Liberated Vibes Moonwatervisions is an independent music project based in Kolkata. Its music is psychedelic, alternative and Bengali soul. The same artist also makes the music videos."
-  },
-  {
-   "url": "#releases",
-   "title": "Songs and videos",
-   "text": "Releases include Oshikaar, a Bengali grunge song on the theme of denial; California_Kokhe; Krishno Pokhho; Niraala; and Dhon, all on YouTube. Videos are delivered in 16:9, 1:1 and 9:16 so they fit YouTube, feeds and reels."
-  },
-  {
-   "url": "#custom",
-   "title": "Custom Bengali songs (Potro Barta)",
-   "text": "Potro Barta is a custom Bengali song gift service. A Christmas 2026 campaign offers custom songs for free, and requests are collected through a Google Form. The assistant cannot take a request itself."
-  },
-  {
-   "url": "#brief",
-   "title": "Song brief builder",
-   "text": "The page has a song brief builder. The assistant can fill it in from a conversation, the visitor edits it and copies it into the Potro Barta Google Form. The assistant cannot submit the form."
-  }
- ],
- "records": {
-  "releases": [
-   {
-    "id": "oshikaar",
-    "name": "Oshikaar",
-    "kind": "Bengali grunge song",
-    "theme": "denial",
-    "formats": [],
-    "features": [
-     "music video prepared for NEXMUSE 2027 and Chroma Awards Season 2"
-    ],
-    "note": "Theme: denial. Its music video was prepared for the NEXMUSE 2027 and Chroma Awards Season 2 entries.",
-    "url": "#releases",
-    "watch": "https://youtu.be/TQYszzPThGM"
-   },
-   {
-    "id": "california-kokhe",
-    "name": "California_Kokhe",
-    "kind": "Music video",
-    "theme": "",
-    "formats": [
-     "16:9",
-     "1:1",
-     "9:16"
-    ],
-    "features": [
-     "karaoke subtitles"
-    ],
-    "note": "Delivered in 16:9, 1:1 and 9:16 with karaoke subtitles.",
-    "url": "#releases",
-    "watch": "https://youtu.be/-2cjcmT9z0w"
-   },
-   {
-    "id": "krishno-pokhho",
-    "name": "Krishno Pokhho",
-    "kind": "Music video",
-    "theme": "",
-    "formats": [],
-    "features": [
-     "60-second karaoke reel"
-    ],
-    "note": "Has a 60-second karaoke reel.",
-    "url": "#releases",
-    "watch": "https://youtu.be/ZijUdhkT-rg"
-   },
-   {
-    "id": "niraala",
-    "name": "Niraala",
-    "kind": "Release on YouTube",
-    "theme": "",
-    "formats": [],
-    "features": [],
-    "note": "Watch it on YouTube.",
-    "url": "#releases",
-    "watch": "https://youtu.be/Hk8lhFgPPU0"
-   },
-   {
-    "id": "dhon",
-    "name": "Dhon",
-    "kind": "Release on YouTube",
-    "theme": "",
-    "formats": [],
-    "features": [],
-    "note": "Watch it on YouTube.",
-    "url": "#releases",
-    "watch": "https://youtu.be/6ApAt1gfctw"
-   }
+  "source": "this site",
+  "fetchedAt": "2026-12-15",
+  "pages": [
+    {
+      "url": "#about",
+      "title": "About the project",
+      "text": "Liberated Vibes Moonwatervisions is an independent music project based in Kolkata. Its music is psychedelic, alternative and Bengali soul. The same artist also makes the music videos."
+    },
+    {
+      "url": "#releases",
+      "title": "Songs and videos",
+      "text": "Releases include Oshikaar, a Bengali grunge song on the theme of denial; California_Kokhe; Krishno Pokhho; Niraala; and Dhon, all on YouTube. Videos are delivered in 16:9, 1:1 and 9:16 so they fit YouTube, feeds and reels."
+    },
+    {
+      "url": "#custom",
+      "title": "Custom Bengali songs (Potro Barta)",
+      "text": "Potro Barta is a custom Bengali song gift service. A Christmas 2026 campaign offers custom songs for free, and requests are collected through a Google Form. The assistant cannot take a request itself."
+    },
+    {
+      "url": "#brief",
+      "title": "Song brief builder",
+      "text": "The page has a song brief builder. The assistant can fill it in from a conversation, the visitor edits it and copies it into the Potro Barta Google Form. The assistant cannot submit the form."
+    },
+    {
+      "url": "#tour",
+      "title": "Judges' tour",
+      "text": "A 60-second guided tour of the page. It needs no key and sends nothing: it highlights each part, changes the scene mood once, and runs one search. Start, Back, Next, Auto-play and Esc are all there."
+    }
   ],
-  "formats": [
-   {
-    "id": "16:9",
-    "use": "YouTube and widescreen",
-    "url": "#formats"
-   },
-   {
-    "id": "1:1",
-    "use": "social feeds",
-    "url": "#formats"
-   },
-   {
-    "id": "9:16",
-    "use": "reels and shorts",
-    "url": "#formats"
-   }
-  ]
- }
+  "records": {
+    "releases": [
+      {
+        "id": "oshikaar",
+        "name": "Oshikaar",
+        "kind": "Bengali grunge song",
+        "theme": "denial",
+        "formats": [],
+        "features": [
+          "music video prepared for NEXMUSE 2027 and Chroma Awards Season 2"
+        ],
+        "note": "Theme: denial. Its music video was prepared for the NEXMUSE 2027 and Chroma Awards Season 2 entries.",
+        "url": "#releases",
+        "watch": "https://youtu.be/TQYszzPThGM"
+      },
+      {
+        "id": "california-kokhe",
+        "name": "California_Kokhe",
+        "kind": "Music video",
+        "theme": "",
+        "formats": [
+          "16:9",
+          "1:1",
+          "9:16"
+        ],
+        "features": [
+          "karaoke subtitles"
+        ],
+        "note": "Delivered in 16:9, 1:1 and 9:16 with karaoke subtitles.",
+        "url": "#releases",
+        "watch": "https://youtu.be/-2cjcmT9z0w"
+      },
+      {
+        "id": "krishno-pokhho",
+        "name": "Krishno Pokhho",
+        "kind": "Music video",
+        "theme": "",
+        "formats": [],
+        "features": [
+          "60-second karaoke reel"
+        ],
+        "note": "Has a 60-second karaoke reel.",
+        "url": "#releases",
+        "watch": "https://youtu.be/ZijUdhkT-rg"
+      },
+      {
+        "id": "niraala",
+        "name": "Niraala",
+        "kind": "Release on YouTube",
+        "theme": "",
+        "formats": [],
+        "features": [],
+        "note": "Watch it on YouTube.",
+        "url": "#releases",
+        "watch": "https://youtu.be/Hk8lhFgPPU0"
+      },
+      {
+        "id": "dhon",
+        "name": "Dhon",
+        "kind": "Release on YouTube",
+        "theme": "",
+        "formats": [],
+        "features": [],
+        "note": "Watch it on YouTube.",
+        "url": "#releases",
+        "watch": "https://youtu.be/6ApAt1gfctw"
+      }
+    ],
+    "formats": [
+      {
+        "id": "16:9",
+        "use": "YouTube and widescreen",
+        "url": "#formats"
+      },
+      {
+        "id": "1:1",
+        "use": "social feeds",
+        "url": "#formats"
+      },
+      {
+        "id": "9:16",
+        "use": "reels and shorts",
+        "url": "#formats"
+      }
+    ]
+  }
 }

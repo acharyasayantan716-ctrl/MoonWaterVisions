@@ -23,6 +23,7 @@
 <script type="module" src="field-notes.js"></script>
 <script type="module" src="ai-director.js"></script>
 <script type="module" src="youtube-lab.js"></script>
+<script type="module" src="tour.js"></script>
 
 </head>
 <body>
@@ -71,6 +72,12 @@
 <label class="director-seed-label" for="director-seed">What should the AI know? <span>(optional)</span></label>
 <textarea id="director-seed" rows="2" maxlength="1200" placeholder="Add a theme, lyric, visual reference, judging criteria or creative constraint…"></textarea>
 <div class="director-actions"><button class="btn p" id="director-generate" type="button">Generate with connected AI</button><span id="director-status" role="status" aria-live="polite">Uses the same provider and model as Ask Moonwatervisions.</span></div>
+</section>
+<section id="tour" class="panel tour" aria-labelledby="tour-h">
+<div class="sh"><h2 id="tour-h">Judges' tour · no key needed</h2><span class="studio-kicker">60 SECONDS</span></div>
+<div class="tour-card" aria-live="polite"><small id="tour-step">Ready</small><b id="tour-title">Start here</b><p id="tour-text">A 60-second walk through what this site does. It needs no key and sends nothing.</p></div>
+<ol class="tour-dots" id="tour-dots" aria-hidden="true"></ol>
+<div class="tour-actions"><button class="btn p" id="tour-start" type="button">Start the tour</button><button class="btn g" id="tour-prev" type="button" disabled>Back</button><button class="btn g" id="tour-next" type="button" disabled>Next</button><button class="btn g" id="tour-auto" type="button" aria-pressed="false" disabled>Auto-play</button></div>
 </section>
 </div><div class="br"><section id="releases" class="panel"><div class="sh"><h2>Songs and videos</h2></div><div class="cards"><article class="release" id="rel-oshikaar"><div class="cover" style="--c1:#ff6b4a;--c2:#2a0a12"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Oshikaar</b><p>A Bengali grunge song on the theme of denial.</p><span class=chip>grunge</span><span class=chip>denial</span><span class=chip>NEXMUSE 2027</span><span class=chip>Chroma Awards S2</span><br><a class="btn p watch" data-watch="oshikaar" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-california-kokhe"><div class="cover" style="--c1:#7a5cff;--c2:#0b6b6f"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>California_Kokhe</b><p>Music video with karaoke subtitles.</p><span class=chip>16:9</span><span class=chip>1:1</span><span class=chip>9:16</span><br><a class="btn p watch" data-watch="california-kokhe" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-krishno-pokhho"><div class="cover" style="--c1:#ffb347;--c2:#5a1f4a"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Krishno Pokhho</b><p>Music video with a 60-second karaoke reel.</p><span class=chip>karaoke reel</span><br><a class="btn p watch" data-watch="krishno-pokhho" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-niraala"><div class="cover" style="--c1:#4cc9f0;--c2:#1b1f4b"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Niraala</b><p>On YouTube.</p><a class="btn p watch" data-watch="niraala" href="#" target="_blank" rel="noopener">Watch</a></div></article><article class="release" id="rel-dhon"><div class="cover" style="--c1:#c77dff;--c2:#2b0f3a"><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="rb"><b>Dhon</b><p>On YouTube.</p><a class="btn p watch" data-watch="dhon" href="#" target="_blank" rel="noopener">Watch</a></div></article></div></section>
 <section id="formats" class="panel"><div class="sh"><h2>One video, three shapes · karaoke subtitles</h2></div>
