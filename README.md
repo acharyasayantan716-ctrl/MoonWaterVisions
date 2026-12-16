@@ -1,10 +1,12 @@
 # Moonwatervisions: Open Agentic Web Challenge entry
 
+> Conforms to the Worldwide Agentic Web MVP spec (Profile 0.2/0.3, which differ only in fixed links and typos). Runtime is identical to upstream agentify-website runtime as of 2026-12-15 (includes the fix that removes a visitor's key from provider error replies). Checked with build_network.mjs --check and check_partner.mjs; 36 local tests pass.
+
 This is a static open agentic website for the Open Agentic Web Challenge on Devpost (https://cognizant-agenticweb.devpost.com/), deadline 11 January 2027 at 16:00 UTC. Rules: https://cognizant-agenticweb.devpost.com/rules. Submit from the Devpost project page after you join: https://devpost.com/submit-to/32026-open-agentic-web-challenge/manage/submissions. It is a read-only assistant for the Liberated Vibes Moonwatervisions music project, built from the contest's agentify-website skill (https://github.com/cognizant-ai-labs/agentic-web) with its runtime copied unchanged into runtime/.
 
 ## Folder layout
 
-index.html is the page and holds the assistant mount. site.js boots the runtime. site-actions.js registers the two read actions search_site_content and get_site_records over site-content.json, which is the only data file you edit. moonwater_visions.hocon is the source of the agent network and moonwater_visions.network.json is generated from it, as are agent-mcp.json, .well-known/ and bridge/, so never edit those by hand. agent-manifest.json names the network and its actions. runtime/ is the contest's browser runtime. tests/ holds the checks. _headers and vercel.json set the CORS headers other sites need.
+index.html is the page and holds the assistant mount. site.js boots the runtime. site-actions.js registers six page actions (search_site_content, get_site_records, match_releases, show_release, set_atmosphere, fill_song_brief) over site-content.json, which is the only data file you edit. moonwater_visions.hocon is the source of the agent network and moonwater_visions.network.json is generated from it, as are agent-mcp.json, .well-known/ and bridge/, so never edit those by hand. agent-manifest.json names the network and its actions. runtime/ is the contest's browser runtime. tests/ holds the checks. _headers and vercel.json set the CORS headers other sites need.
 
 ## Before you deploy
 
