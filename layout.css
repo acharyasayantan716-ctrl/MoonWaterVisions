@@ -137,23 +137,25 @@ body.mw-colsizing{cursor:col-resize!important}
 @container (max-width:560px){.mw-forced.release>.cover{flex-basis:64px}}
 
 
-/* ---- Release list: one song per row ---- */
+/* ---- Release list: artwork and title on top, tags and Watch on one footer row ---- */
 #releases{min-width:0;min-height:0;container-type:inline-size}
 #releases .cards{grid-template-columns:minmax(0,1fr)!important}
 #releases>.cards{display:flex!important;flex-direction:column;gap:10px;min-width:0;min-height:0}
 #releases.mw-fixed>.cards{flex:1 1 auto;overflow:hidden auto;overscroll-behavior:contain}
-#releases .release,#releases .release.mw-forced{display:grid!important;grid-template-columns:clamp(76px,22cqi,104px) minmax(0,1fr)!important;flex:0 0 auto;width:100%;height:auto!important;min-height:0;overflow:hidden;transform:none}
-#releases .release>.cover{box-sizing:border-box;width:100%;height:auto!important;min-height:76px;max-width:none;aspect-ratio:auto;align-self:stretch;overflow:hidden}
-#releases .release>.rb{grid-column:2;display:block!important;min-width:0;padding:12px 14px;overflow:visible;overflow-wrap:anywhere}
-#releases .rb b{display:block}
-#releases .rb p{margin:3px 0 8px;line-height:1.45}
-#releases .rb .chip{display:inline-block;margin:0 5px 5px 0;white-space:nowrap}
-#releases .rb br{display:none}
-#releases .rb .watch{display:table;margin-top:5px}
-#releases .cover .disc{position:absolute;width:78%;height:auto;aspect-ratio:1/1;right:50%;top:50%;margin:0;transform:translate(50%,-50%) rotate(var(--rot,0deg))}
-#releases .cover .arm{right:8%;top:3%;height:42%;max-height:54px}
-#releases .cover .eq{position:absolute;left:7px;bottom:7px;z-index:2}
-@container (max-width:420px){#releases .release>.rb{padding:9px 10px}}
+#releases.mw-c>.cards{display:none!important}
+#releases .release,#releases .release.mw-forced{display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;grid-template-rows:auto auto;gap:10px 14px;box-sizing:border-box;padding:12px;flex:0 0 auto;width:100%;height:auto!important;min-height:0;overflow:hidden;transform:none}
+#releases .release>.cover{grid-area:1/1;box-sizing:border-box;width:72px;height:72px!important;min-height:0;max-width:none;aspect-ratio:1/1;align-self:start;border-radius:8px;overflow:hidden}
+#releases .release>.rb{grid-column:2;grid-row:1;display:block!important;align-self:center;min-width:0;padding:0;overflow:visible;overflow-wrap:anywhere}
+#releases .rb b{display:block;font-size:1rem;line-height:1.3}
+#releases .rb p{margin:4px 0 0;line-height:1.45;font-size:.82rem}
+#releases .release>.rfoot{grid-column:1/-1;grid-row:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0}
+#releases .tags{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#releases .tags .chip{margin:0;white-space:nowrap;font-size:.68rem;line-height:1;padding:6px 9px}
+#releases .rfoot .watch{flex:0 0 auto;margin:0 0 0 auto;padding:8px 16px}
+#releases .cover .disc{position:absolute;width:80%;height:auto;aspect-ratio:1/1;right:50%;top:50%;margin:0;transform:translate(50%,-50%) rotate(var(--rot,0deg))}
+#releases .cover .arm{right:8%;top:3%;height:40%}
+#releases .cover .eq{position:absolute;left:5px;bottom:5px;z-index:2;transform:scale(.75);transform-origin:left bottom}
+@container (max-width:420px){#releases .release>.rb{align-self:start}}
 #releases .release>.mw-ig,#releases .release>.mw-corner{display:none!important}
 
 /* YouTube Audience Lab — compact companion panel, same responsive panel system. */
