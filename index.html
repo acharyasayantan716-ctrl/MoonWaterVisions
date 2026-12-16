@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="dark.css">
 <link rel="preload" href="fonts/special-elite-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=42">
+<link rel="stylesheet" href="site.css?v=43">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="layout.css?v=42">
+<link rel="stylesheet" href="layout.css?v=43">
 <script>try{var t=localStorage.getItem("mw-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="module" src="site.js"></script>
 <script type="module" src="scene.js"></script>
 <script type="module" src="extras.js"></script>
 <script type="module" src="covers.js"></script>
+<script type="module" src="snow.js"></script>
 <script type="module" src="chatplus.js"></script>
 <script type="module" src="layout.js"></script>
 <script type="module" src="studio.js"></script>
@@ -29,7 +30,7 @@
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <nav class="nav"><div class="wrap"><a class="brand" href="#top"><i></i>Moonwatervisions</a><a class="l" href="#releases">Songs</a><a class="l" href="#formats">Formats</a><a class="l" href="#brief">Custom song</a><a class="l" href="#assistant">Assistant</a>
-<div class="tog"><button id="snd" type="button" aria-pressed="false" title="Turn all sound on or off: effects and vibe loops">Sound: Off</button><button id="mot" type="button" aria-pressed="true" title="Turn all moving graphics on or off">Motion: On</button></div>
+<div class="tog"><button id="snd" type="button" aria-pressed="false" title="Turn all sound on or off: effects and vibe loops">Sound: Off</button><button id="mot" type="button" aria-pressed="true" title="Turn all moving graphics on or off">Motion: On</button><button id="snowbtn" type="button" aria-pressed="true" title="Turn the gentle holiday snowfall on or off">Snow: On</button></div>
 <div class="themes" role="group" aria-label="Theme"><button type="button" data-t="dark">Dark</button><button type="button" data-t="light">Light</button><button type="button" data-t="dracula">Dracula</button><button type="button" data-t="midnight">Midnight</button></div></div></nav>
 <div class="wrap" id="top">
 <header class="hero"><canvas id="scene" aria-label="Animated moon over water. Move the pointer over it to make ripples."></canvas>

@@ -81,3 +81,9 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 - Displays views, watch time, weighted impressions CTR, subscriber change and the five most-viewed videos. Imported report metrics are also included in the existing AI workbench prompt.
 - CSV parsing happens in the browser. No report is uploaded to a third party; the latest report is saved locally in browser storage (up to 250 video rows).
 - The static app does not claim to fetch private YouTube Studio analytics. A genuine live private-data connection would require a secure server-side Google OAuth flow and YouTube Analytics API integration; no unofficial proxy or exposed client secret was added.
+
+## v43 — holiday snowfall
+
+- snow.js adds a very light snowfall: one fixed canvas that never takes clicks, sits under the top bar, uses soft low-opacity flakes and adapts its colour to the theme.
+- It follows the Motion switch, has its own Snow switch in the top bar (saved in the visitor's browser), stops for visitors who ask their device to reduce motion, and pauses in hidden tabs.
+- Remove it entirely by deleting the snow.js script tag and the Snow button in index.html.
