@@ -130,3 +130,7 @@ A browser smoke test of every panel (desktop, tablet and phone widths, all four 
 ## NVIDIA NIM connector
 
 Settings, then **Connect NVIDIA NIM**, paste an `nvapi-` key, **Save and start**. NVIDIA sends no CORS headers, so calls go through `api/nvidia.mjs` (a Vercel function); the key is forwarded and not stored or logged. Default model: `nvidia/nemotron-3.5-lightning-30b-a3b`. The relay needs Vercel (or `vercel dev`); a plain static host cannot run it.
+
+
+## v54
+Fixes the assistant panel growing without limit when the Developer view is open: the agents pane (graph and execution log) now keeps the chat's height and scrolls inside (layout.css, cache version 48).

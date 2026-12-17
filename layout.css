@@ -257,3 +257,19 @@ body.mw-colsizing{cursor:col-resize!important}
 .board>.bl>#cardstudio{flex:1 1 auto;display:flex;flex-direction:column}
 /* the selected theme pill keeps its white text on hover/focus too (dark.css's hover colour made it unreadable on Light) */
 .themes button[aria-pressed="true"],.themes button[aria-pressed="true"]:hover,.themes button[aria-pressed="true"]:focus-visible{color:#fff}
+
+/* Developer view: the agents pane (graph + execution log) keeps the chat's height and scrolls inside.
+   Without this the grid stretched the whole assistant panel to fit a growing log. */
+@media(min-width:761px){
+  #agent-app .assistant-panels{align-items:stretch}
+  #agent-app .assistant-panels>.mw-pane:last-child{position:relative;min-height:0;min-width:0;overflow:hidden}
+  #agent-app .assistant-panels>.mw-pane:last-child>[data-ns-slot="agents"]{position:absolute;inset:0;width:auto;height:auto;min-height:0}
+  #agent-app .assistant-panels .ns-dev{box-sizing:border-box;height:100%;max-height:100%;overflow:auto;overscroll-behavior:contain}
+  #agent-app .assistant-panels .ns-log{overflow:auto;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+  #agent-app .assistant-panels>.mw-pane:last-child{height:340px;min-height:0;overflow:hidden}
+  #agent-app .assistant-panels>.mw-pane:last-child>[data-ns-slot="agents"]{height:100%}
+  #agent-app .assistant-panels .ns-dev{box-sizing:border-box;height:100%;max-height:100%;overflow:auto;overscroll-behavior:contain}
+  #agent-app .assistant-panels .ns-log{overflow:auto;overflow-wrap:anywhere}
+}
