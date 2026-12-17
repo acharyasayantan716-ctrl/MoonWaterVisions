@@ -119,3 +119,10 @@ A full browser dry run (62 checks across every panel, six screen widths, reduced
 - runtime/ re-synced to upstream agentify-website at commit 295c757 (16 Dec 2026). Nothing in runtime/ was edited locally. To go back to the v49 runtime, restore runtime/ from the v49 zip.
 - Tests: two new checks in tests/vibe.test.mjs (shelf labels; every release is reachable and is in the share-card studio). 38 pass.
 - Changed files: vibe.js, site.css, layout.css, tour.js, tour-steps.js, tests/vibe.test.mjs, tests/tour.test.mjs, README.md, and in runtime/: README.md, engine.js, llm.js, mcp.js, remote.js, runner.js.
+
+## v52 - final end-to-end pass
+A browser smoke test of every panel (desktop, tablet and phone widths, all four themes, a mocked-model run of all six assistant actions, the 25 Vibe matcher combinations, drag/fold/reset layout, tour, CSV import, PNG downloads) found and fixed four things:
+- Vibe matcher: the Share-card studio now follows every match and tile click (release and mood), not just the "Make a share card" button.
+- Assistant `set_atmosphere` action: the Share-card studio mood now follows it too.
+- The selected theme pill kept dark text on hover in the Light theme; it now stays white. Cache version `?v=47` on `layout.css`.
+- `site-content.json`: the assistant's search snapshot had only 5 pages and missed the newer panels (Vibe matcher, Share-card studio, formats/karaoke, sparkboard, notebook, AI Director, YouTube Audience Lab, assistant, search, agent files). Each now has a page, in the site's own wording, so the assistant can answer about them. `fetchedAt` is 2026-12-17.

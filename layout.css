@@ -255,3 +255,5 @@ body.mw-colsizing{cursor:col-resize!important}
 /* v46: both columns stretch to the taller one, and the last panel of each takes the spare height, so a gap can never open at the bottom of either column. */
 .board>.bl{display:flex;flex-direction:column;align-self:stretch}
 .board>.bl>#cardstudio{flex:1 1 auto;display:flex;flex-direction:column}
+/* the selected theme pill keeps its white text on hover/focus too (dark.css's hover colour made it unreadable on Light) */
+.themes button[aria-pressed="true"],.themes button[aria-pressed="true"]:hover,.themes button[aria-pressed="true"]:focus-visible{color:#fff}

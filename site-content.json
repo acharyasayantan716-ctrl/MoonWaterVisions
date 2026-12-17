@@ -1,6 +1,6 @@
 {
   "source": "this site",
-  "fetchedAt": "2026-12-15",
+  "fetchedAt": "2026-12-17",
   "pages": [
     {
       "url": "#about",
@@ -26,6 +26,56 @@
       "url": "#tour",
       "title": "Judges' tour",
       "text": "A 60-second guided tour of the page. It needs no key and sends nothing: it highlights each part, changes the scene mood once, and runs one search. Start, Back, Next, Auto-play and Esc are all there."
+    },
+    {
+      "url": "#assistant",
+      "title": "Ask Moonwatervisions (the assistant)",
+      "text": "The assistant answers questions about the songs, videos and custom Bengali song gifts, and can act on the page. It runs in the visitor's browser on the visitor's own AI provider: Connect with Otari, Connect with OpenRouter, or paste an API key in AI model settings. The key is saved in this browser. Without a key, search, the Vibe matcher, the Judges' tour and the Share-card studio still work."
+    },
+    {
+      "url": "#search",
+      "title": "Search the site",
+      "text": "Search the whole site with no AI provider and no key. Quick chips: grunge, 9:16, karaoke and Potro Barta."
+    },
+    {
+      "url": "#agents",
+      "title": "Built for agents",
+      "text": "Public files for other agents and sites: agent-manifest.json, moonwater_visions.network.json, links.json and site-content.json, each with a copy-URL button and a live status. The files are read-only: agents cannot submit the song form, and a static site offers no public MCP endpoint. A copyable prompt helps another agent use the site."
+    },
+    {
+      "url": "#formats",
+      "title": "One video, three shapes (karaoke subtitles)",
+      "text": "The same music video comes in three shapes with karaoke subtitles: 16:9 for YouTube, 1:1 for feeds and 9:16 for reels."
+    },
+    {
+      "url": "#cardstudio",
+      "title": "Share-card studio",
+      "text": "The Share-card studio makes a picture from a line, a release and a mood, for Instagram, Reels or a Christmas message. Optional For and From names. Shapes: 4:5 feed, 9:16 reels and 1:1 square. Save PNG, Copy caption, or Ask AI for line ideas, which uses the assistant that is already connected. It is drawn in the browser and nothing leaves the page. No key is needed except for the AI line ideas."
+    },
+    {
+      "url": "#vibe",
+      "title": "Vibe matcher",
+      "text": "The Vibe matcher finds a song by mood. Pick ember, moonlit, psychedelic or gold and the moon scene changes with it. Add how you will watch (big screen, feed, phone or sing along) and it picks the release that comes in that shape. It shows the match with Show card, Watch, Start a brief and Make a share card, and a Whole set of all releases with Surprise me. The Share-card studio follows the match. No key is needed."
+    },
+    {
+      "url": "#studio",
+      "title": "Creative sparkboard",
+      "text": "A local workbench for shaping a visual or musical direction. Choose a starting point (a new Bengali song, a music-video sequence, an album-cover concept or a release campaign) and an emotional direction, add one image, phrase or idea, then build and copy a creative brief. It also has a four-item release readiness checklist. Nothing is sent anywhere."
+    },
+    {
+      "url": "#field-notes",
+      "title": "Lyric and Signal Notebook",
+      "text": "A notebook for catching a line, image or sound idea. Prompt chips: image, lyric and sound prompts. Notes are saved locally in this browser, with Copy notes and Clear."
+    },
+    {
+      "url": "#ai-director",
+      "title": "AI Release Director",
+      "text": "Turns a release into a release-ready creative package using the AI provider already connected in the assistant, with no second API key. Outputs: video storyboard, thumbnail concepts, artist statement and release story, short-form video hook, or a release campaign."
+    },
+    {
+      "url": "#youtube-lab",
+      "title": "YouTube Audience Lab",
+      "text": "A private, local-first channel dashboard. Save a YouTube channel URL (a profile saved in this browser, not an account connection) and import a YouTube Studio CSV to see views, watch time, impressions click-through rate, subscribers and top videos. Reports stay in this browser. An AI step can suggest release improvements using the connected assistant."
     }
   ],
   "records": {

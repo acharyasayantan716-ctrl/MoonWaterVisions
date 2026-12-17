@@ -62,6 +62,7 @@ if (typeof document !== "undefined" && document.getElementById("cardstudio")) {
   ["card-release", "card-line", "card-to", "card-from", "card-style", "card-size"].forEach((id) => $(id).addEventListener("input", queue));
   // Keep in step with the scene mood the visitor picks elsewhere on the page.
   document.querySelectorAll(".moods [data-m]").forEach((b) => b.addEventListener("click", () => { if (STYLES[b.dataset.m]) { $("card-style").value = b.dataset.m; queue(); } }));
+  window.addEventListener("mw-atmosphere", (e) => { if (STYLES[e.detail]) { $("card-style").value = e.detail; queue(); } });   // the assistant's set_atmosphere action takes this path, not a click
   $("card-download").addEventListener("click", () => {
     render(); cv.toBlob((blob) => {
       if (!blob) { status.textContent = "Your browser could not make the picture."; return; }
