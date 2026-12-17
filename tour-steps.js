@@ -12,5 +12,5 @@ export const STEPS = [
   { sel: "#releases", title: "Songs the assistant can point to", text: "Every release has a card and a Watch button. Ask for one and the assistant scrolls to it and lights it up." },
   { sel: "#custom", title: "A custom Bengali song brief", text: "The brief fills in as you type and copies in one click. Requests go through the Google Form, and the assistant cannot submit them." },
   { sel: "#cardstudio", title: "Make a share card", text: "Type a line, pick a mood, and save a picture for Reels, the feed or a Christmas message. Made in your browser." },
-  { sel: "#vibe", title: "Find a song by mood", text: "Pick a mood and the scene changes. Add how you will watch and it picks the release in that shape.", act: { mood: "gold" } }
+  { sel: "#vibe", title: "Find a song by mood", text: "Pick a mood and the scene changes. Add how you will watch and it picks the release in that shape.", act: { vibe: "gold" } }
 ];

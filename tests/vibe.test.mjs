@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { MOODS, WAYS, pick, daysToChristmas, christmasLine } from "../vibe.js";
+import { MOODS, WAYS, pick, tagsFor, daysToChristmas, christmasLine } from "../vibe.js";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const content = JSON.parse(await readFile(new URL("../site-content.json", import.meta.url), "utf8"));
@@ -38,4 +38,18 @@ test("the panel, its buttons and script are in the page", () => {
   for (const id of ["vibe", "vibe-out", "vibe-xmas"]) assert.equal(html.includes('id="' + id + '"'), true, id);
   for (const k of [...Object.keys(MOODS), ...Object.keys(WAYS)]) assert.equal(html.includes('data-vibe="' + k + '"'), true, k);
   assert.equal(html.includes('src="vibe.js"'), true);
+});
+
+test("shelf labels say what brings each release up, from the tables and the site data", () => {
+  const rec = (id) => content.records.releases.find((r) => r.id === id);
+  assert.deepEqual(tagsFor("oshikaar", rec("oshikaar")), ["Ember"]);
+  assert.deepEqual(tagsFor("niraala", rec("niraala")), ["Moonlit"]);
+  assert.deepEqual(tagsFor("dhon", rec("dhon")), ["Gold"]);
+  assert.deepEqual(tagsFor("krishno-pokhho", rec("krishno-pokhho")), ["Sing along"]);
+  assert.deepEqual(tagsFor("california-kokhe", rec("california-kokhe")), ["Psychedelic", "3 shapes"]);
+  assert.deepEqual(tagsFor("unknown", null), []);
+});
+test("every release can be reached from the shelf, and the share-card studio has the same releases", () => {
+  const reachable = new Set([...Object.values(MOODS), ...Object.values(WAYS)].map((x) => x.song));
+  for (const id of ids) { assert.equal(reachable.has(id), true, id + " has no mood or shape that brings it up"); assert.equal(html.includes('<option value="' + id + '">'), true, id + " missing from the share-card studio"); }
 });

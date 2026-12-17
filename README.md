@@ -1,6 +1,6 @@
 # Moonwatervisions: Open Agentic Web Challenge entry
 
-> Conforms to the Worldwide Agentic Web MVP spec (Profile 0.2/0.3, which differ only in fixed links and typos). Runtime is identical to upstream agentify-website runtime as of 2026-12-15 (includes the fix that removes a visitor's key from provider error replies). Checked with build_network.mjs --check and check_partner.mjs; 36 local tests pass.
+> Conforms to the Worldwide Agentic Web MVP spec (Profile 0.2/0.3, which differ only in fixed links and typos). Runtime is identical to upstream agentify-website runtime as of 2026-12-16 (commit 295c757; includes the fix that removes a visitor's key from provider error replies, the per-message 90-second deadline that pauses while a confirmation dialog is open, and cookie-less manifest and links fetches). Checked with build_network.mjs --check and check_partner.mjs; 38 local tests pass.
 
 This is a static open agentic website for the Open Agentic Web Challenge on Devpost (https://cognizant-agenticweb.devpost.com/), deadline 11 January 2027 at 16:00 UTC. Rules: https://cognizant-agenticweb.devpost.com/rules. Submit from the Devpost project page after you join: https://devpost.com/submit-to/32026-open-agentic-web-challenge/manage/submissions. It is a read-only assistant for the Liberated Vibes Moonwatervisions music project, built from the contest's agentify-website skill (https://github.com/cognizant-ai-labs/agentic-web) with its runtime copied unchanged into runtime/.
 
@@ -105,3 +105,17 @@ extras.js adds a keyless site search over site-content.json and an agent-endpoin
 - `cardstudio.js` + "Share-card studio" panel (bottom of the left column): a line, a release and a mood become a PNG card (4:5, 9:16 or 1:1) drawn in the browser, plus a caption copy and an "Ask AI for line ideas" button that reuses the connected assistant. Keyless.
 - `layout.css`: both columns stretch to the taller one and the last panel of each (Share-card studio left, Vibe matcher right) takes the spare height, so a gap cannot open at the bottom of either column. Vibe matcher shows a default "start here" match instead of an empty box.
 - `tests/cardstudio.test.mjs` added; cache version `?v=46`; walkthrough now has 13 steps.
+
+## v49 final checks
+
+A full browser dry run (62 checks across every panel, six screen widths, reduced motion and JavaScript off) and a mocked-model run of the assistant, including its mood, spotlight and song-brief actions, found no errors. v49 adds a meta description, share tags and theme colour to index.html, and a label on the notebook field. The contest's check_partner script reports the network can be called from other sites when served with the headers in vercel.json.
+
+## v50 - Vibe matcher fills its space; runtime sync
+
+- The Vibe matcher no longer leaves empty space. The result is now an accent-coloured match card (its colour comes from the release's own cover) plus "The whole set": all five releases as tiles that say which mood or viewing shape brings each one up. Click a tile to select it, or use Surprise me. The current match is lit. The shelf takes all spare column height, so no gap opens at any panel height.
+- New button on the match card: Make a share card. It sends the matched release and mood into the Share-card studio and scrolls there.
+- Tile labels are built from the MOODS and WAYS tables in vibe.js and from site-content.json (function tagsFor), and colours are read from the cover art, so editing a pairing or a release updates the shelf with no other change.
+- The Judges' tour step "Find a song by mood" now clicks the Vibe matcher itself (act: { vibe: "gold" }), so the tour shows the new panel reacting. tour.js supports a third safe action, vibe, and tests/tour.test.mjs allows it.
+- runtime/ re-synced to upstream agentify-website at commit 295c757 (16 Dec 2026). Nothing in runtime/ was edited locally. To go back to the v49 runtime, restore runtime/ from the v49 zip.
+- Tests: two new checks in tests/vibe.test.mjs (shelf labels; every release is reachable and is in the share-card studio). 38 pass.
+- Changed files: vibe.js, site.css, layout.css, tour.js, tour-steps.js, tests/vibe.test.mjs, tests/tour.test.mjs, README.md, and in runtime/: README.md, engine.js, llm.js, mcp.js, remote.js, runner.js.

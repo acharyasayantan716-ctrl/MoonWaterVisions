@@ -21,6 +21,14 @@ export function pick(mood, way) {
   return { mood: m ? mood : null, song: (w || m).song, why: w ? w.why : "", brief: m ? m.brief : null };
 }
 
+// Short labels for the shelf tiles: which mood or viewing shape brings a release up. Built from the two tables above and the site data.
+export function tagsFor(song, rec) {
+  const m = Object.values(MOODS).filter((x) => x.song === song).map((x) => x.label);
+  const w = Object.values(WAYS).filter((x) => x.song === song).map((x) => x.label);
+  const f = (rec && rec.formats) || [];
+  return [...m, ...(w.length > 1 ? [(f.length || w.length) + " shapes"] : w)];
+}
+
 // Whole days from `now` to 25 December of the current year (0 on the day itself, null once it has passed).
 export function daysToChristmas(now = new Date()) {
   const a = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), b = Date.UTC(now.getFullYear(), 11, 25);
@@ -47,12 +55,22 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
     document.querySelectorAll(".release.spot").forEach((e) => e.classList.remove("spot"));
     card.classList.add("spot"); card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   }
+  const cover = (id) => { const c = document.querySelector("#rel-" + id + " .cover"); if (!c) return {}; const s = getComputedStyle(c); return { c1: s.getPropertyValue("--c1").trim(), c2: s.getPropertyValue("--c2").trim() }; };
+  const paint = (node, id) => { const c = cover(id); if (c.c1) node.style.setProperty("--c1", c.c1); if (c.c2) node.style.setProperty("--c2", c.c2); };
+  const releases = () => (data && data.records && data.records.releases) || [];
+  function toStudio(r) {   // hand the match to the share-card studio: same release, same mood
+    const rs = $("card-release"), st = $("card-style");
+    if (rs) { rs.value = r.song; rs.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (st && r.mood) { st.value = r.mood; st.dispatchEvent(new Event("input", { bubbles: true })); }
+    $("cardstudio")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
   function render() {
     out.replaceChildren();
     const dflt = !pick(mood, way);
-    const r = dflt ? { song: "oshikaar", why: "", brief: "grunge", start: true } : pick(mood, way);
-    const rec = ((data && data.records && data.records.releases) || []).find((x) => x.id === r.song);
-    const name = rec ? rec.name : r.song, card = el("div", "xs-r");
+    const r = dflt ? { song: "oshikaar", why: "", brief: "grunge", mood: null, start: true } : pick(mood, way);
+    const rec = releases().find((x) => x.id === r.song);
+    const name = rec ? rec.name : r.song, card = el("div", "xs-r vibe-match");
+    paint(card, r.song);
     card.append(el("small", "vibe-k", r.start ? "NOT SURE? START HERE" : "YOUR MATCH"), el("b", "", name));
     const facts = (rec && rec.note) || r.why;   // the site data already says it; the pairing note is only a fallback
     if (facts) card.append(el("p", "", facts));
@@ -64,14 +82,46 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
       b.addEventListener("click", () => { const s = $("b-mood"); if (s) { s.value = r.brief; s.dispatchEvent(new Event("change", { bubbles: true })); } $("custom")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
       row.append(b);
     }
+    if ($("cardstudio")) { const c = el("button", "try", "Make a share card"); c.type = "button"; c.addEventListener("click", () => toStudio({ song: r.song, mood: r.mood || mood })); row.append(c); }
     card.append(row); out.append(card);
+
+    // The whole set: every release, with what brings it up. The current match is lit.
+    if (releases().length) {
+      const shelf = el("div", "vibe-shelf"), head = el("div", "vibe-shelf-h");
+      head.setAttribute("role", "group"); shelf.setAttribute("aria-label", "All releases");
+      const sur = el("button", "vibe-link", "Surprise me"); sur.type = "button"; sur.addEventListener("click", surprise);
+      head.append(el("small", "vibe-k", "THE WHOLE SET"), sur);
+      const grid = el("div", "vibe-grid");
+      releases().forEach((x) => {
+        const t = el("button", "vibe-tile"); t.type = "button"; t.dataset.song = x.id; paint(t, x.id);
+        t.setAttribute("aria-pressed", String(x.id === r.song));
+        const tg = tagsFor(x.id, x);
+        t.append(el("i", "vt-dot"), el("span", "vt-t"));
+        t.lastChild.append(el("b", "", x.name), el("small", "", tg.length ? tg.join(" \u00b7 ") : x.kind));
+        t.addEventListener("click", () => select(x.id));
+        grid.append(t);
+      });
+      shelf.append(head, grid); out.append(shelf);
+    }
+  }
+  function sync(sceneToo) {
+    document.querySelectorAll("#vibe [data-vibe]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vibe === (b.dataset.g === "mood" ? mood : way))));
+    if (sceneToo && mood) document.querySelector('.moods [data-m="' + mood + '"]')?.click();   // the scene follows the mood
+    render();
   }
   function choose(group, key) {
     const same = group === "mood" ? mood === key : way === key;
     if (group === "mood") mood = same ? null : key; else way = same ? null : key;
-    document.querySelectorAll("#vibe [data-vibe]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vibe === (b.dataset.g === "mood" ? mood : way))));
-    if (group === "mood" && mood) document.querySelector('.moods [data-m="' + mood + '"]')?.click();   // the scene follows the mood
-    render();
+    sync(group === "mood");
+  }
+  function select(song) {   // a tile: set whichever pick brings that release up, and clear the one that would override it
+    const mk = Object.keys(MOODS).find((k) => MOODS[k].song === song), wk = Object.keys(WAYS).find((k) => WAYS[k].song === song);
+    if (mk) { mood = mk; way = null; } else if (wk) way = wk;
+    sync(!!mk);
+  }
+  function surprise() {
+    const keys = Object.keys(MOODS).filter((k) => k !== mood);
+    mood = keys[Math.floor(Math.random() * keys.length)]; way = null; sync(true);
   }
   document.querySelectorAll("#vibe [data-vibe]").forEach((b) => b.addEventListener("click", () => choose(b.dataset.g, b.dataset.vibe)));
   render();

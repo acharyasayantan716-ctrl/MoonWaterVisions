@@ -283,3 +283,21 @@ button.cp:hover,button.cp:focus-visible{border-color:var(--pg-accent)!important}
 .card-stage{position:relative;min-height:230px;min-width:0;display:flex;align-items:center;justify-content:center;border:1px dashed var(--pg-border);border-radius:11px;padding:8px;background:var(--pg-msg)}
 .card-stage canvas{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.45);object-fit:contain;max-height:380px}
 @media(max-width:700px){.card-grid{grid-template-columns:1fr}}
+
+/* v50 Vibe matcher: accent match card, "whole set" shelf of release tiles, and a Surprise me link. Colours come from each release's own cover. */
+.vibe-match{--c1:var(--pg-accent);--c2:var(--pg-msg);border-left:3px solid var(--c1);background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 16%,var(--pg-msg)),var(--pg-msg) 70%)}
+.vibe-shelf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.vibe-link{background:none;border:0;padding:2px 0;cursor:pointer;color:var(--pg-accent);font:700 .64rem var(--mw-ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline dotted;text-underline-offset:3px}
+.vibe-link:hover,.vibe-link:focus-visible{text-decoration-style:solid}
+.vibe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(38px,1fr);gap:6px}
+.vibe-tile:last-child:nth-child(odd){grid-column:1/-1}
+.vibe-tile{--c1:var(--pg-accent);--c2:var(--pg-border);display:flex;align-items:center;gap:10px;min-width:0;padding:5px 10px;text-align:left;cursor:pointer;color:var(--pg-fg);background:var(--pg-msg);border:1px solid var(--pg-border);border-radius:10px;transition:border-color .15s,background .15s,transform .15s}
+.vibe-tile:hover{border-color:var(--c1)}
+.vibe-tile:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.vibe-tile[aria-pressed="true"]{border-color:var(--c1);background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 22%,var(--pg-msg)),var(--pg-msg) 80%);box-shadow:0 0 0 1px var(--c1) inset}
+.vt-dot{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 30%,var(--c1),var(--c2));box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 35%,transparent)}
+.vibe-tile[aria-pressed="true"] .vt-dot{box-shadow:0 0 0 2px var(--c1),0 0 10px color-mix(in srgb,var(--c1) 60%,transparent)}
+.vt-t{min-width:0;display:flex;flex-direction:column;gap:1px}
+.vt-t b{font:600 .84rem/1.2 var(--mw-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt-t small{color:var(--pg-muted);font-size:.7rem;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media(prefers-reduced-motion:reduce){.vibe-tile{transition:none}}

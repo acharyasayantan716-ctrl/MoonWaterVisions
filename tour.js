@@ -30,7 +30,8 @@ if (root) {
   const unlight = () => { if (lit) lit.classList.remove("tour-on"); lit = null; };
   const act = (a) => {
     if (!a) return;
-    if (a.mood) { const b = document.querySelector('.moods [data-m="' + a.mood + '"]'); if (b) b.click(); }
+    if (a.vibe) { const v = document.querySelector('#vibe [data-vibe="' + a.vibe + '"]'); if (v && v.getAttribute("aria-pressed") !== "true") v.click(); }   // the Vibe matcher itself; it also sets the scene mood
+    else if (a.mood) { const b = document.querySelector('.moods [data-m="' + a.mood + '"]'); if (b) b.click(); }
     if (a.search) { const q = $("xs-q"); if (q) { q.value = a.search; q.dispatchEvent(new Event("input", { bubbles: true })); } }
   };
   function show(i) {
