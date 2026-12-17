@@ -25,7 +25,7 @@ h1,h2{color:var(--pg-fg)}
 #agent-app .ns-settings summary,#agent-app .ns-settings-body label,#agent-app .ns-hint,#agent-app .ns-or{color:var(--pg-muted)}
 #agent-app .ns-in-use{color:var(--pg-fg)}
 #agent-app .ns-key-help{background:var(--pg-input);border-color:var(--pg-border);color:var(--pg-fg)}
-#agent-app .ns-key-help>a,#agent-app .ns-openrouter-key a,#agent-app .ns-otari-key a{color:var(--pg-accent)}
+#agent-app .ns-key-help>a,#agent-app .ns-openrouter-key a,#agent-app .ns-otari-key a,#agent-app .ns-nvidia-key a{color:var(--pg-accent)}
 #agent-app .ns-key-providers a{background:var(--pg-card);color:var(--pg-fg);border:1px solid var(--pg-border)}
 #agent-app .ns-key-providers a:hover{border-color:var(--pg-accent)}
 #agent-app .ns-anode{background:var(--pg-msg);color:var(--pg-fg)}

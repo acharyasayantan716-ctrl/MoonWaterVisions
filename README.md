@@ -126,3 +126,7 @@ A browser smoke test of every panel (desktop, tablet and phone widths, all four 
 - Assistant `set_atmosphere` action: the Share-card studio mood now follows it too.
 - The selected theme pill kept dark text on hover in the Light theme; it now stays white. Cache version `?v=47` on `layout.css`.
 - `site-content.json`: the assistant's search snapshot had only 5 pages and missed the newer panels (Vibe matcher, Share-card studio, formats/karaoke, sparkboard, notebook, AI Director, YouTube Audience Lab, assistant, search, agent files). Each now has a page, in the site's own wording, so the assistant can answer about them. `fetchedAt` is 2026-12-17.
+
+## NVIDIA NIM connector
+
+Settings, then **Connect NVIDIA NIM**, paste an `nvapi-` key, **Save and start**. NVIDIA sends no CORS headers, so calls go through `api/nvidia.mjs` (a Vercel function); the key is forwarded and not stored or logged. Default model: `nvidia/nemotron-3.5-lightning-30b-a3b`. The relay needs Vercel (or `vercel dev`); a plain static host cannot run it.

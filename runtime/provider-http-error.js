@@ -71,7 +71,10 @@ export class ProviderHttpError extends Error {
    */
   static hostOf(baseUrl) {
     try {
-      return new URL(baseUrl).host;
+      const url = new URL(baseUrl);
+      // This site's relay: name the provider behind it.
+      if (url.pathname.startsWith("/api/nvidia/")) return "integrate.api.nvidia.com";
+      return url.host;
     } catch {
       return "";
     }

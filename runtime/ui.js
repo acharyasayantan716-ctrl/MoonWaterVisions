@@ -27,6 +27,7 @@ import { createTurnStatusController } from "./turn-status.js";
 import { reviewActions, setActionWindowPrompt } from "./action-transport.js";
 import { OpenRouterConnect } from "./openrouter-connect.js";
 import { OtariConnect } from "./otari-connect.js";
+import { NvidiaConnect } from "./nvidia-connect.js";
 import { InUseLine } from "./in-use-line.js";
 import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
@@ -85,6 +86,16 @@ export const API_KEY_PROVIDERS = [
     model: OpenRouterConnect.MODEL,
     keyPrefixes: [OpenRouterConnect.KEY_PREFIX],
     accessNote: "Free tier",
+  },
+  // NVIDIA has its own connect button in the panel, so it gets no provider chip.
+  {
+    name: NvidiaConnect.NAME,
+    keyUrl: NvidiaConnect.KEYS_PAGE_URL,
+    router: NvidiaConnect.ROUTER,
+    model: NvidiaConnect.MODEL,
+    keyPrefixes: [NvidiaConnect.KEY_PREFIX],
+    accessNote: "Free trial tier",
+    button: false,
   },
   {
     name: "OpenAI",
@@ -312,6 +323,8 @@ fieldset.ns-w-row{min-width:0;margin:0;padding:0;border:0}
 .ns-openrouter-key a{color:var(--ns-primary,#2563eb);font-weight:600}
 .ns-otari-key{display:flex;flex-direction:column;gap:2px}
 .ns-otari-key[hidden]{display:none}
+.ns-nvidia-key[hidden]{display:none}
+.ns-nvidia-key a{color:var(--ns-primary,#2563eb);font-weight:600}
 .ns-otari-key a{color:var(--ns-primary,#2563eb);font-weight:600}
 .ns-settings-advanced{border-top:1px solid var(--ns-border,#e2e2e2);margin-top:2px}
 .ns-settings-advanced>summary{padding:7px 0;color:var(--ns-muted,#666)}
@@ -347,7 +360,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // The Connect buttons need an https page (or this computer's own address) in its own tab.
   const canConnect = OpenRouterConnect.isAvailable();
   const canConnectOtari = OtariConnect.isAvailable();
-  const connectNames = [canConnectOtari && "Connect with Otari", canConnect && "Connect with OpenRouter"].filter(Boolean).join(" or ");
+  const connectNames = [canConnectOtari && "Connect with Otari", canConnect && "Connect with OpenRouter", "Connect NVIDIA NIM"].filter(Boolean).join(" or ");
   const setupMessage = connectNames
     ? `To start, connect an AI provider. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, select ${connectNames}. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved in this browser.`
     : `To start, add an AI provider key. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved in this browser.`;
@@ -394,6 +407,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <button id="ns-connect-otari" type="button">Connect with Otari</button>` : ""}
         ${canConnect ? `<span class="ns-or">or</span>
         <button id="ns-connect-openrouter" type="button">Connect with OpenRouter</button>` : ""}
+        <span class="ns-or">or</span>
+        <button id="ns-connect-nvidia" type="button">Connect NVIDIA NIM</button>
+      </div>
+      <div class="ns-nvidia-key ns-hint" hidden>
+        <a href="${NvidiaConnect.KEYS_PAGE_URL}" target="_blank" rel="noopener noreferrer">Get or manage your NVIDIA key <span aria-hidden="true">↗</span></a>
+        <div>Paste the nvapi- key above, then select Save and start. NVIDIA blocks browser calls, so your key passes through this site's relay, which does not store or log it.</div>
       </div>
       ${canConnectOtari ? `<div class="ns-hint">Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.</div>` : ""}
       ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.</div>` : ""}
@@ -1109,7 +1128,10 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const openRouterKeyEl = root.querySelector(".ns-openrouter-key");
   // An otari.ai key gets a link to the keys page on otari.ai.
   const otariKeyEl = root.querySelector(".ns-otari-key");
+  // Shown for an NVIDIA key or the NVIDIA relay.
+  const nvidiaBoxEl = root.querySelector(".ns-nvidia-key");
   const refreshKeyHelp = () => {
+    if (nvidiaBoxEl && keyEl.value.trim().startsWith(NvidiaConnect.KEY_PREFIX)) nvidiaBoxEl.hidden = false;
     if (keyHelpEl) keyHelpEl.hidden = keyEl.value.trim().length > 0;
     OpenRouterConnect.refreshKeyLink(keyEl, openRouterKeyEl);
     OtariConnect.refreshKeyLink(keyEl, otariKeyEl);
@@ -1251,7 +1273,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       hintEl.className = "ns-hint";
       const viaThisSite = !staticMode && !!byokRouter
         && resolveByokRouter(routerEl.value) === resolveByokRouter(byokRouter);
-      hintEl.textContent = viaThisSite
+      hintEl.textContent = NvidiaConnect.isRelay(routerEl.value.trim())
+        ? "Your key passes through this site's relay to NVIDIA. The relay does not store or log it."
+        : viaThisSite
         ? "This site passes your key on to your AI provider."
         : !routerEl.value.trim() && hasKey && byokRouter
           ? `Your browser sends your key directly to ${byokRouter}, this site's router for visitors' own keys.`
@@ -1267,6 +1291,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     if (message) setProfileHint(message);
     refreshHint();
   };
+  root.querySelector("#ns-connect-nvidia")?.addEventListener("click", () => {
+    const provider = API_KEY_PROVIDERS.find((p) => p.name === NvidiaConnect.NAME);
+    // Never send another provider's key to NVIDIA.
+    if (!keyEl.value.trim().startsWith(NvidiaConnect.KEY_PREFIX)) keyEl.value = "";
+    refreshKeyHelp();
+    applyProviderDefaults(provider, "NVIDIA NIM is set up. Paste your key, then select Save and start.");
+    nvidiaBoxEl.hidden = false;
+    keyEl.focus();
+  });
+  if (NvidiaConnect.isRelay(routerEl.value) || keyEl.value.startsWith(NvidiaConnect.KEY_PREFIX)) nvidiaBoxEl.hidden = false;
   const fetchAvailableModels = async (router, key) => {
     if (!router || isMockRouter(router)) return null;
     // The model check must not send a visitor's key to the router this site pays for.

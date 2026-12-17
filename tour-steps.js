@@ -8,7 +8,7 @@ export const STEPS = [
   { sel: "#about", title: "Four jobs for the assistant", text: "Answers from the site's own data, spotlights a release, sets the mood, and drafts a song brief. Each card has a Try button." },
   { sel: "#search", title: "Search without a key", text: "The whole site is searchable with no AI provider and no sign-in, so a visitor gets value in the first ten seconds.", act: { search: "grunge" } },
   { sel: "#agents", title: "Built for other agents", text: "Live checks of this site's public agent files. Another agent or website can find them and link to this one." },
-  { sel: "#assistant", title: "Ask in plain words", text: "Connect Otari or OpenRouter in the AI model settings, with nothing to copy. Your key stays in your browser, and the assistant never submits anything." },
+  { sel: "#assistant", title: "Ask in plain words", text: "Connect Otari or OpenRouter in the AI model settings, or paste an NVIDIA NIM key. Your key is saved in your browser, and the assistant never submits anything." },
   { sel: "#releases", title: "Songs the assistant can point to", text: "Every release has a card and a Watch button. Ask for one and the assistant scrolls to it and lights it up." },
   { sel: "#custom", title: "A custom Bengali song brief", text: "The brief fills in as you type and copies in one click. Requests go through the Google Form, and the assistant cannot submit them." },
   { sel: "#cardstudio", title: "Make a share card", text: "Type a line, pick a mood, and save a picture for Reels, the feed or a Christmas message. Made in your browser." },

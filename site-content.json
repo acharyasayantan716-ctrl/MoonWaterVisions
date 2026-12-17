@@ -30,7 +30,7 @@
     {
       "url": "#assistant",
       "title": "Ask Moonwatervisions (the assistant)",
-      "text": "The assistant answers questions about the songs, videos and custom Bengali song gifts, and can act on the page. It runs in the visitor's browser on the visitor's own AI provider: Connect with Otari, Connect with OpenRouter, or paste an API key in AI model settings. The key is saved in this browser. Without a key, search, the Vibe matcher, the Judges' tour and the Share-card studio still work."
+      "text": "The assistant answers questions about the songs, videos and custom Bengali song gifts, and can act on the page. It runs in the visitor's browser on the visitor's own AI provider: Connect with Otari, Connect with OpenRouter, Connect NVIDIA NIM, or paste an API key in AI model settings. The key is saved in this browser. Without a key, search, the Vibe matcher, the Judges' tour and the Share-card studio still work."
     },
     {
       "url": "#search",
