@@ -58,10 +58,13 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
   const cover = (id) => { const c = document.querySelector("#rel-" + id + " .cover"); if (!c) return {}; const s = getComputedStyle(c); return { c1: s.getPropertyValue("--c1").trim(), c2: s.getPropertyValue("--c2").trim() }; };
   const paint = (node, id) => { const c = cover(id); if (c.c1) node.style.setProperty("--c1", c.c1); if (c.c2) node.style.setProperty("--c2", c.c2); };
   const releases = () => (data && data.records && data.records.releases) || [];
-  function toStudio(r) {   // hand the match to the share-card studio: same release, same mood
+  function followStudio(r) {   // keep the share-card studio on the same release and mood, without moving the page
     const rs = $("card-release"), st = $("card-style");
-    if (rs) { rs.value = r.song; rs.dispatchEvent(new Event("input", { bubbles: true })); }
-    if (st && r.mood) { st.value = r.mood; st.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (rs && r.song && rs.value !== r.song) { rs.value = r.song; rs.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (st && r.mood && st.value !== r.mood) { st.value = r.mood; st.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
+  function toStudio(r) {   // "Make a share card": same hand-over, then scroll to the studio
+    followStudio(r);
     $("cardstudio")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
   function render() {
@@ -108,6 +111,7 @@ if (typeof document !== "undefined" && document.getElementById("vibe")) {
     document.querySelectorAll("#vibe [data-vibe]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vibe === (b.dataset.g === "mood" ? mood : way))));
     if (sceneToo && mood) document.querySelector('.moods [data-m="' + mood + '"]')?.click();   // the scene follows the mood
     render();
+    const p = pick(mood, way); if (p) followStudio({ song: p.song, mood: p.mood || mood });   // so does the share-card studio
   }
   function choose(group, key) {
     const same = group === "mood" ? mood === key : way === key;
